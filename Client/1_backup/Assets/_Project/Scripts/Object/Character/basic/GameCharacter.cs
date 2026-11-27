@@ -552,9 +552,11 @@ public class GameCharacter : _GameOBj, Character {
         Move_handler.Add(move);
         //ȸ�� ��Ʈ �߰�
         Action_handler.Add((a) => act_corutine = StartCoroutine(Act(a)));
-        CancelAction_handler.Add(() => { if (act_corutine != null) { StopCoroutine(act_corutine);act_corutine = null; } });
-        on_action = false;
-        init_timer = 0;
+        CancelAction_handler.Add(() => { if (act_corutine != null) { StopCoroutine(act_corutine);act_corutine = null; }
+            on_action = false;
+            init_timer = 0;
+        });
+       
         LB_handler.Add(() => StartCoroutine(Act_LB()));
         LB_handler.Add(() => { Debug.Log("LB�ʱ�ȭ"); this.LB_gauge = 0; }) ;
     }
