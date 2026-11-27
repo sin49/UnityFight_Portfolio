@@ -1,6 +1,6 @@
 // Measurement tool written by AI (Claude) for before/after comparison.
-// It is NOT part of the reviewed combat code. Compiled only in the Editor and Development Builds.
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+// The class always compiles so calls like BattleMetricsRecorder.CountAction() never break a release build;
+// it only creates itself (and records) in the Editor and Development Builds.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -20,10 +20,13 @@ public class BattleMetricsRecorder : MonoBehaviour
     [Tooltip("CSV에 남길 실행 이름. 예: baseline, log-removed")]
     public string label = "baseline";
     public float warmupSeconds = 2f;
-    public float recordSeconds = 20f;
+    public float recordSeconds = 10f;
     public bool writePerFrameCsv = true;
-    [Tooltip("한 번 직접 전투에 들어가면, 같은 스테이지를 Stage.ReTryStage()로 다시 불러 이 횟수만큼 자동 측정")]
+    [Tooltip("이 횟수만큼 전투를 측정하면 배치 종료")]
     public int runsPerBatch = 3;
+    [Tooltip("켜면 Stage.ReTryStage()로 자동 반복. 재시도 지형 버그는 11/28 수정됨.\n" +
+             "끄면: 측정이 끝날 때마다 Stage.BackStage()로 스테이지 선택 화면에 돌아감 → 같은 스테이지에 다시 들어가면 다음 회차 측정")]
+    public bool autoRetry = true;
     [Tooltip("배치가 끝나면 Play 모드 자동 종료 (Editor)")]
     public bool exitPlayModeWhenDone = true;
     int runIndex;
@@ -58,14 +61,33 @@ public class BattleMetricsRecorder : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void AutoCreate()
     {
+#if !(UNITY_EDITOR || DEVELOPMENT_BUILD)
+        return;
+#else
         if (FindAnyObjectByType<BattleMetricsRecorder>() != null) return;
         var go = new GameObject("[BattleMetricsRecorder]");
         DontDestroyOnLoad(go);
         go.AddComponent<BattleMetricsRecorder>();
+#endif
+    }
+
+    // 측정 구간의 Console 로그 집계 (로그·에러가 프레임마다 쏟아지는지 확인용)
+    int logCount, warningCount, errorCount;
+    readonly Dictionary<string, int> logTop = new Dictionary<string, int>();
+    void OnLog(string message, string stackTrace, LogType type)
+    {
+        if (state != State.Recording) return;
+        if (type == LogType.Log) logCount++;
+        else if (type == LogType.Warning) warningCount++;
+        else errorCount++;
+        string key = $"[{type}] " + (message.Length > 90 ? message.Substring(0, 90) : message).Replace('\n', ' ');
+        logTop.TryGetValue(key, out int c);
+        logTop[key] = c + 1;
     }
 
     void OnEnable()
     {
+        Application.logMessageReceived += OnLog;
         gcAllocRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
         gcAllocCountRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocation In Frame Count");
         mainThreadRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "Main Thread", 1);
@@ -73,6 +95,7 @@ public class BattleMetricsRecorder : MonoBehaviour
 
     void OnDisable()
     {
+        Application.logMessageReceived -= OnLog;
         gcAllocRecorder.Dispose();
         gcAllocCountRecorder.Dispose();
         mainThreadRecorder.Dispose();
@@ -100,7 +123,7 @@ public class BattleMetricsRecorder : MonoBehaviour
         {
             case State.WaitingForBattle:
                 if (!battleRunning) break;
-                if (!batchStarted)
+                if (!batchStarted && autoRetry)
                 {
                     // 메뉴에서 들어온 첫 전투(setStage 경로)는 재시도(ResetStage 경로)와 초기화가 달라 측정하지 않음.
                     // 바로 재시도해서 모든 측정을 같은 경로로 맞춘다.
@@ -110,6 +133,7 @@ public class BattleMetricsRecorder : MonoBehaviour
                     stage.ReTryStage();
                     break;
                 }
+                batchStarted = true;
                 state = State.Warmup; stateTime = 0f;
                 break;
             case State.Warmup:
@@ -126,7 +150,8 @@ public class BattleMetricsRecorder : MonoBehaviour
                 });
                 stateTime += Time.unscaledDeltaTime;
                 if (stateTime >= recordSeconds) Finish("completed");
-                else if (stage.left_time <= 0f || stage.EnemyCreated.Count == 0 && stage.PlayerCreated.Count == 0)
+                // 승리·패배 시 Stage가 전투 UI(UICanvas)를 끔 → 결과 화면 프레임이 섞이기 전에 이번 회차를 끝냄
+                else if (stage.left_time <= 0f || (stage.UICanvas != null && !stage.UICanvas.activeInHierarchy))
                     Finish("battle ended early");
                 break;
         }
@@ -138,6 +163,8 @@ public class BattleMetricsRecorder : MonoBehaviour
         gcCollectionsAtStart = GC.CollectionCount(0);
         actionsAtStart = actionCount;
         startedAt = DateTime.Now;
+        logCount = warningCount = errorCount = 0;
+        logTop.Clear();
         stateTime = 0f;
         state = State.Recording;
         Debug.Log($"[BattleMetrics] recording '{label}' for {recordSeconds}s");
@@ -156,6 +183,7 @@ public class BattleMetricsRecorder : MonoBehaviour
         long sumAlloc = 0, sumAllocCount = 0;
         int framesWithAlloc = 0;
         long maxAlloc = 0;
+        string dir = OutputDirectory();
         foreach (var s in samples)
         {
             frameMs.Add(s.frameMs);
@@ -182,13 +210,14 @@ public class BattleMetricsRecorder : MonoBehaviour
             (100.0 * framesWithAlloc / n).ToString("0.#", ci),
             (sumAllocCount / (double)n).ToString("0.##", ci),
             gcCollections.ToString(ci),
-            actions.ToString(ci), actions > 0 ? (sumAlloc / (double)actions).ToString("0.#", ci) : "");
+            actions.ToString(ci), actions > 0 ? (sumAlloc / (double)actions).ToString("0.#", ci) : "",
+            (logCount / (double)n).ToString("0.##", ci), (warningCount / (double)n).ToString("0.##", ci), (errorCount / (double)n).ToString("0.##", ci),
+            autoRetry ? "retry" : "menu");
 
-        const string header = "time,label,run,stage,build,end_reason,frames,avg_frame_ms,p95_frame_ms,max_frame_ms,avg_main_thread_ms,total_gc_alloc_bytes,avg_gc_alloc_bytes_per_frame,max_gc_alloc_bytes_frame,frames_with_alloc_pct,avg_gc_alloc_count_per_frame,gc_collections,actions,gc_alloc_bytes_per_action";
+        const string header = "time,label,run,stage,build,end_reason,frames,avg_frame_ms,p95_frame_ms,max_frame_ms,avg_main_thread_ms,total_gc_alloc_bytes,avg_gc_alloc_bytes_per_frame,max_gc_alloc_bytes_frame,frames_with_alloc_pct,avg_gc_alloc_count_per_frame,gc_collections,actions,gc_alloc_bytes_per_action,logs_per_frame,warnings_per_frame,errors_per_frame,load_path";
 
-        string dir = OutputDirectory();
         Directory.CreateDirectory(dir);
-        string summaryPath = Path.Combine(dir, "battle_metrics.csv");
+        string summaryPath = Path.Combine(dir, "battle_metrics_v2.csv");
         bool newFile = !File.Exists(summaryPath);
         File.AppendAllText(summaryPath, (newFile ? header + "\n" : "") + row + "\n", Encoding.UTF8);
 
@@ -211,7 +240,19 @@ public class BattleMetricsRecorder : MonoBehaviour
         Debug.Log($"[BattleMetrics] '{label}' {reason}: {n} frames, avg {sumFrame / n:0.##} ms, " +
                   $"GC alloc {sumAlloc / (double)n:0} B/frame, GC collections {gcCollections}" +
                   (actions > 0 ? $", {sumAlloc / (double)actions:0} B/action" : "") +
+                  $", logs {logCount}/warnings {warningCount}/errors {errorCount}" +
                   $"\n→ {summaryPath}");
+
+        if (logTop.Count > 0)
+        {
+            var top = new List<KeyValuePair<string, int>>(logTop);
+            top.Sort((x, y) => y.Value.CompareTo(x.Value));
+            var sbTop = new StringBuilder("[BattleMetrics] most frequent logs during recording:\n");
+            for (int i = 0; i < Mathf.Min(8, top.Count); i++)
+                sbTop.Append("  ").Append(top[i].Value).Append(" × ").Append(top[i].Key).Append('\n');
+            Debug.Log(sbTop.ToString());
+            File.WriteAllText(Path.Combine(dir, $"logs_{SafeName(label)}_{startedAt:yyyyMMdd_HHmmss}.txt"), sbTop.ToString(), Encoding.UTF8);
+        }
 
         if (allowNextRun) NextRunOrFinishBatch((float)(sumAlloc / (double)n), (float)(sumFrame / n));
     }
@@ -224,8 +265,16 @@ public class BattleMetricsRecorder : MonoBehaviour
 
         if (runIndex < runsPerBatch && measuredStage != null)
         {
-            Debug.Log($"[BattleMetrics] run {runIndex}/{runsPerBatch} done → retrying stage");
-            measuredStage.ReTryStage();   // 같은 스테이지·파티로 씬을 다시 로드 (보상 처리 전이라 계정 변화 없음)
+            if (autoRetry)
+            {
+                Debug.Log($"[BattleMetrics] run {runIndex}/{runsPerBatch} done → retrying stage");
+                measuredStage.ReTryStage();   // 같은 스테이지·파티로 씬을 다시 로드 (보상 처리 전이라 계정 변화 없음)
+            }
+            else
+            {
+                Debug.Log($"[BattleMetrics] run {runIndex}/{runsPerBatch} done → 스테이지 선택으로 돌아갑니다. 같은 스테이지·같은 파티로 다시 시작하세요");
+                measuredStage.BackStage();    // 보상 처리 전에 나가므로 계정 변화 없음
+            }
             return;
         }
 
@@ -260,4 +309,3 @@ public class BattleMetricsRecorder : MonoBehaviour
     [ContextMenu("Measure again on next battle")]
     void Rearm() { state = State.WaitingForBattle; lastLeftTime = -1f; runIndex = 0; batchStarted = false; }
 }
-#endif

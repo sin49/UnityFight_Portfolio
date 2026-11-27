@@ -13,6 +13,7 @@
 | 준비 중 취소되면 다시 공격 안 함 (고침) | 행동 상태 5개 필드를 코루틴·람다·초기화 4곳에서 따로 바꿈 | 상태는 `CharacterActionController` 하나만 바꿈. 코루틴 없음 |
 | 재활성화마다 필살기 중복 (고침) | `List<Action>` 핸들러를 OnEnable마다 다시 등록 | 생성 시 C# event 한 번 구독 |
 | **시간 초과가 승리로 처리됨 (새로 발견)** | `StagePlaying` 루프가 시간 초과로 `break`하면 끝에서 `StageClear()` 호출 | `BattleFlow`가 결과를 `Win / Lose / TimeOver`로 명시, 단위 테스트로 고정 |
+| **"다시 하기"가 다른 지형으로 시작 (11/28 발견)** | `ReTryStage → ReLoadGame → ResetStage`가 지형 프리팹을 안 넘김 → 새 씬 기본 지형 사용 | 재시도도 같은 `BattleSetup`(지형 포함)으로 `Begin()` |
 | 테스트 씬을 못 만듦 | 전투를 시작하려면 타이틀→계정→메뉴→Addressables 로딩→`Stage`(UI 캔버스·계정·배경음 싱글턴 참조)가 다 필요 | 전투 = `BattleSetup` 데이터 하나만 받으면 시작. 메뉴 경로와 테스트 씬이 같은 입구 사용 |
 | 타깃 검색이 매 행동 할당 + 정렬, 로그 | `Character_Priority`가 `Stage._stage` 목록을 직접 읽고 매번 새 리스트 | `TargetSelector` + `CharacterRoster`, 결과 버퍼 재사용 |
 
@@ -63,7 +64,8 @@ flowchart LR
    - `docs/README 정리 + 측정 도구` (README.md, docs/, `Development/BattleMetricsRecorder.cs`, `GameCharacter.cs` 취소 수정)
 3. **[나]** `git tag submission-original` — 재설계 전, 버그만 고친 본인 코드 스냅샷
 4. **[나]** 기준선 측정 ⛔ (이걸 해야 [Claude]가 전/후 비교를 할 수 있음)
-   - Play → 스테이지 Main0-1 한 번 직접 진입 → 자동 3회 측정 → 자동 종료
+   - (11/28 변경) 재시도 버그 때문에 자동 재시도는 끔. 측정이 끝나면 스테이지 선택으로 자동 복귀 → **같은 스테이지·같은 파티로 3번 직접 시작** → 3회째 끝나면 Play 자동 종료
+   - 측정 전: Console 비우기(Clear), Hierarchy에서 `[BattleMetricsRecorder]` 선택 해제, Game 뷰 "Play Maximized" (Editor 다시 그리기 할당 줄이기)
    - Inspector `[BattleMetricsRecorder]`의 label = `baseline` (기본값)
    - 결과: `docs/measure/battle_metrics.csv`
    - 측정하는 동안 시간을 아끼려면, 측정 전에 `Act()`의 `a.Invoke(current_atk, this);` 다음 줄에 `BattleMetricsRecorder.CountAction();` 한 줄 추가 (행동당 할당 계산용)

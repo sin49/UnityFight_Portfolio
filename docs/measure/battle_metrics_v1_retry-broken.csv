@@ -1,0 +1,4 @@
+﻿time,label,run,stage,build,end_reason,frames,avg_frame_ms,p95_frame_ms,max_frame_ms,avg_main_thread_ms,total_gc_alloc_bytes,avg_gc_alloc_bytes_per_frame,max_gc_alloc_bytes_frame,frames_with_alloc_pct,avg_gc_alloc_count_per_frame,gc_collections,actions,gc_alloc_bytes_per_action
+2026-11-28 02:07:59,baseline,1,Main0-0,Editor,completed,396,50.583,51.16,83.598,50.578,84431743,213211.5,244679,100,1722.16,0,0,
+2026-11-28 02:08:24,baseline,2,Main0-0,Editor,completed,397,50.416,51.121,67.029,50.411,84566496,213013.8,226677,100,1719.29,0,0,
+2026-11-28 02:08:49,baseline,3,Main0-0,Editor,completed,396,50.519,51.146,88.807,50.514,88052203,222354,3878161,100,1721.31,0,0,

@@ -1,0 +1,9 @@
+﻿[BattleMetrics] most frequent logs during recording:
+  19 × [Log] 액션 실행 중0
+  19 × [Log] AudioPlayier is null,
+  5 × [Log] P01(Clone)이 우선순위 탐색 알고리즘을 실행  팀은 Player 이기에 Enemy를 탐색   입력갑은 Enemy
+  5 × [Log] Buffer return
+  4 × [Log] P02(Clone)이 우선순위 탐색 알고리즘을 실행  팀은 Player 이기에 Enemy를 탐색   입력갑은 Enemy
+  3 × [Warning] Animator.GotoState: State could not be found
+  3 × [Log] E00(Clone)+이 우선순위 탐색 알고리즘을 실행  팀은 Enemy 이기에 Player를 탐색   입력갑은 Enemy
+  3 × [Log] P03(Clone)이 우선순위 탐색 알고리즘을 실행  팀은 Player 이기에 Enemy를 탐색   입력갑은 Enemy

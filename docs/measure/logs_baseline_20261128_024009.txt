@@ -1,0 +1,9 @@
+﻿[BattleMetrics] most frequent logs during recording:
+  6 × [Log] 액션 실행 중0
+  6 × [Log] AudioPlayier is null,
+  3 × [Log] P01(Clone)이 우선순위 탐색 알고리즘을 실행  팀은 Player 이기에 Enemy를 탐색   입력갑은 Enemy
+  2 × [Warning] Animator.GotoState: State could not be found
+  1 × [Log] [BattleMetrics] recording 'baseline' for 20s
+  1 × [Log] 액션 실행 중1
+  1 × [Log] Skill1이 P01(Clone) 측으로 실행 됨 액션 대상:E00(Clone)+ E00(Clone)+ 
+  1 × [Log] normal이 P02(Clone) 측으로 실행 됨 액션 대상:E00(Clone) 
