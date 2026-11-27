@@ -1,0 +1,30 @@
+
+.NET 10.0을(를) 시작합니다.
+---------------------
+SDK 버전: 10.0.401
+
+원격 분석
+---------
+.NET 도구는 사용자 환경 개선을 위해 사용량 현황 데이터를 수집합니다. Microsoft에서 데이터를 수집하여 커뮤니티와 공유합니다. 원하는 셸을 사용하여 DOTNET_CLI_TELEMETRY_OPTOUT 환경 변수를 '1' 또는 'true'로 설정하여 원격 분석을 옵트아웃할 수 있습니다.
+
+.NET CLI 도구 원격 분석에 대한 자세한 내용은 https://aka.ms/dotnet-cli-telemetry를 참조하세요.
+
+----------------
+첫 번째 앱 작성: https://aka.ms/dotnet-hello-world
+새로운 기능 확인: https://aka.ms/dotnet-whats-new
+설명서 살펴보기: https://aka.ms/dotnet-docs
+GitHub에서 문제 보고 및 소스 찾기: https://github.com/dotnet/core
+사용 가능한 명령을 보려면 'dotnet --help'를 사용하거나 https://aka.ms/dotnet-cli를 방문하세요.
+--------------------------------------------------------------------------------------
+워크로드를 확인하는 동안 문제가 발생했습니다. 자세한 내용을 확인하려면 "dotnet workload update"를 실행하세요.
+C:\Program Files\dotnet\sdk\10.0.401\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: 대상 프레임워크 'net7.0'은(는) 지원되지 않으며 향후 보안 업데이트를 받을 수 없습니다. 지원 정책에 대한 자세한 내용은 https://aka.ms/dotnet-core-support을(를) 참조하세요. [D:\GIthub\UnityFight_Portfolio\Server\01Server\Server\Server.csproj]
+  ServerCore -> D:\GIthub\UnityFight_Portfolio\Server\01Server\ServerCore\bin\Debug\net7.0\ServerCore.dll
+  Server -> D:\GIthub\UnityFight_Portfolio\Server\01Server\Server\bin\Debug\net7.0\Server.dll
+
+빌드했습니다.
+
+C:\Program Files\dotnet\sdk\10.0.401\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: 대상 프레임워크 'net7.0'은(는) 지원되지 않으며 향후 보안 업데이트를 받을 수 없습니다. 지원 정책에 대한 자세한 내용은 https://aka.ms/dotnet-core-support을(를) 참조하세요. [D:\GIthub\UnityFight_Portfolio\Server\01Server\Server\Server.csproj]
+    경고 1개
+    오류 0개
+
+경과 시간: 00:00:08.22

@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-20",
+  "actual_Unity_Play": true,
+  "server_restore": "PASS local existing cache, versions unchanged; fixed NU1105 stale ServerCore restore metadata",
+  "server_build": "PASS normal output, 0 errors, existing NETSDK1138 warning",
+  "server_mode": "mysql",
+  "endpoint": "127.0.0.1:7777",
+  "test_UID": "6ad914fb551f",
+  "test_username": "uitest20",
+  "verified": [
+    "Title mode selection hides panel",
+    "actual Unity TCP connect and account creation",
+    "account response applied and MainMenu entered",
+    "P01/P02/P03 portraits and detail prefabs",
+    "I01 inventory sprite and description",
+    "Main0-0 stage details and party selection",
+    "3-character batch and Animator + Terrain loading into StageTest",
+    "automatic combat and Stage Clear",
+    "packet 1 save and packet 5 acknowledgement",
+    "MainMenu scene stage list return",
+    "new Play session -> new TCP session -> UID packet 0 login",
+    "P01 EXP100 visible after relogin",
+    "independent read-only MariaDB SELECT: character EXP100, account EXP5, stamina25, 3 clear missions, Main0-1 unlocked"
+  ],
+  "known_issues_unmodified": [
+    "MainMenuUI.Start adds 9999999 money on every menu scene entry",
+    "item quantity serialized as ushort; 10000001 becomes 38529 in DB",
+    "AudioPlayier is null logs (existing SFX player wiring)",
+    "P02/P03 profile model faces away",
+    "existing missing-script warnings"
+  ],
+  "not_verified": [
+    "manual ultimate/skill controls",
+    "Main0-1 battle (known null TerrainDataName)",
+    "shop purchases, upgrades and all I02-I05 owned-item views",
+    "long-duration/reconnect storm/remote network"
+  ],
+  "product_source_changes": [],
+  "DB_schema_privilege_changes": false,
+  "old_accounts_deleted": false,
+  "test_account_retained": true,
+  "original_login_cache_restored": true,
+  "server_stopped_after_test": true,
+  "Unity_Play_stopped": true,
+  "generated_restore_metadata": "kept valid; do not revert to stale HEAD obj caches"
+}

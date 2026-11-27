@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-19",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "commit": "ed8865db1c7c18bf32ab368cf2bf7afd4462420a",
+  "server_runtime": "net7.0",
+  "compiler": "installed SDK 10.0.401 csc, no package restore",
+  "seconds_per_trial": 3,
+  "warmup_seconds": 0.6,
+  "repeats_per_case": 3,
+  "trial_order_seed": 20261019,
+  "cases": [
+    [
+      1,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "variants": [
+    "direct production ClientSession",
+    "global PacketQueue.Push over parsed DTO",
+    "session PacketQueue.Push over parsed DTO"
+  ],
+  "logging": "Console.SetOut(TextWriter.Null) identically for all variants",
+  "CPU": "server process kernel+user time via Windows GetProcessTimes; normalized total machine percent also reported",
+  "DB_CPU": "not measured",
+  "server_receive_socket_settings": "unchanged production defaults",
+  "load_client_TCP_NODELAY": true,
+  "source_sha256": {
+    "Server/01Server/Server/script/ClientSession.cs": "0972ed45eb779dc71c360a3f6f033ae82fbf3e8542b3b3a35968c02eeae1aa79",
+    "Server/01Server/Server/script/PacketQueue.cs": "a0864ab4bec71bb473dd7d56764705fe5922613dcdc58e33c19d9eed8cb91f78",
+    "Server/01Server/Server/script/Packet/ServerPacketManager.cs": "03aed007165427819b6c3ddebe7f57fc3c9fc79d6dcf38396122d8aa5c7872cc",
+    "Server/01Server/Server/script/Packet/PacketHandler.cs": "410984040376717ef2b8ec2ffef99b3089ccef4b36ffe85b074ddf58106b9b77",
+    "Server/01Server/Server/script/Program.cs": "d4889a4686cfff3cbd2f9242554e005895f3f26f0d37fadf6452706ca1ae0423",
+    "Server/01Server/Server/script/sqltask.cs": "84cd0f1105dd8b59c5be7e4d92ce48b44effd25a4f8c60785586fcb1512b89ed",
+    "Server/01Server/ServerCore/Session.cs": "9785661bb53c412339a769a4da07a0dd4b06f894f8f1ef483c075d594623a5d6",
+    "Server/01Server/ServerCore/JobQueue.cs": "275f5dc7597708d3e840d3a0ddf9b5dd75de629ec73aa45e8e2a7555b5ae6b01",
+    "Server/01Server/ServerCore/Listener.cs": "dd6dba1ea82ccfcab04567db83d8b41d27435ccc85d73cd6b235fa40ee5b6b68"
+  },
+  "read_only_benchmark_UIDs": [
+    "981b7eaed63f",
+    "35c3894579d2"
+  ],
+  "secret": "process environment only; not recorded"
+}

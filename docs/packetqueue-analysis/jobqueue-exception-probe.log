@@ -1,0 +1,1 @@
+CONFIRMED existing JobQueue stops draining after uncaught action exception

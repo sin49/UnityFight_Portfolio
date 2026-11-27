@@ -1,0 +1,26 @@
+[
+  {
+    "backend": "file",
+    "variant": "direct",
+    "uids": [
+      "e415b438a812"
+    ],
+    "result": "PASS create/save/reload/reconnect"
+  },
+  {
+    "backend": "file",
+    "variant": "global",
+    "uids": [
+      "711b0c08aba3"
+    ],
+    "result": "PASS create/save/reload/reconnect"
+  },
+  {
+    "backend": "file",
+    "variant": "session",
+    "uids": [
+      "d4310d5401e9"
+    ],
+    "result": "PASS create/save/reload/reconnect"
+  }
+]

@@ -240,7 +240,7 @@ foreach(Action<float> act in CantHandle_handler)
     protected virtual void initialize_handler()
     {
         _Destroy_handler.Clear();
-        //CantHandle_handler.Clear();
+        CantHandle_handler.Clear();
         register_Handler();
         //if(isShader)
         //    register_shader_handler();

@@ -1,0 +1,57 @@
+[Online] TCP connected
+[Online] SEND C_CreateAccountData
+[Online] RECV 3
+[Online] account create Complete
+Loaded scene 'Assets/_Project/Scenes/Loading.unity'
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+Loaded scene 'Assets/_Project/Scenes/MainMenu.unity'
+Loaded scene 'Assets/_Project/Scenes/Loading.unity'
+Loaded scene 'Assets/_Project/Scenes/StageTest.unity'
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+AudioPlayier is null,
+[Online] SEND C_SaveAccountData
+[Online] RECV 5
+[Online] account Save Complete
+Loaded scene 'Assets/_Project/Scenes/Loading.unity'
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+Loaded scene 'Assets/_Project/Scenes/MainMenu.unity'
+Loaded scene 'Temp/__Backupscenes/0.backup'
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+Loaded scene 'Temp/__Backupscenes/0.backup'
+[Online] TCP connected
+[Online] SEND C_ConnectRequest
+[Online] RECV 3
+[Online] account Load Complete
+Loaded scene 'Assets/_Project/Scenes/Loading.unity'
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script (Unknown) on this Behaviour is missing!
+Loaded scene 'Assets/_Project/Scenes/MainMenu.unity'
+Loaded scene 'Temp/__Backupscenes/0.backup'

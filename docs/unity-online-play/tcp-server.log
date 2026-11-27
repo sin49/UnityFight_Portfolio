@@ -1,0 +1,17 @@
+Storage: mysql
+Data root: D:\GIthub\UnityFight_Portfolio\Server\01Server
+LISTEN 127.0.0.1:7777
+Connected : 1
+OnConnected : 127.0.0.1:12090
+받은 id4
+Name:uitest20 UID:6ad914fb551f의 계정이 생성되었습니다 오늘 생성된 계정 수:1
+받은 id1
+Connected : 0
+[Disconnected] 127.0.0.1:12090
+Connected : 1
+OnConnected : 127.0.0.1:5115
+받은 id0
+UID6ad914fb551f의 연결 요청...
+UID6ad914fb551f불려오기 성공...
+Connected : 0
+[Disconnected] 127.0.0.1:5115

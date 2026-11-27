@@ -1,0 +1,108 @@
+Microsoft (R) Visual C# 컴파일러 버전 5.9.0-1.26423.113 (e34a38d2ae1fc26406a317517196e55c68ff83ab)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+warning CS1701: 'Newtonsoft.Json'이(가) 사용하는 'System.Runtime, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' 어셈블리 참조가 'System.Runtime'의 'System.Runtime, Version=7.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'과(와) 일치하는 것으로 간주합니다. 런타임 정책을 지정해야 합니다.
+PASS direct MariaDB SELECT: Unity battle save persisted
+{
+  "uid": "6ad914fb551f",
+  "username": "uitest20",
+  "account_exp": 5,
+  "stamina": 25,
+  "characters": [
+    {
+      "EXP": 100,
+      "skillLV": [
+        1
+      ],
+      "SpecialLV": 1,
+      "characterlock": false,
+      "id": "p01",
+      "Name": null,
+      "LV": 1,
+      "Grade": 1
+    },
+    {
+      "EXP": 100,
+      "skillLV": [
+        1
+      ],
+      "SpecialLV": 1,
+      "characterlock": false,
+      "id": "p02",
+      "Name": null,
+      "LV": 1,
+      "Grade": 1
+    },
+    {
+      "EXP": 100,
+      "skillLV": [
+        1
+      ],
+      "SpecialLV": 1,
+      "characterlock": false,
+      "id": "p03",
+      "Name": null,
+      "LV": 1,
+      "Grade": 1
+    },
+    {
+      "EXP": 0,
+      "skillLV": [
+        1
+      ],
+      "SpecialLV": 1,
+      "characterlock": true,
+      "id": "p04",
+      "Name": null,
+      "LV": 1,
+      "Grade": 2
+    }
+  ],
+  "stages": [
+    {
+      "ID": "Main0-0",
+      "name": "테스트용 스테이지1",
+      "stagemission": [
+        {
+          "Clear": true,
+          "mission": 0
+        },
+        {
+          "Clear": true,
+          "mission": 1
+        },
+        {
+          "Clear": true,
+          "mission": 2
+        }
+      ],
+      "stagelock": false
+    },
+    {
+      "ID": "Main0-1",
+      "name": "테스트용 스테이지2",
+      "stagemission": [
+        {
+          "Clear": false,
+          "mission": 0
+        },
+        {
+          "Clear": false,
+          "mission": 1
+        },
+        {
+          "Clear": false,
+          "mission": 2
+        }
+      ],
+      "stagelock": false
+    }
+  ],
+  "items": [
+    {
+      "Itemid": "I01",
+      "Amount": 38529,
+      "data": null
+    }
+  ]
+}

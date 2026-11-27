@@ -1,0 +1,11 @@
+C:\Program Files\dotnet\sdk\10.0.401\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: 대상 프레임워크 'net7.0'은(는) 지원되지 않으며 향후 보안 업데이트를 받을 수 없습니다. 지원 정책에 대한 자세한 내용은 https://aka.ms/dotnet-core-support을(를) 참조하세요. [D:\GIthub\UnityFight_Portfolio\Server\01Server\Server\Server.csproj]
+  ServerCore -> D:\GIthub\UnityFight_Portfolio\Server\01Server\ServerCore\bin\Debug\net7.0\ServerCore.dll
+  Server -> D:\GIthub\UnityFight_Portfolio\Server\01Server\Server\bin\Debug\net7.0\Server.dll
+
+빌드했습니다.
+
+C:\Program Files\dotnet\sdk\10.0.401\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: 대상 프레임워크 'net7.0'은(는) 지원되지 않으며 향후 보안 업데이트를 받을 수 없습니다. 지원 정책에 대한 자세한 내용은 https://aka.ms/dotnet-core-support을(를) 참조하세요. [D:\GIthub\UnityFight_Portfolio\Server\01Server\Server\Server.csproj]
+    경고 1개
+    오류 0개
+
+경과 시간: 00:00:04.84

@@ -1,0 +1,72 @@
+{
+  "decision": "retain production direct dispatch; no PacketQueue adoption",
+  "date": "2026-10-19",
+  "benchmark_trials": 54,
+  "validated_replies": 633889,
+  "benchmark_errors": 0,
+  "per_variant_backend_account_roundtrip": "PASS 6 cases",
+  "production_Client_transport_and_Standalone_guard": "PASS",
+  "source_hashes_preserved": true,
+  "production_Server_Client_git_diff": "EMPTY after generated output restoration",
+  "generated_tracked_outputs_restored": 31,
+  "JobQueue_exception_stall": "REPRODUCED existing unused-code issue; not modified",
+  "Unity_Play": "NOT RUN",
+  "DB_schema_privileges_or_existing_account_changes": "NONE",
+  "benchmark_DB_queries": "read-only existing test accounts",
+  "new_regression_UIDs": {
+    "file": [
+      {
+        "backend": "file",
+        "variant": "direct",
+        "uids": [
+          "e415b438a812"
+        ],
+        "result": "PASS create/save/reload/reconnect"
+      },
+      {
+        "backend": "file",
+        "variant": "global",
+        "uids": [
+          "711b0c08aba3"
+        ],
+        "result": "PASS create/save/reload/reconnect"
+      },
+      {
+        "backend": "file",
+        "variant": "session",
+        "uids": [
+          "d4310d5401e9"
+        ],
+        "result": "PASS create/save/reload/reconnect"
+      }
+    ],
+    "mysql": [
+      {
+        "backend": "mysql",
+        "variant": "direct",
+        "uids": [
+          "40aabb10a376"
+        ],
+        "result": "PASS create/save/reload/reconnect"
+      },
+      {
+        "backend": "mysql",
+        "variant": "global",
+        "uids": [
+          "1fa0aa1e8341"
+        ],
+        "result": "PASS create/save/reload/reconnect"
+      },
+      {
+        "backend": "mysql",
+        "variant": "session",
+        "uids": [
+          "d8b88da11a95"
+        ],
+        "result": "PASS create/save/reload/reconnect"
+      }
+    ]
+  },
+  "new_original_client_smoke_file_UID": "2da1577182b8",
+  "test_accounts_deleted": false
+}

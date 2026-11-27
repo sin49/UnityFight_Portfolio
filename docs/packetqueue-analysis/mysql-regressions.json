@@ -1,0 +1,26 @@
+[
+  {
+    "backend": "mysql",
+    "variant": "direct",
+    "uids": [
+      "40aabb10a376"
+    ],
+    "result": "PASS create/save/reload/reconnect"
+  },
+  {
+    "backend": "mysql",
+    "variant": "global",
+    "uids": [
+      "1fa0aa1e8341"
+    ],
+    "result": "PASS create/save/reload/reconnect"
+  },
+  {
+    "backend": "mysql",
+    "variant": "session",
+    "uids": [
+      "d8b88da11a95"
+    ],
+    "result": "PASS create/save/reload/reconnect"
+  }
+]

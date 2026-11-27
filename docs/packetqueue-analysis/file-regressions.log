@@ -1,0 +1,42 @@
+TCP CONNECTED 17982
+SEND packet 4 bytes 46
+RECV packet 3 bytes 310
+SEND packet 1 bytes 274
+RECV packet 5 bytes 48
+SEND packet 0 bytes 30
+RECV packet 3 bytes 318
+SEND packet 0 bytes 30
+RECV packet 3 bytes 318
+FILE PERSISTENCE VERIFIED
+PASS create -> receive -> save -> reload -> reconnect/reload
+SERVER LOG:
+
+{"backend": "file", "variant": "direct", "uids": ["e415b438a812"], "result": "PASS create/save/reload/reconnect"}
+TCP CONNECTED 17982
+SEND packet 4 bytes 46
+RECV packet 3 bytes 310
+SEND packet 1 bytes 274
+RECV packet 5 bytes 48
+SEND packet 0 bytes 30
+RECV packet 3 bytes 318
+SEND packet 0 bytes 30
+RECV packet 3 bytes 318
+FILE PERSISTENCE VERIFIED
+PASS create -> receive -> save -> reload -> reconnect/reload
+SERVER LOG:
+
+{"backend": "file", "variant": "global", "uids": ["711b0c08aba3"], "result": "PASS create/save/reload/reconnect"}
+TCP CONNECTED 17982
+SEND packet 4 bytes 46
+RECV packet 3 bytes 310
+SEND packet 1 bytes 274
+RECV packet 5 bytes 48
+SEND packet 0 bytes 30
+RECV packet 3 bytes 318
+SEND packet 0 bytes 30
+RECV packet 3 bytes 318
+FILE PERSISTENCE VERIFIED
+PASS create -> receive -> save -> reload -> reconnect/reload
+SERVER LOG:
+
+{"backend": "file", "variant": "session", "uids": ["d4310d5401e9"], "result": "PASS create/save/reload/reconnect"}

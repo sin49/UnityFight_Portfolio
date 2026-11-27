@@ -24,6 +24,10 @@ public class TitleScreen : MonoBehaviour
     public DataInitUI InitUI;
     public UIDInputUI UIDInputUI;
 
+    public GameObject ModeChangeFIeld;
+    //public Button StandAloneButton;
+    //public Button OnlineButton;
+
 
     ConnectionCache cache;
 
@@ -32,7 +36,7 @@ public class TitleScreen : MonoBehaviour
     public void UpdateTitle()//초기화
     {
         inputField.gameObject.SetActive(false);
-
+        ModeChangeFIeld.SetActive(false);
         accountChecker.gameObject.SetActive(false);
         //TitleParticleSystem.SetActive(true);
         StartButton.gameObject.SetActive(true);
@@ -156,9 +160,15 @@ public class TitleScreen : MonoBehaviour
         this.GetComponent<ClickAudioClipUser>().PlayClickSound();
 
         StartButton.gameObject.SetActive(false);
+       ModeChangeFIeld.SetActive(true);
+    }
+  public void ModeButtonInput()
+    {
+        this.GetComponent<ClickAudioClipUser>().PlayClickSound();
+
+        ModeChangeFIeld.SetActive(false);
         StartCoroutine(TryStartGame());
     }
-  
     public float TouchedAnimationTime;
     IEnumerator TryStartGame()//서버 연결
     {

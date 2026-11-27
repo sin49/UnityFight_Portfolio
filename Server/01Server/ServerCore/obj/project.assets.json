@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net7.0": {}
   },
@@ -8,16 +8,16 @@
     "net7.0": []
   },
   "packageFolders": {
-    "C:\\Users\\ngo53\\.nuget\\packages\\": {}
+    "D:\\GIthub\\UnityFight_Portfolio\\.online-recovery\\dotnet-home\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\project\\01Server\\ServerCore\\ServerCore.csproj",
+      "projectUniqueName": "D:\\GIthub\\UnityFight_Portfolio\\Server\\01Server\\ServerCore\\ServerCore.csproj",
       "projectName": "ServerCore",
-      "projectPath": "D:\\project\\01Server\\ServerCore\\ServerCore.csproj",
-      "packagesPath": "C:\\Users\\ngo53\\.nuget\\packages\\",
-      "outputPath": "D:\\project\\01Server\\ServerCore\\obj\\",
+      "projectPath": "D:\\GIthub\\UnityFight_Portfolio\\Server\\01Server\\ServerCore\\ServerCore.csproj",
+      "packagesPath": "D:\\GIthub\\UnityFight_Portfolio\\.online-recovery\\dotnet-home\\.nuget\\packages\\",
+      "outputPath": "D:\\GIthub\\UnityFight_Portfolio\\Server\\01Server\\ServerCore\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ngo53\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -27,11 +27,11 @@
         "net7.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "https://api.nuget.org/v3/index.json": {}
+        "C:\\Users\\ngo53\\.nuget\\packages": {}
       },
       "frameworks": {
         "net7.0": {
+          "framework": "net7.0",
           "targetAlias": "net7.0",
           "projectReferences": {}
         }
@@ -42,13 +42,15 @@
         ]
       },
       "restoreAuditProperties": {
-        "enableAudit": "true",
+        "enableAudit": "false",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net7.0": {
+        "framework": "net7.0",
         "targetAlias": "net7.0",
         "imports": [
           "net461",
@@ -80,7 +82,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401\\RuntimeIdentifierGraph.json"
       }
     }
   }
