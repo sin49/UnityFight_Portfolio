@@ -104,7 +104,7 @@ MonoBehaviour:
       skilldescription: "test description \uACF5\uACA9\uB825\uC758 100% \uB9CC\uD07C
         \uBE14\uB77C\uBE14\uB77C"
       ActionType: 0
-      EffectList:
+      ActionDesc:
       - ActionDesc: 0
         figure: 100
         figureByMaxLV: 0
@@ -129,10 +129,10 @@ MonoBehaviour:
         \uC801\uC5D0\uAC8C \uC790\uC2E0\uC758 \uACF5\uACA9\uB825\uC758 figure0%\uB9CC\uD07C
         \uD53C\uD574\uB97C \uC8FC\uACE0 \uBC00\uCCD0\uB0B8\uB2E4."
       ActionType: 0
-      EffectList:
+      ActionDesc:
       - ActionDesc: 0
-        figure: 200
-        figureByMaxLV: 0
+        figure: 150
+        figureByMaxLV: 250
         EffectPower: 0
         EffectPowerByMaxLV: 0
         bufftype: 0
@@ -144,9 +144,9 @@ MonoBehaviour:
         TargetMemberNumber: 1
         target_team: 1
       - ActionDesc: 3
-        figure: 10
+        figure: 3
         figureByMaxLV: 0
-        EffectPower: 0
+        EffectPower: 2
         EffectPowerByMaxLV: 0
         bufftype: 0
         debufftype: 4
@@ -168,7 +168,33 @@ MonoBehaviour:
         figure0%\uB9CC\uD07C \uD53C\uD574\uB97C \uC8FC\uACE0 duration0 \uCD08 \uB3D9\uC548
         \uAE30\uC808\uC2DC\uD0A8\uB2E4."
       ActionType: 0
-      EffectList: []
+      ActionDesc:
+      - ActionDesc: 0
+        figure: 250
+        figureByMaxLV: 400
+        EffectPower: 0
+        EffectPowerByMaxLV: 0
+        bufftype: 0
+        debufftype: 0
+        priority: 0
+        PrioritySort: 0
+        attacktype: 0
+        attacksize: 0
+        TargetMemberNumber: 1
+        target_team: 1
+      - ActionDesc: 3
+        figure: 0
+        figureByMaxLV: 0
+        EffectPower: 2
+        EffectPowerByMaxLV: 3
+        bufftype: 0
+        debufftype: 3
+        priority: 0
+        PrioritySort: 0
+        attacktype: 0
+        attacksize: 0
+        TargetMemberNumber: 1
+        target_team: 1
       skillLV: 1
       init_time: 0.2
       action_name: LB
@@ -3370,7 +3396,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: e2af5dd28e7152349826c98264eb97c2, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0

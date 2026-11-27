@@ -454,7 +454,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: ec8b7a890bc616648804b6f391e2077e, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -2437,6 +2437,11 @@ SkinnedMeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 3
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2458,9 +2463,11 @@ SkinnedMeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   serializedVersion: 2
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
@@ -2843,6 +2850,11 @@ SkinnedMeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 3
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2864,9 +2876,11 @@ SkinnedMeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   serializedVersion: 2
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
@@ -2937,6 +2951,11 @@ SkinnedMeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 3
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2960,9 +2979,11 @@ SkinnedMeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   serializedVersion: 2
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
@@ -3151,6 +3172,11 @@ SkinnedMeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 3
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3173,9 +3199,11 @@ SkinnedMeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   serializedVersion: 2
   m_Quality: 0
   m_UpdateWhenOffscreen: 1
@@ -4763,10 +4791,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5784370446401086092}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -4822,8 +4850,6 @@ MonoBehaviour:
       skillname: test
       skilldescription: "test description \uACF5\uACA9\uB825\uC758 % \uB9CC\uD07C
         \uBE14\uB77C\uBE14\uB77C"
-      AtkPercent: 100
-      ATKUpgPer: 0
       ActionType: 0
       ActionDesc:
       - ActionDesc: 0
@@ -4840,19 +4866,14 @@ MonoBehaviour:
         TargetMemberNumber: 1
         target_team: 1
       skillLV: 0
+      init_time: 0.2
       action_name: normal
       target_team: 1
       action: attack_basic
-      priority: 0
-      PrioritySort: 0
-      TargetMemberNumber: 1
-      init_time: 0.2
     skills:
     - skillname: "\uD6C4\uBC29 \uC11C\uD3EC\uD2B81"
       skilldescription: "\uD53C\uAC00 \uAC00\uC7A5 \uC801\uC740 \uC544\uAD70\uC5D0\uAC8C
         \uC790\uC2E0\uC758 \uACF5\uACA9\uB825\uC758 figure0%\uB9CC\uD07C \uCE58\uC720\uD55C\uB2E4"
-      AtkPercent: 0
-      ATKUpgPer: 0
       ActionType: 1
       ActionDesc:
       - ActionDesc: 1
@@ -4869,21 +4890,16 @@ MonoBehaviour:
         TargetMemberNumber: 1
         target_team: 0
       skillLV: 0
+      init_time: 0.4
       action_name: Skill1
       target_team: 0
       action: attack_basic
-      priority: 0
-      PrioritySort: 0
-      TargetMemberNumber: 0
-      init_time: 0.4
     LB:
       skillname: test
       skilldescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C \uD53C\uD574\uB97C \uC790\uC2E0\uC758
         \uACF5\uACA9\uB825\uC758 figure0%\uB9CC\uD07C \uD53C\uD574\uB97C \uC8FC\uACE0\n
         \uACF5\uACA9\uB825\uC744 duration0 \uCD08 \uB3D9\uC548 figure1%\uB9CC\uD07C
         \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
-      AtkPercent: 100
-      ATKUpgPer: 0
       ActionType: 2
       ActionDesc:
       - ActionDesc: 0
@@ -4913,13 +4929,10 @@ MonoBehaviour:
         TargetMemberNumber: 1
         target_team: 1
       skillLV: 0
+      init_time: 0.3
       action_name: LB
       target_team: 1
       action: attack_basic
-      priority: 0
-      PrioritySort: 0
-      TargetMemberNumber: 1
-      init_time: 0.3
     actionset:
     - normal
     - normal

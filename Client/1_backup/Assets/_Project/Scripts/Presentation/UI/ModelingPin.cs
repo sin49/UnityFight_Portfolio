@@ -1,11 +1,11 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ModelingPin : MonoBehaviour
 {
-    public Vector3 PinVec3;
+    //public Vector3 PinVec3;
    
-    void Update()
-    {
-        transform.position = PinVec3;
-    }
+    //void Update()
+    //{
+    //    transform.localPosition = PinVec3;
+    //}
 }

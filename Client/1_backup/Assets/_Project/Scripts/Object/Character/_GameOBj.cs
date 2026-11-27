@@ -1,10 +1,11 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class _GameOBj : MonoBehaviour,GameObj
 {
+    CapsuleCollider cap;
     protected virtual void Awake()
     {
         if ((rgd = this.gameObject.GetComponent<Rigidbody>()) == null)
@@ -12,8 +13,16 @@ public class _GameOBj : MonoBehaviour,GameObj
             rgd = this.gameObject.AddComponent<Rigidbody>();
             rgd.constraints = RigidbodyConstraints.FreezeRotation;
         }
-
+         cap = GetComponent<CapsuleCollider>();
     }
+    //bool Isgrounded()
+    //{
+        
+    //    Vector3 feet = transform.position + cap.center - Vector3.up * (cap.height * 0.5f - cap.radius);
+    //    return Physics.SphereCast(feet + Vector3.up * 0.05f, cap.radius * 0.9f, Vector3.down, out _, 0.15f, groundMask);
+    //}
+
+
     protected bool checker()
     {
             if (!object_activasion)
@@ -30,11 +39,8 @@ public class _GameOBj : MonoBehaviour,GameObj
             }
             return false;
         }
-        if (rgd.linearVelocity.y < -0.03f&& rgd.linearVelocity.y > 0.03f)
-        {
-           
+        if (Mathf.Abs(rgd.linearVelocity.y) > 0.03f)
             return false;
-        }
         if (check_viewport && !handle_object_by_viewport())
         {
   
@@ -133,32 +139,23 @@ foreach(Action<float> act in CantHandle_handler)
     bool check_viewport;
     void go_to_viewport()
     {
-       
-        Vector3 v = Vector3.zero;
-            if (viewport_position.x > 0.95f)
-            {
-                v.x = -10*speed;
-            }
-            else if (viewport_position.x < 0.05f)
-            {
-                v.x = 10 * speed;
-            }
-            if (viewport_position.y > 1.05)
-            {
-                v.z = -10 * speed;
-            }
-            else if (viewport_position.y < 0.2)
-            {
-                v.z = 10 * speed;
-            }
-            rgd.linearVelocity=v;
-       
-            if (viewport_position.x <= 0.95f && viewport_position.x >= 0.05f && viewport_position.y >= 0.2 && viewport_position.y <= 1.05)
-            {
-                //rgd.velocity = Vector3.zero;
-                on_viewport = true;
-            }
-        
+        Transform cam = Camera.main.transform;
+        // 화면의 오른쪽 / 위쪽이 바닥에서 어느 방향인지 (높이 성분 제거)
+        Vector3 screenRight = Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized;
+        Vector3 screenUp = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
+
+        Vector3 dir = Vector3.zero;
+        if (viewport_position.x > 0.95f) dir -= screenRight;   // 오른쪽 밖 → 왼쪽으로
+        else if (viewport_position.x < 0.05f) dir += screenRight;   // 왼쪽 밖 → 오른쪽으로
+        if (viewport_position.y > 1.05f) dir -= screenUp;      // 위쪽 밖 → 아래로
+        else if (viewport_position.y < 0.2f) dir += screenUp;      // 아래쪽 밖 → 위로
+
+        Vector3 v = dir * 10 * speed;
+        v.y = rgd.linearVelocity.y;            // 떨어지는 중이면 중력은 유지
+        rgd.linearVelocity = v;
+
+        if (viewport_position.x <= 0.95f && viewport_position.x >= 0.05f && viewport_position.y >= 0.2f && viewport_position.y <= 1.05f)
+            on_viewport = true;
     }
     Vector3 viewport_position;
 
@@ -180,13 +177,25 @@ foreach(Action<float> act in CantHandle_handler)
         {
             viewport_position.y = 0.2f;
         }
-        transform.position = Camera.main.ViewportToWorldPoint(viewport_position);
+        Ray ray = Camera.main.ViewportPointToRay(new Vector3(viewport_position.x, viewport_position.y, 0));
+        Plane ground = new Plane(Vector3.up, transform.position);
+        if (ground.Raycast(ray, out float dist))
+        {
+            Vector3 p = ray.GetPoint(dist);
+            transform.position = new Vector3(p.x, transform.position.y, p.z);
+        }
+           
     }
+    bool IsInsideViewport(Vector3 vp) =>
+    vp.x >= 0.05f && vp.x <= 0.95f && vp.y >= 0.2f && vp.y <= 1.05f;
     private bool handle_object_by_viewport()
     {
         viewport_position = Camera.main.WorldToViewportPoint(transform.position);
+        if (on_viewport && !IsInsideViewport(viewport_position))
+            on_viewport = false;
+
         //Debug.Log(viewport_position);
-         if (on_viewport)
+        if (on_viewport)
          {
              if (cant_handle_time > 0)
                  snap_to_viewport();

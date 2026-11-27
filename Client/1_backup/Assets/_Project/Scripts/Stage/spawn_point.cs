@@ -29,8 +29,8 @@ public class spawn_point : MonoBehaviour
                   c.transform.position = this.transform.position - Vector3.forward * spawn_distance_meter_y;
                   break;
           }*/
-
-        c.transform.position = this.transform.position+Vector3.up*0.1f + Vector3.right * ((spawn_distance_meter_x * ((index + 1) / 2)) * (-1 * index % 2));
+        float side=(index%2==0) ? 1 : -1;
+        c.transform.position = this.transform.position+Vector3.up*0.1f + Vector3.right * ((spawn_distance_meter_x * ((index + 1) / 2)) * side);
         c.transform.rotation = this.transform.rotation;
         c.gameObject.SetActive(true);
        

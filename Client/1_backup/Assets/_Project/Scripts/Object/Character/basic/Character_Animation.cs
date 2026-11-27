@@ -15,24 +15,12 @@ public class Character_Animation
     }
     Animator ani;
     Transform model;
-    float timer;
     struct animation_buffer{
       
        public string animation_name;
         public float animation_length;
         }
     animation_buffer ani_buffer;
-    Vector3 PosBuffer;
-    Quaternion rotationBuffer;
-  
-    void returntransformBuffer()
-    {
-
-        model.localPosition = Vector3.zero;
-        model.localRotation = Quaternion.identity;
-        Debug.Log("Buffer return");
-
-    }
 
     //필요한거 animator받기
     //핸들러에 에니메이션 실행 기능 추가하기
@@ -53,6 +41,7 @@ public class Character_Animation
     {
         ani.SetBool("OnMove", true);
     }
+    public void stop_move_animation() { ani.SetBool("OnMove", false); }
     public void active_Salute()
     {
         ani.Play("Salute");
@@ -129,22 +118,11 @@ public class Character_Animation
         try
         {
             ani.Play(s.action_name.ToLower(), 0, 0);
-            timer = 1;
         }
         catch
         {
             Debug.Log($"Can't play animation:{s.action_name}");
         }
     }
- public bool resetmodeltransform()
-    {
-        if (timer > 0)
-        {
-            timer -= Time.fixedDeltaTime;
-            if (timer < 0 && ani.GetCurrentAnimatorClipInfo(0).Length>0 && ani.GetCurrentAnimatorClipInfo(0)[0].clip.name == "Idle")
-                returntransformBuffer();
-        }
-        return false;
-    }
 }
-//각도,포지션 무조건 0이 되도록 고치기
+// 모델 위치·각도 고정은 GameCharacter.LateUpdate에서 처리 (modelOffset)

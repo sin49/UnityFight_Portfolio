@@ -569,21 +569,21 @@ public partial class LoadManager : MonoBehaviour
         GameManager.instance.DisConnectServer();
         yield return StartCoroutine(loadingsceneAsync("Title"));
     }
-    public void ReLoadGame(StageInformation info, List<GameObject> characters, List<GameObject>Players, PlayerData[] playerdatas)
+    public void ReLoadGame(StageInformation info, List<GameObject> characters, List<GameObject>Players, PlayerData[] playerdatas, GameObject Terrain)
     {
         SceneManager.LoadScene("Loading");
-        StartCoroutine(ReloadingGamesceneAsync(info,characters, Players, playerdatas));
+        StartCoroutine(ReloadingGamesceneAsync(info,characters, Players, playerdatas, Terrain));
     }
     string StageSceneName = "StageTest";
     //string StageSceneName = "Stage";
-    IEnumerator ReloadingGamesceneAsync(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdatas)
+    IEnumerator ReloadingGamesceneAsync(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdatas, GameObject Terrain)
     {
         yield return StartCoroutine(loadingsceneAsync(StageSceneName));
 
         yield return new WaitUntil(() => Stage._stage != null);
 
 
-        Stage._stage.ResetStage(info,characters, Players, playerdatas);
+        Stage._stage.ResetStage(info,characters, Players, playerdatas, Terrain);
         Debug.Log("리로딩 완료");
     }
 

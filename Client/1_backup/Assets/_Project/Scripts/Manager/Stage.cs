@@ -149,8 +149,9 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     public bool WaveCleared;
     public void ReTryStage()
     {
+        Time.timeScale = 1;
         if (GameManager.instance.Account.Stamina >= info.StaminaNeed)
-            LoadManager.instance.ReLoadGame(info, Enemies, Players, PlayerDatas);
+            LoadManager.instance.ReLoadGame(info, Enemies, Players, PlayerDatas, Terrain);
         else
         {
 
@@ -159,15 +160,17 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     }
     public void BackStage()
     {
+        Time.timeScale = 1;
         LoadManager.instance.BackMainMenu(info);
     }
-    public void ResetStage(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdata)
+    public void ResetStage(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdata,GameObject Terrain)
     {
         this.Enemies = characters;
         this.info = info;
         this.Players = Players;
+        
         PlayerDatas = playerdata;
-
+        this.Terrain = Terrain;
         initializeStage();
         StartCoroutine(StageStarter());
     }
@@ -499,6 +502,14 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     }
     bool create_enemy( )
     {
+        Ray ray = GameCamera.ViewportPointToRay(new Vector3(set_spawn_position_meter_by_viewport, 0.5f, 0));
+        Plane ground = new Plane(Vector3.up, Enemy_spawn_point.transform.position);
+        if (ground.Raycast(ray, out float dist))
+        {
+            Vector3 p = ray.GetPoint(dist);
+            Enemy_spawn_point.transform.position = new Vector3(Enemy_spawn_point.transform.position.x, Enemy_spawn_point.transform.position.y, p.z);
+        }
+        Enemy_spawn_point.reset_spawn_index();
         for (int n = 0; n < EnemySpawn.Count; n++)
         {
             //set_enemy_spawn_position();
@@ -521,8 +532,8 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     #endregion
     #region 화면
-    [UnityEngine.Range(0.5f, 1)]
-    public float set_spawn_position_meter_by_viewport;
+    [UnityEngine.Range(0.5f, 1.5f)]
+    public float set_spawn_position_meter_by_viewport=1.15f;
     public float viewport_snab_meter_z;
     public Camera GameCamera;
     public Vector3 screenCenter; 

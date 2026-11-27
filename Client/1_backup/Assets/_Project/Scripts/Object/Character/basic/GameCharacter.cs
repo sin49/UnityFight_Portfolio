@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -42,11 +43,18 @@ public class GameCharacter : _GameOBj, Character {
             else
             {
                 is_target_on_distance = true;
+
+                rgd.linearVelocity=new Vector3(0, rgd.linearVelocity.y, 0);
+                if (is_animation)
+                {
+                    C_ani.stop_move_animation();
+                }
                 //if (!is_LB_can_use_anywhere && Auto_LB)
                 //    use_LB();
                 Character_Act();
             }
         }
+
         #region backup
         //if (target_distance != 9999 && target_distance > information.distancenumber)
         //{
@@ -69,6 +77,14 @@ public class GameCharacter : _GameOBj, Character {
         //}
         #endregion
     }
+
+    // Animator가 포즈를 쓴 뒤에 모델(자식)을 본체 기준 위치로 고정
+    void LateUpdate()
+    {
+        if (model == null) return;
+        model.localPosition = modelOffset;
+        model.localRotation = Quaternion.identity;
+    }
     #region 캐릭터
 
     public string ID;
@@ -89,7 +105,9 @@ public class GameCharacter : _GameOBj, Character {
     public Team T { get; set; }
     public int MAX_hp;
 
-    
+    [SerializeField]
+    Vector3 modelOffset=new Vector3(0, -1, 0);
+    Transform model;
     [SerializeField]
     protected int _ATK;
     public int ATK { get { return _ATK; } set { _ATK = value; } }
@@ -147,17 +165,12 @@ public class GameCharacter : _GameOBj, Character {
         current_hp = MAX_hp;
         current_atk = ATK;
         var a = this.GetComponent<CapsuleCollider>();
-        if (ID == "e00")
-        {
-            if (transform.childCount > 0)
-            {
-          
-                Transform model = transform.GetChild(0);
-                Vector3 vec3 = new Vector3(0, -1, 0);
-                model.localPosition = vec3;
-                model.localRotation = Quaternion.identity;
-            }
+        if(transform.childCount > 0) { 
+            model = transform.GetChild(0);
+            model.localPosition = modelOffset;
+            model.localRotation = Quaternion.identity;
         }
+
         HitteDamageNumber = 1;
         deadbody_duration = 0.5f;
         rgd.freezeRotation = true;
@@ -358,6 +371,7 @@ public class GameCharacter : _GameOBj, Character {
             foreach(Action<Character_action> a in Action_handler)
             {
                 a.Invoke(_current_action);
+                BattleMetricsRecorder.CountAction();
             }
         }
     }
@@ -530,7 +544,6 @@ public class GameCharacter : _GameOBj, Character {
         Action_handler.Add(C_ani.active_action_animation);
         Move_handler.Add(C_ani.active_Move_animation);
         Hitted_Handler.Add((a)=> { C_ani.active_Damaged_animation(); });
-        frame_handelr.Add(C_ani.resetmodeltransform);
     }
     protected override void register_Handler()
     {
