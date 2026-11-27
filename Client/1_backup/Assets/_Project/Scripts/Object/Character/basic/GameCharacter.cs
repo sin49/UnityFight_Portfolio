@@ -711,6 +711,18 @@ public class GameCharacter : _GameOBj, Character {
             is_animation = false;
         }
     }
+    // 화면 밖에서 밀려 들어오는 동안 걷는 연출, 도착하면 멈춤
+    protected override void OnViewportPush(Vector3 dir)
+    {
+        if (!is_animation || C_ani == null) return;
+        if (dir == Vector3.zero)
+        {
+            C_ani.stop_move_animation();
+            return;
+        }
+        C_ani.active_Move_animation();
+        transform.rotation = Quaternion.LookRotation(dir);
+    }
 
 
     #endregion

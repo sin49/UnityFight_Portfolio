@@ -155,8 +155,15 @@ foreach(Action<float> act in CantHandle_handler)
         rgd.linearVelocity = v;
 
         if (viewport_position.x <= 0.95f && viewport_position.x >= 0.05f && viewport_position.y >= 0.2f && viewport_position.y <= 1.05f)
+        {
             on_viewport = true;
+            OnViewportPush(Vector3.zero);   // 화면 안에 도착 → 이동 연출 끝
+        }
+        else
+            OnViewportPush(dir);            // 화면 안으로 밀려 들어오는 중 → 이동 연출
     }
+    // 화면 밖에서 밀려 들어오는 동안 호출. dir == zero면 도착(멈춤). 연출은 자식 클래스가 담당
+    protected virtual void OnViewportPush(Vector3 dir) { }
     Vector3 viewport_position;
 
     void snap_to_viewport()
