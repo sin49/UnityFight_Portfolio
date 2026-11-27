@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,8 +11,8 @@ public class LimitBurst : attack_basic
         off_LB_situaltion();
     }
    
-    //ÇÙ½É! LB¹ßµ¿ ½Ã LBÀÇ ´ë»ó°ú ¼±¾ğ ´ë»ó¿Ü¿¡´Â Àü¿ø ºñÈ°¼ºÈ­
-    //LB¹ßµ¿ÇÑ Ä³¸¯ÅÍ ÀÌ¿ÜÀÇ Ä³¸¯ÅÍÀÇ ¿¡´Ï¸ŞÀÌ¼Ç corutine»óÅÂ¸¦ º¸°üÇÏ°í idle&ÇÇ°İ¸¸ ¹ßµ¿½ÃÅ°°Ô ¸¸µé±â
+    //í•µì‹¬! LBë°œë™ ì‹œ LBì˜ ëŒ€ìƒê³¼ ì„ ì–¸ ëŒ€ìƒì™¸ì—ëŠ” ì „ì› ë¹„í™œì„±í™”
+    //LBë°œë™í•œ ìºë¦­í„° ì´ì™¸ì˜ ìºë¦­í„°ì˜ ì—ë‹ˆë©”ì´ì…˜ corutineìƒíƒœë¥¼ ë³´ê´€í•˜ê³  idle&í”¼ê²©ë§Œ ë°œë™ì‹œí‚¤ê²Œ ë§Œë“¤ê¸°
     public virtual void on_LB_situaltion()
     {
 

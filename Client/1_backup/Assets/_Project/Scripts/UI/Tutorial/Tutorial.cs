@@ -1,4 +1,4 @@
-using menu;
+ï»¿using menu;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -47,7 +47,7 @@ public class Tutorial : ScriptMessageBox
     {
         base.MessageBoxOutPutCompleteCheck();
         //index++;
-        //Debug.Log("index°¡ ¿Ã¶ú½À´Ï´Ù:" + index);
+        //Debug.Log("indexê°€ ì˜¬ëìŠµë‹ˆë‹¤:" + index);
         //textscript = TextScriptReader.SliceTextScript(MessageScript, index.ToString());
     }
     void ActiveUIFence(int n)
@@ -65,34 +65,34 @@ public class Tutorial : ScriptMessageBox
         //764.8704,-469
         yellowframe.transform.localPosition = yellowFramePosition[n];
         yellowframe.sizeDelta = yellowframeWH[n];
-        Debug.Log("ÇÁ·¹ÀÓÀ» ÀÌµ¿½ÃÄ×½À´Ï´Ù:" + yellowFramePosition[n]);
+        Debug.Log("í”„ë ˆì„ì„ ì´ë™ì‹œì¼°ìŠµë‹ˆë‹¤:" + yellowFramePosition[n]);
         yellowframe.gameObject.SetActive(true);
     }
     CharactersSelectUI selectui;
     CharacterUpgradeUI upgradeui;
-    //ÇÏµå ÄÚµù
+    //í•˜ë“œ ì½”ë”©
     IEnumerator Tutorial1()
     {
 
-        //Main¿¡¼­ ºÎÅÍ °ÔÀÓ ÇÃ·¹ÀÌ±îÁö
+        //Mainì—ì„œ ë¶€í„° ê²Œì„ í”Œë ˆì´ê¹Œì§€
         //StartCoroutine(OutputMessageBox(textscript));
         while (index <= ScriptNumber)
         {
          
-            switch (index)//ÇÏµå ÄÚµùÀ¸·Î È­»ìÇ¥ È°¼ºÈ­&¹öÆ° ÅëÁ¦¸¦ ½ÇÇàÇÑ´Ù
-            {//¹öÆ° ÅëÁ¦ ¹æ¹ı:1.ÀÌ¹ÌÁö·Î °¡¸²¸·À» ¸¸µç´Ù-¸¸µé ¶§¸¸ ±ÍÂú°í ÄÚµå·Î ¹öÆ° ÅëÁ¦ ¾ÈÇØµµ µÊ
-             //2.ÄÚµå¸¦ ÅëÇØ ¹öÆ°ÀÇ onclick,interactableÀ» Á¦¾îÇÑ´Ù-¹öÆ°´­·Á¾ß µÇ´Â ¼ø°£¸¶´Ù 
-             //»õ·Î Á¦¾îÇØ¾ßÇÔ ¹öÆ°À» ªO´Â °úÁ¤¿¡ ¸Ş¸ğ¸®µµ Àâ¾Æ¸ÔÀ» °ÍÀ¸·Î ÃßÁ¤
-             //°á·Ğ: 1¹øÀÌ ¹«½ÄÇÏÁö¸¸ ¾ĞµµÀûÀ¸·Î ÁÁ¾Æº¸ÀÓ
-             //°¡¸²¸·Àº Åõ¸íÀ¸·Î ¸¸µé°í °­Á¶ ÇÁ·¹ÀÓÀ¸·Î Ç¥½Ã
-             //0-0Å¬¸®¾î º¸»óÀ¸·Î °æÇèÄ¡ ¾ÆÀÌÅÛ Ãß°¡
-             //Ä³¸¯ÅÍ °­È­ ºÎºĞ ³Ê¹« ±ÍÂú°Ô ÇÏÁö¸»°í ·¹º§ ºÎºĞ¸¸ Ã³¸®
-             //°­È­ ºÎºĞ¿¡¼­ °æÇèÄ¡·Î °­È­ÇÏ´Â ºÎºĞ Ãß°¡
+            switch (index)//í•˜ë“œ ì½”ë”©ìœ¼ë¡œ í™”ì‚´í‘œ í™œì„±í™”&ë²„íŠ¼ í†µì œë¥¼ ì‹¤í–‰í•œë‹¤
+            {//ë²„íŠ¼ í†µì œ ë°©ë²•:1.ì´ë¯¸ì§€ë¡œ ê°€ë¦¼ë§‰ì„ ë§Œë“ ë‹¤-ë§Œë“¤ ë•Œë§Œ ê·€ì°®ê³  ì½”ë“œë¡œ ë²„íŠ¼ í†µì œ ì•ˆí•´ë„ ë¨
+             //2.ì½”ë“œë¥¼ í†µí•´ ë²„íŠ¼ì˜ onclick,interactableì„ ì œì–´í•œë‹¤-ë²„íŠ¼ëˆŒë ¤ì•¼ ë˜ëŠ” ìˆœê°„ë§ˆë‹¤ 
+             //ìƒˆë¡œ ì œì–´í•´ì•¼í•¨ ë²„íŠ¼ì„ ì°¿ëŠ” ê³¼ì •ì— ë©”ëª¨ë¦¬ë„ ì¡ì•„ë¨¹ì„ ê²ƒìœ¼ë¡œ ì¶”ì •
+             //ê²°ë¡ : 1ë²ˆì´ ë¬´ì‹í•˜ì§€ë§Œ ì••ë„ì ìœ¼ë¡œ ì¢‹ì•„ë³´ì„
+             //ê°€ë¦¼ë§‰ì€ íˆ¬ëª…ìœ¼ë¡œ ë§Œë“¤ê³  ê°•ì¡° í”„ë ˆì„ìœ¼ë¡œ í‘œì‹œ
+             //0-0í´ë¦¬ì–´ ë³´ìƒìœ¼ë¡œ ê²½í—˜ì¹˜ ì•„ì´í…œ ì¶”ê°€
+             //ìºë¦­í„° ê°•í™” ë¶€ë¶„ ë„ˆë¬´ ê·€ì°®ê²Œ í•˜ì§€ë§ê³  ë ˆë²¨ ë¶€ë¶„ë§Œ ì²˜ë¦¬
+             //ê°•í™” ë¶€ë¶„ì—ì„œ ê²½í—˜ì¹˜ë¡œ ê°•í™”í•˜ëŠ” ë¶€ë¶„ ì¶”ê°€
                 case 0:
                     UpdateMessageBox();
                     break;
                 case 2:
-                    Debug.Log("case 2¿¡ ÁøÀÔÇÔ");
+                    Debug.Log("case 2ì— ì§„ì…í•¨");
                     activeYeloowframe(0);
                     ActiveUIFence(1);
                     yield return new WaitUntil(()=>Menu.instance.StageUI.transform.parent.gameObject.activeSelf);
@@ -101,7 +101,7 @@ public class Tutorial : ScriptMessageBox
              
 
                     break;
-                case 3://main Å¬¸¯
+                case 3://main í´ë¦­
                     activeYeloowframe(1);
                     ActiveUIFence(2);
                     yield return new WaitUntil(
@@ -112,7 +112,7 @@ public class Tutorial : ScriptMessageBox
                         UpdateMessageBox();
 
                     break;
-                case 4://0-0 Å¬¸¯
+                case 4://0-0 í´ë¦­
                     activeYeloowframe(2);
                     ActiveUIFence(3);
                     yield return new WaitUntil(
@@ -133,7 +133,7 @@ public class Tutorial : ScriptMessageBox
                 //case 8:
 
                 //    break;
-                case 9://½ÃÀÛ ¹öÆ°
+                case 9://ì‹œì‘ ë²„íŠ¼
                     activeYeloowframe(4);
                     ActiveUIFence(4);
                     yield return new WaitUntil(
@@ -144,7 +144,7 @@ public class Tutorial : ScriptMessageBox
                         UpdateMessageBox();
 
                     break;
-                case 11://Ä³¸¯ÅÍ ¸®½ºÆ® Ã¹¹øÂ° Ä³¸¯ÅÍ,¾Æ´Ï¸é µÎ¹øÂ° Ä³¸¯ÅÍ Å¬¸¯
+                case 11://ìºë¦­í„° ë¦¬ìŠ¤íŠ¸ ì²«ë²ˆì§¸ ìºë¦­í„°,ì•„ë‹ˆë©´ ë‘ë²ˆì§¸ ìºë¦­í„° í´ë¦­
                     activeYeloowframe(5);
                     ActiveUIFence(5);
                     yield return new WaitUntil(
@@ -154,7 +154,7 @@ public class Tutorial : ScriptMessageBox
 
                     
                     break;
-                case 13://½ÃÀÛ ¹öÆ°
+                case 13://ì‹œì‘ ë²„íŠ¼
                     activeYeloowframe(6);
                     ActiveUIFence(6);
                     DontDestroyOnLoad(this);
@@ -171,8 +171,8 @@ public class Tutorial : ScriptMessageBox
                         UpdateMessageBox();
 
                     break;
-                    //¹æ¹ı 1:ÀÎ°ÔÀÓ¿ë Æ©Åä¸®¾ó µû·Î ¸¸µé±â
-                    //¹æ¹ı 2:Don'tdestroyOnload·Î ÇÑ °÷¿¡ ¸¸µé±â
+                    //ë°©ë²• 1:ì¸ê²Œì„ìš© íŠœí† ë¦¬ì–¼ ë”°ë¡œ ë§Œë“¤ê¸°
+                    //ë°©ë²• 2:Don'tdestroyOnloadë¡œ í•œ ê³³ì— ë§Œë“¤ê¸°
                 case 14:
                     Time.timeScale = 0;
                     if (Input.GetMouseButton(0) && !LoadManager.instance.onload/*|| Input.touchCount > 0*/)
@@ -217,7 +217,7 @@ public class Tutorial : ScriptMessageBox
                     }
                  
                     break;
-                case 18://Æ¯¼ö±â »ç¿ë
+                case 18://íŠ¹ìˆ˜ê¸° ì‚¬ìš©
 
                     //Time.timeScale = 1;
                     Time.timeScale = 1;
@@ -232,7 +232,7 @@ public class Tutorial : ScriptMessageBox
                     Time.timeScale=0;
                     yield return new WaitUntil(()=>
                    EventSystem.current.currentSelectedGameObject!=null && EventSystem.current.currentSelectedGameObject.GetComponent<ChracterGameIconUI>()!=null
-                     );//¹öÆ° ´©¸¥°Å·Î È®ÀÎ 1. eventsystemÀ¸·Î È®ÀÎ2.Ä³¸¯ÅÍ ´É·ÂÄ¡·Î È®ÀÎ
+                     );//ë²„íŠ¼ ëˆ„ë¥¸ê±°ë¡œ í™•ì¸ 1. eventsystemìœ¼ë¡œ í™•ì¸2.ìºë¦­í„° ëŠ¥ë ¥ì¹˜ë¡œ í™•ì¸
                     Time.timeScale = 1;
                     Messagebox.transform.parent.gameObject.SetActive(false);
                     yellowframe.gameObject.SetActive(false);
@@ -250,7 +250,7 @@ public class Tutorial : ScriptMessageBox
 
                     
                     break;
-                case 21://½ºÅ×ÀÌÁö ¿Ï·á
+                case 21://ìŠ¤í…Œì´ì§€ ì™„ë£Œ
                     activeYeloowframe(9);
                     ActiveUIFence(8);
 
@@ -269,7 +269,7 @@ public class Tutorial : ScriptMessageBox
 
                     
                     break;
-                case 22://Ä³¸¯ÅÍ ¹öÆ°
+                case 22://ìºë¦­í„° ë²„íŠ¼
                     activeYeloowframe(10);
                     ActiveUIFence(9);
                     yield return new WaitUntil(() => Menu.instance.CharacterUI.transform.parent.gameObject.activeSelf);
@@ -279,7 +279,7 @@ public class Tutorial : ScriptMessageBox
                     
                     break;
 
-                case 23://Ä³¸¯ÅÍ ¸®½ºÆ® Ã¹¹øÂ° ¾ÆÀÌÅÛ
+                case 23://ìºë¦­í„° ë¦¬ìŠ¤íŠ¸ ì²«ë²ˆì§¸ ì•„ì´í…œ
                     activeYeloowframe(11);
                     ActiveUIFence(5);
                     yield return new WaitUntil(() => Menu.instance.CharacterUI.CharacterUpgrade.activeSelf);
@@ -289,7 +289,7 @@ public class Tutorial : ScriptMessageBox
 
                     
                     break;
-                case 25://·¹º§ ¹öÆ°
+                case 25://ë ˆë²¨ ë²„íŠ¼
                     activeYeloowframe(12);
                     ActiveUIFence(10);
                     yield return new WaitUntil(()=>upgradeui.LVUpgradeUI.gameObject.activeSelf);
@@ -298,7 +298,7 @@ public class Tutorial : ScriptMessageBox
                     yellowframe.gameObject.SetActive(false);
                     
                     break;
-                case 27://´İ±â
+                case 27://ë‹«ê¸°
                     activeYeloowframe(13);
                     ActiveUIFence(11);
                     yield return new WaitUntil(() => !upgradeui.LVUpgradeUI.gameObject.activeSelf);
@@ -308,7 +308,7 @@ public class Tutorial : ScriptMessageBox
                     
                     break;
                   
-                case 28://¸ŞÀÎ ¹öÆ°
+                case 28://ë©”ì¸ ë²„íŠ¼
                     activeYeloowframe(14);
                     ActiveUIFence(12);
                     yield return new WaitUntil(() => Menu.instance.MainUI.gameObject.activeSelf);

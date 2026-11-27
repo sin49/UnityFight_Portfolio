@@ -16,13 +16,11 @@ public class _GameOBj : MonoBehaviour,GameObj
     }
     protected bool checker()
     {
-    //�켱����0��: ĳ���� Ȱ��ȭ ����
             if (!object_activasion)
         {
     
             return false;
         }
-        //�켱����1��:ĳ���� ��� ����
         if (isDie)
         {
           
@@ -37,13 +35,12 @@ public class _GameOBj : MonoBehaviour,GameObj
            
             return false;
         }
-        //�켱���� 2��:����Ʈ ���ο� ���� ����
         if (check_viewport && !handle_object_by_viewport())
         {
   
             return false;
         }
-        if (cant_handle_time >0)//���� �Ұ�
+        if (cant_handle_time >0)
         {
            
 foreach(Action<float> act in CantHandle_handler)
@@ -61,7 +58,7 @@ foreach(Action<float> act in CantHandle_handler)
         initialize_handler();
     }
   
-    protected virtual void Initialized()//�ʱ�ȭ
+    protected virtual void Initialized()
     {
 
         object_activasion = false;
@@ -78,7 +75,7 @@ foreach(Action<float> act in CantHandle_handler)
         if(isShader)
             initialize_shader();
     }
-    #region Ȱ��ȭ
+    #region 활성화
     public bool object_activasion;
     Vector3 velocity_buffer;
     public virtual void active_obj()
@@ -96,8 +93,8 @@ foreach(Action<float> act in CantHandle_handler)
     }
     #endregion
 
-    #region ����
-    public float deadbody_duration { get; set; }//���� �ð�
+    #region 사망
+    public float deadbody_duration { get; set; }
     protected bool is_pulling;
     protected bool isDie;
    protected virtual void _Destroy()
@@ -111,7 +108,7 @@ foreach(Action<float> act in CantHandle_handler)
     }
     #endregion
 
-    #region �����
+    #region 물리
     protected Rigidbody rgd;
     protected float speed=1;
   
@@ -124,16 +121,16 @@ foreach(Action<float> act in CantHandle_handler)
     }
 
     #endregion
-    #region ���� �Ұ�
+    #region 행동 불가
     protected float cant_handle_time;
     public void set_cant_handle_time(float f)
     {
         cant_handle_time = f > cant_handle_time ? f : cant_handle_time;
     }
     #endregion
-    #region ����Ʈó��
-    protected bool on_viewport;//����Ʈ�� �����ϴ°�?
-    bool check_viewport;//����Ʈ�� ������ �޴°�?
+    #region 뷰포트 처리
+    protected bool on_viewport;
+    bool check_viewport;
     void go_to_viewport()
     {
        
@@ -234,7 +231,7 @@ foreach(Action<float> act in CantHandle_handler)
         shader.active_Transparent_Shader(deadbody_duration);
     }
     #endregion
-    #region �ڵ鷯
+    #region 핸들러
     protected List<Action> _Destroy_handler=new List<Action>();
     protected List<Action<float>> CantHandle_handler=new List<Action<float>>();
     protected virtual void initialize_handler()

@@ -1,4 +1,4 @@
-
+ï»¿
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -83,7 +83,7 @@ namespace menu
             }
             else
             {
-                Debug.Log("½ºÅÃ Å©±â ¿À·ù");
+                Debug.Log("ìŠ¤íƒ í¬ê¸° ì˜¤ë¥˜");
             }
         }
         public readonly float backbuttonbuffer = 0.1f;

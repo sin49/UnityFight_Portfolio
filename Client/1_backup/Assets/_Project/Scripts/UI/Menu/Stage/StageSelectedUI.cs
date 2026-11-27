@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -74,7 +74,7 @@ namespace menu
                         sum++;
                 }
             }
-            ProgressText.text = $"¡¯«‡µµ: {sum / (dictionary.Count * 3) * 100}% ({sum}/{dictionary.Count * 3})";
+            ProgressText.text = $"ÏßÑÌñâÎèÑ: {sum / (dictionary.Count * 3) * 100}% ({sum}/{dictionary.Count * 3})";
         }
     }
 }

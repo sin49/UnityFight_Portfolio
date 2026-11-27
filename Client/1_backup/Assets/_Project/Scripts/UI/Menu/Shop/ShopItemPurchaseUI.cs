@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -49,7 +49,7 @@ namespace menu
         void PurchaseButtonInput()
         {
             //i.Amount -= count;
-            Debug.Log("±¸¸Å ½ÃÀÛ");
+            Debug.Log("êµ¬ë§¤ ì‹œì‘");
 
            GameManager.instance. CurrentShopList[index].Amount -= count;
             StartCoroutine(GameManager.instance.SaveShopList(GameManager.instance.CurrentShopList,
@@ -67,13 +67,13 @@ namespace menu
                 {
                     chooseitem.UpdateItemDatas(i);
                     shop.notifyObserver(GameManager.instance.Account.get_item(i.Needitemid));
-                    //¸®½ºÆ®´Â °»½Å ¹× ÀúÀå ¿Ï·á ÀÌÁ¦ »óÁ¡uiÀÇ ¸®½ºÆ®¸¦ ¾÷µ¥ÀÌÆ® ÇØ¾ßÇÔ
-                    //ui¸®½ºÆ®ÀÇ 
+                    //ë¦¬ìŠ¤íŠ¸ëŠ” ê°±ì‹  ë° ì €ì¥ ì™„ë£Œ ì´ì œ ìƒì uiì˜ ë¦¬ìŠ¤íŠ¸ë¥¼ ì—…ë°ì´íŠ¸ í•´ì•¼í•¨
+                    //uië¦¬ìŠ¤íŠ¸ì˜ 
 
                     this.gameObject.SetActive(false);
 
                     GameManager.instance.DeactiveInvisibleBG();
-                    Debug.Log("±¸¸Å ¿Ş·á");
+                    Debug.Log("êµ¬ë§¤ ì™¼ë£Œ");
                 }));
                 
            
@@ -90,7 +90,7 @@ namespace menu
              
 
             //    shop.notifyObserver(GameManager.instance.Account.get_item(i.Needitemid));
-            //   //¸®½ºÆ® °»½Å
+            //   //ë¦¬ìŠ¤íŠ¸ ê°±ì‹ 
             //    this.gameObject.SetActive(false);
             //    GameManager.instance.DeactiveInvisibleBG();
 

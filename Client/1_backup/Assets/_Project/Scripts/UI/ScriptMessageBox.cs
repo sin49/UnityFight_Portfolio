@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -20,7 +20,7 @@ protected bool MessageBoxOutPutComplete;
     {
         Messagebox.text = null;
 
-        //ÀÓ½Ã¤Ç¤Ğ¤¾¤½
+        //ì„ì‹œã…—ã… ã…ã…
         MessageOutputSpeed = MessageOutputnormalSpeed;
     }
    public string textscript;
@@ -30,7 +30,7 @@ protected bool MessageBoxOutPutComplete;
     }
     public void riseTextindex() {
         index++;
-        Debug.Log("index°¡ ¿Ã¶ú½À´Ï´Ù:" + index);
+        Debug.Log("indexê°€ ì˜¬ëìŠµë‹ˆë‹¤:" + index);
         textscript = TextScriptReader.SliceTextScript(MessageScript, index.ToString());
     }
   public virtual  IEnumerator OutputMessageBox(string script)

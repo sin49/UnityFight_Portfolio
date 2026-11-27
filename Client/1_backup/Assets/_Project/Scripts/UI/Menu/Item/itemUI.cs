@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -105,7 +105,7 @@ namespace menu
                 DescriptionText.text = SelectItem.data.desc;
                 NameText.text = SelectItem.data.Name;
                 ItemIcon.sprite = SelectItem.data.itemSprite;
-                AmountText.text = SelectItem.Amount+"°³ º¸À¯ Áß";
+                AmountText.text = SelectItem.Amount+"ê°œ ë³´ìœ  ì¤‘";
             }
             else
             {

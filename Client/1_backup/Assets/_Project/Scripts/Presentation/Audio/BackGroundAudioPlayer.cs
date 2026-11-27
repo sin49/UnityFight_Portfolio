@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,21 +7,21 @@ using UnityEngine.Rendering;
 public class BackGroundAudioPlayer : Audio_Player
 {
 
-    [Header("Å¸ÀÌÆ²")]
+    [Header("íƒ€ì´í‹€")]
     public float TitleLoop_Time;
     public float TitleLoopLength;
     [Range(0,1)]
     public float TitleBackGroundVolume;
     public AudioClip TitleBGAudioClip;
 
-    [Header("¸ŞÀÎ")]
+    [Header("ë©”ì¸")]
     public float mainLoop_Time;
     public float mainLoopLength;
     [Range(0, 1)]
     public float mainBackGroundVolume;
     public AudioClip mainBGAudioClip;
 
-    [Header("½ºÅ×ÀÌÁö")]
+    [Header("ìŠ¤í…Œì´ì§€")]
     public float stageLoop_Time;
     public float stageLoopLength;
     [Range(0, 1)]

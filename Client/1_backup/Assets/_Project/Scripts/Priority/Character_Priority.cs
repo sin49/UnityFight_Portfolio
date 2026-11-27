@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 namespace PrioritySystem
@@ -25,7 +25,7 @@ namespace PrioritySystem
                 else
                     t = Team.Enemy;
             }
-            Debug.Log($"{obj.name}ÀÌ ¿ì¼±¼øÀ§ Å½»ö ¾Ë°í¸®ÁòÀ» ½ÇÇà\n ÆÀÀº {obj.T} ÀÌ±â¿¡ {t}¸¦ Å½»ö\n  ÀÔ·Â°©Àº {a}");
+            Debug.Log($"{obj.name}ì´ ìš°ì„ ìˆœìœ„ íƒìƒ‰ ì•Œê³ ë¦¬ì¦˜ì„ ì‹¤í–‰\n íŒ€ì€ {obj.T} ì´ê¸°ì— {t}ë¥¼ íƒìƒ‰\n  ì…ë ¥ê°‘ì€ {a}");
             initialize_List(t);
             List<GameCharacter> targets;
             switch (p)

@@ -1,8 +1,8 @@
-
+ï»¿
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-//sort¹öÆ° °ü·ÃÀº ¿©±â°¡ ¸Â¾Æ
+//sortë²„íŠ¼ ê´€ë ¨ì€ ì—¬ê¸°ê°€ ë§ì•„
 namespace menu { 
 public class CharacterListSort : MonoBehaviour
 {
@@ -23,19 +23,19 @@ public class CharacterListSort : MonoBehaviour
                     sortButtonText.text = "LV";
                     break;
                 case (int)charactersortoption1.name:
-                    sortButtonText.text = "ÀÌ¸§";
+                    sortButtonText.text = "ì´ë¦„";
                     break;
                 case (int)charactersortoption1.position:
-                    sortButtonText.text = "Æ÷Áö¼Ç";
+                    sortButtonText.text = "í¬ì§€ì…˜";
                     break;
             }
             switch (GameManager.instance.GamePlayCache.CharacterSortOption2)
             {
                 case (int)charactersortoption2.Desc:
-                    sortButtonText.text += "/³»¸²Â÷¼ø";
+                    sortButtonText.text += "/ë‚´ë¦¼ì°¨ìˆœ";
                     break;
                 case (int)charactersortoption2.Asc:
-                    sortButtonText.text += "/¿À¸§Â÷¼ø";
+                    sortButtonText.text += "/ì˜¤ë¦„ì°¨ìˆœ";
                     break;
                
             }

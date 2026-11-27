@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -92,7 +92,7 @@ namespace menu
         void UpdateInfo()
         {
             StageNameText.text = info.name;
-            needstaminaText.text = $"ÇÊ¿ä ½ºÅ×¹Ì³ª :{info.StaminaNeed}";
+            needstaminaText.text = $"í•„ìš” ìŠ¤í…Œë¯¸ë‚˜ :{info.StaminaNeed}";
             int n = 0;
             foreach (CharacterData d in info.SpawnCharacterList)
             {
@@ -110,12 +110,12 @@ namespace menu
             for(int i = 0; i < data.stagemission.Count; i++)
             {
                 if (data.stagemission[i].Clear)
-                    MissionList[i].text = "¡Ú" + MissionList[i].text.Substring(1);
+                    MissionList[i].text = "â˜…" + MissionList[i].text.Substring(1);
                 else
-                    MissionList[i].text = "¡Ù" + MissionList[i].text.Substring(1);
+                    MissionList[i].text = "â˜†" + MissionList[i].text.Substring(1);
             }
            
-            EnoughLVText.text = $"ÀûÁ¤ ·¹º§ {n / info.SpawnCharacterList.Count}";
+            EnoughLVText.text = $"ì ì • ë ˆë²¨ {n / info.SpawnCharacterList.Count}";
         }
         private void Awake()
         {

@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Player1_Skill1 : attack_basic
 {
-    //°¡Àå °¡±î¿î ´ë»ó¿¡°Ô °ø°İ·ÂÀÇ 125%+(·¹º§´ç 8%)ÀÇ ÇÇÇØ¸¦ ÁÜ
+    //ê°€ì¥ ê°€ê¹Œìš´ ëŒ€ìƒì—ê²Œ ê³µê²©ë ¥ì˜ 125%+(ë ˆë²¨ë‹¹ 8%)ì˜ í”¼í•´ë¥¼ ì¤Œ
 
     protected override void attack_by_type(int ATK, List<GameCharacter> obj_list)
     {

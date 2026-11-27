@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -15,7 +15,7 @@ public class CameramoveTest : MonoBehaviour
     void Update()
     {
         //z_move = (target_gc.transform.position.z - Stage._stage.screenCenter.z) * speed_weight * Time.deltaTime;
-        //yÃàÀ» 30µµ È¸Àü
+        //yì¶•ì„ 30ë„ íšŒì „
         transform.Translate(Vector3.forward * Time.deltaTime, Space.World);
         //this.transform.position = new Vector3(this.transform.position.x, 10, this.transform.position.z);
 

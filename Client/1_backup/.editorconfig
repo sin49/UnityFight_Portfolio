@@ -1,0 +1,5 @@
+root = true
+
+# 한글 주석이 GitHub·다른 PC에서 깨지지 않도록 C# 소스는 UTF-8(BOM)로 저장
+[*.cs]
+charset = utf-8-bom

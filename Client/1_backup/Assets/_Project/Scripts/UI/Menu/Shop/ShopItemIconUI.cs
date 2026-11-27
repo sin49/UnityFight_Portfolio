@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -50,7 +50,7 @@ namespace menu
             }
             if (item.Amount <= 0)
             {
-                amountText.text = "<color=#FF0000>Ç°ÀıµÊ</color>";
+                amountText.text = "<color=#FF0000>í’ˆì ˆë¨</color>";
                 ItemButton.interactable = false;
             }
             else

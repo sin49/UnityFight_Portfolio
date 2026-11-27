@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -75,43 +75,43 @@ public class PlayerCharacterEditor: Editor
     }
     void MakeSkillClassOnGUI(SerializedProperty property)
     {
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("ActionDesc"), new GUIContent("Çàµ¿ À¯Çü"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("ActionDesc"), new GUIContent("í–‰ë™ ìœ í˜•"));
         if (property.FindPropertyRelative("ActionDesc").enumValueIndex == (int)ActionDescription.Buff)
         {
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("bufftype"), new GUIContent("È¿°ú Á¾·ù"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("bufftype"), new GUIContent("íš¨ê³¼ ì¢…ë¥˜"));
 
-            EditorGUILayout.LabelField("È¿°ú À§·ÂÀº È¿°ú¿¡ µû¶ó »ç¿ëµÇÁö ¾ÊÀ» ¼öµµ ÀÖÀ½");
-          EditorGUILayout.PropertyField(property.FindPropertyRelative("figure"), new GUIContent("È¿°ú À§·Â"));
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("figureByMaxLV"), new GUIContent("ÃÖ´ë ·¹º§ È¿°ú À§·Â"));
+            EditorGUILayout.LabelField("íš¨ê³¼ ìœ„ë ¥ì€ íš¨ê³¼ì— ë”°ë¼ ì‚¬ìš©ë˜ì§€ ì•Šì„ ìˆ˜ë„ ìˆìŒ");
+          EditorGUILayout.PropertyField(property.FindPropertyRelative("figure"), new GUIContent("íš¨ê³¼ ìœ„ë ¥"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("figureByMaxLV"), new GUIContent("ìµœëŒ€ ë ˆë²¨ íš¨ê³¼ ìœ„ë ¥"));
 
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPower"), new GUIContent("Áö¼Ó ½Ã°£(s)"));
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPowerByMaxLV"), new GUIContent("·¹º§ º° »ó½Â Áö¼Ó ½Ã°£(s)"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPower"), new GUIContent("ì§€ì† ì‹œê°„(s)"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPowerByMaxLV"), new GUIContent("ë ˆë²¨ ë³„ ìƒìŠ¹ ì§€ì† ì‹œê°„(s)"));
         }
         else if (property.FindPropertyRelative("ActionDesc").enumValueIndex == (int)ActionDescription.Debuff)
         {
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("debufftype"), new GUIContent("È¿°ú Á¾·ù"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("debufftype"), new GUIContent("íš¨ê³¼ ì¢…ë¥˜"));
 
-            EditorGUILayout.LabelField("È¿°ú À§·ÂÀº È¿°ú¿¡ µû¶ó »ç¿ëµÇÁö ¾ÊÀ» ¼öµµ ÀÖÀ½");
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("figure"), new GUIContent("È¿°ú À§·Â"));
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("figureByMaxLV"), new GUIContent("ÃÖ´ë ·¹º§ È¿°ú À§·Â"));
+            EditorGUILayout.LabelField("íš¨ê³¼ ìœ„ë ¥ì€ íš¨ê³¼ì— ë”°ë¼ ì‚¬ìš©ë˜ì§€ ì•Šì„ ìˆ˜ë„ ìˆìŒ");
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("figure"), new GUIContent("íš¨ê³¼ ìœ„ë ¥"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("figureByMaxLV"), new GUIContent("ìµœëŒ€ ë ˆë²¨ íš¨ê³¼ ìœ„ë ¥"));
 
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPower"), new GUIContent("Áö¼Ó ½Ã°£(s)"));
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPowerByMaxLV"), new GUIContent("·¹º§ º° »ó½Â Áö¼Ó ½Ã°£(s)"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPower"), new GUIContent("ì§€ì† ì‹œê°„(s)"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("EffectPowerByMaxLV"), new GUIContent("ë ˆë²¨ ë³„ ìƒìŠ¹ ì§€ì† ì‹œê°„(s)"));
         }
         else
         {
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("figure"), new GUIContent("¹èÀ²(%)"));
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("figureByMaxLV"), new GUIContent("ÃÖ´ë ·¹º§  ¹èÀ²(%)"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("figure"), new GUIContent("ë°°ìœ¨(%)"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("figureByMaxLV"), new GUIContent("ìµœëŒ€ ë ˆë²¨  ë°°ìœ¨(%)"));
         }
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("target_team"), new GUIContent("¸ñÇ¥ ÆÀ"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("target_team"), new GUIContent("ëª©í‘œ íŒ€"));
 
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("attacktype"), new GUIContent("°ø°İ Á¾·ù"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("attacktype"), new GUIContent("ê³µê²© ì¢…ë¥˜"));
         if(property.FindPropertyRelative("attacktype").enumValueIndex!=(int)AttackType.single)
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("attacksize"), new GUIContent("°ø°İ ¹üÀ§"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("attacksize"), new GUIContent("ê³µê²© ë²”ìœ„"));
 
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("priority"), new GUIContent("¿ì¼±¼øÀ§ Á¤·Ä±âÁØ"));
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("PrioritySort"), new GUIContent("¿ì¼±¼øÀ§ ¸ñÇ¥±âÁØ"));
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("TargetMemberNumber"), new GUIContent("¸ñÇ¥ ´ë»ó ¼ö"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("priority"), new GUIContent("ìš°ì„ ìˆœìœ„ ì •ë ¬ê¸°ì¤€"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("PrioritySort"), new GUIContent("ìš°ì„ ìˆœìœ„ ëª©í‘œê¸°ì¤€"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("TargetMemberNumber"), new GUIContent("ëª©í‘œ ëŒ€ìƒ ìˆ˜"));
 
       
     }
@@ -123,16 +123,16 @@ public class PlayerCharacterEditor: Editor
         bold.fontStyle = FontStyle.Bold;
        
         bold.normal.textColor = Color.white;
-        EditorGUILayout.LabelField("Ä³¸¯ÅÍ", bold);
+        EditorGUILayout.LabelField("ìºë¦­í„°", bold);
        
         EditorGUI.BeginChangeCheck();
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("ID"), new GUIContent("¾ÆÀÌµğ"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("ID"), new GUIContent("ì•„ì´ë””"));
         if (EditorGUI.EndChangeCheck())
         {
            ID.stringValue = CharacterContentMapping.Canonicalize(ID.stringValue);
            SetPlayerActInterface(ID.stringValue);
         }
-        if (GUILayout.Button("ÃÊ±âÈ­"))
+        if (GUILayout.Button("ì´ˆê¸°í™”"))
         {
     
             c.information = new CharacterInformation();
@@ -141,49 +141,49 @@ public class PlayerCharacterEditor: Editor
             
         }
 
-        EditorGUILayout.PropertyField(chrname, new GUIContent("ÀÌ¸§"));
-        EditorGUILayout.LabelField("¼³¸í");
+        EditorGUILayout.PropertyField(chrname, new GUIContent("ì´ë¦„"));
+        EditorGUILayout.LabelField("ì„¤ëª…");
         info.FindPropertyRelative("Desc").stringValue = EditorGUILayout.TextArea(info.FindPropertyRelative("Desc").stringValue);
-        EditorGUILayout.PropertyField(portrait, new GUIContent("ÃÊ»óÈ­"));
+        EditorGUILayout.PropertyField(portrait, new GUIContent("ì´ˆìƒí™”"));
         EditorGUILayout.LabelField("\n");
-        EditorGUILayout.LabelField("´É·ÂÄ¡", bold);
-        EditorGUILayout.LabelField("·¹º§:" +LV.intValue.ToString());
-        EditorGUILayout.LabelField("µî±Ş:" + grade.intValue.ToString());
+        EditorGUILayout.LabelField("ëŠ¥ë ¥ì¹˜", bold);
+        EditorGUILayout.LabelField("ë ˆë²¨:" +LV.intValue.ToString());
+        EditorGUILayout.LabelField("ë“±ê¸‰:" + grade.intValue.ToString());
         GUILayout.BeginHorizontal();
-        EditorGUILayout.LabelField("ÃÖ´ë Ã¼·Â:" + info.FindPropertyRelative("BaseHP").intValue.ToString() + $"+({info.FindPropertyRelative("HP_Grownth").floatValue * LV.intValue})");
-        EditorGUILayout.LabelField("ÇöÀç Ã¼·Â:" + currenthp.intValue.ToString());
+        EditorGUILayout.LabelField("ìµœëŒ€ ì²´ë ¥:" + info.FindPropertyRelative("BaseHP").intValue.ToString() + $"+({info.FindPropertyRelative("HP_Grownth").floatValue * LV.intValue})");
+        EditorGUILayout.LabelField("í˜„ì¬ ì²´ë ¥:" + currenthp.intValue.ToString());
         GUILayout.EndHorizontal();
         GUILayout.BeginHorizontal();
-        EditorGUILayout.LabelField("ÃÖ´ë °ø°İ·Â:" + info.FindPropertyRelative("BaseATK").intValue.ToString() + $"+({info.FindPropertyRelative("ATK_Grownth").floatValue * LV.intValue})");
-        EditorGUILayout.LabelField("ÇöÀç °ø°İ·Â:" + currentatk.intValue.ToString());
+        EditorGUILayout.LabelField("ìµœëŒ€ ê³µê²©ë ¥:" + info.FindPropertyRelative("BaseATK").intValue.ToString() + $"+({info.FindPropertyRelative("ATK_Grownth").floatValue * LV.intValue})");
+        EditorGUILayout.LabelField("í˜„ì¬ ê³µê²©ë ¥:" + currentatk.intValue.ToString());
         GUILayout.EndHorizontal();
         GUILayout.BeginHorizontal();
-        EditorGUILayout.LabelField("»ç°Å¸®:" + info.FindPropertyRelative("distancenumber").intValue.ToString());
-        EditorGUILayout.LabelField("Æ÷Áö¼Ç:" + info.FindPropertyRelative("position").enumDisplayNames[info.FindPropertyRelative("position").enumValueIndex]);
+        EditorGUILayout.LabelField("ì‚¬ê±°ë¦¬:" + info.FindPropertyRelative("distancenumber").intValue.ToString());
+        EditorGUILayout.LabelField("í¬ì§€ì…˜:" + info.FindPropertyRelative("position").enumDisplayNames[info.FindPropertyRelative("position").enumValueIndex]);
         GUILayout.EndHorizontal();
         EditorGUILayout.LabelField("\n");
-        EditorGUILayout.LabelField("´É·ÂÄ¡ ¼³Á¤", bold);
+        EditorGUILayout.LabelField("ëŠ¥ë ¥ì¹˜ ì„¤ì •", bold);
         GUILayout.BeginHorizontal();
   
-       EditorGUILayout.PropertyField(LV, new GUIContent("·¹º§"));
-        EditorGUILayout.PropertyField(grade, new GUIContent("µî±Ş"));
+       EditorGUILayout.PropertyField(LV, new GUIContent("ë ˆë²¨"));
+        EditorGUILayout.PropertyField(grade, new GUIContent("ë“±ê¸‰"));
         GUILayout.EndHorizontal();
 
         GUILayout.BeginHorizontal();
-        EditorGUILayout.PropertyField( info.FindPropertyRelative("BaseHP"), new GUIContent("Ã¼·Â ÃÊ±âÄ¡"));
+        EditorGUILayout.PropertyField( info.FindPropertyRelative("BaseHP"), new GUIContent("ì²´ë ¥ ì´ˆê¸°ì¹˜"));
        
-         EditorGUILayout.PropertyField(info.FindPropertyRelative("HP_Grownth"), new GUIContent("Ã¼·Â ¼ºÀåÄ¡"));
+         EditorGUILayout.PropertyField(info.FindPropertyRelative("HP_Grownth"), new GUIContent("ì²´ë ¥ ì„±ì¥ì¹˜"));
 
         GUILayout.EndHorizontal();
        
         GUILayout.BeginHorizontal();
 
-        EditorGUILayout.PropertyField(info.FindPropertyRelative("BaseATK"), new GUIContent("°ø°İ·Â ÃÊ±âÄ¡"));
-        EditorGUILayout.PropertyField(info.FindPropertyRelative("ATK_Grownth"), new GUIContent("°ø°İ·Â ¼ºÀåÄ¡"));
+        EditorGUILayout.PropertyField(info.FindPropertyRelative("BaseATK"), new GUIContent("ê³µê²©ë ¥ ì´ˆê¸°ì¹˜"));
+        EditorGUILayout.PropertyField(info.FindPropertyRelative("ATK_Grownth"), new GUIContent("ê³µê²©ë ¥ ì„±ì¥ì¹˜"));
         GUILayout.EndHorizontal();
         GUILayout.BeginHorizontal();
         EditorGUI.BeginChangeCheck();
-        info.FindPropertyRelative("distancenumber").intValue = EditorGUILayout.IntSlider("»ç°Å¸®", info.FindPropertyRelative("distancenumber").intValue, 2, 50);
+        info.FindPropertyRelative("distancenumber").intValue = EditorGUILayout.IntSlider("ì‚¬ê±°ë¦¬", info.FindPropertyRelative("distancenumber").intValue, 2, 50);
      
         if (EditorGUI.EndChangeCheck())
         {
@@ -196,45 +196,45 @@ public class PlayerCharacterEditor: Editor
                 info.FindPropertyRelative("position").enumValueIndex = (int)Position.back;
           
         }
-        c.T = (Team)EditorGUILayout.EnumPopup("ÆÀ",c.T);
+        c.T = (Team)EditorGUILayout.EnumPopup("íŒ€",c.T);
         GUILayout.EndHorizontal();
 
         EditorGUILayout.LabelField("\n");
 
 
-        EditorGUILayout.LabelField("Çàµ¿", bold);
+        EditorGUILayout.LabelField("í–‰ë™", bold);
         EditorGUILayout.LabelField("\n");
        
 
 
 
-            EditorGUILayout.PropertyField(normal.FindPropertyRelative("action"), new GUIContent("ÇÔ¼ö¸¦ ÀÔ·Â(±âº» °ª(attack_basic))"));
+            EditorGUILayout.PropertyField(normal.FindPropertyRelative("action"), new GUIContent("í•¨ìˆ˜ë¥¼ ì…ë ¥(ê¸°ë³¸ ê°’(attack_basic))"));
 
                 if (GetActionType.checkType(normal.FindPropertyRelative("action").stringValue) == false)
                 {
-                    EditorGUILayout.LabelField("ÇÔ¼ö Å½»ö ½ÇÆĞ");
+                    EditorGUILayout.LabelField("í•¨ìˆ˜ íƒìƒ‰ ì‹¤íŒ¨");
             }
             else
             {
                
                  GUILayout.BeginHorizontal();
 
-            normal_folder = EditorGUILayout.BeginFoldoutHeaderGroup(normal_folder, "ÀÏ¹İ °ø°İ" + ":" + normal.FindPropertyRelative("action").stringValue);
-            if (GUILayout.Button("Ãß°¡"))
+            normal_folder = EditorGUILayout.BeginFoldoutHeaderGroup(normal_folder, "ì¼ë°˜ ê³µê²©" + ":" + normal.FindPropertyRelative("action").stringValue);
+            if (GUILayout.Button("ì¶”ê°€"))
             {
                     c.information.actionset.Add("normal");
             }
             GUILayout.EndHorizontal();
             if (normal_folder)
             {
-                    EditorGUILayout.PropertyField(normal.FindPropertyRelative("skillname"), new GUIContent("ÀÌ¸§"));
-                    EditorGUILayout.LabelField("¼³¸í");
+                    EditorGUILayout.PropertyField(normal.FindPropertyRelative("skillname"), new GUIContent("ì´ë¦„"));
+                    EditorGUILayout.LabelField("ì„¤ëª…");
                     normal.FindPropertyRelative("skilldescription").stringValue=  EditorGUILayout.TextArea( normal.FindPropertyRelative("skilldescription").stringValue, GUILayout.MinHeight(80));
 
-                    EditorGUILayout.PropertyField(normal.FindPropertyRelative("init_time"), new GUIContent("½ÃÀü ½Ã°£"));
+                    EditorGUILayout.PropertyField(normal.FindPropertyRelative("init_time"), new GUIContent("ì‹œì „ ì‹œê°„"));
                     SerializedProperty List = normal.FindPropertyRelative("ActionDesc");
             
-                if (GUILayout.Button("±â´É Ãß°¡"))
+                if (GUILayout.Button("ê¸°ëŠ¥ ì¶”ê°€"))
                     {
                         c.information.normalattack.ActionDesc.Add(new ActionClass());
                     }
@@ -245,9 +245,9 @@ public class PlayerCharacterEditor: Editor
                     for(int n = 0; n < List.arraySize; n++)
                     {
                         EditorGUILayout.LabelField("\n");
-                        EditorGUILayout.LabelField($"{n+1} ¹ø ±â´É");
+                        EditorGUILayout.LabelField($"{n+1} ë²ˆ ê¸°ëŠ¥");
                         MakeSkillClassOnGUI(List.GetArrayElementAtIndex(n));
-                    if (GUILayout.Button("±â´É »èÁ¦"))
+                    if (GUILayout.Button("ê¸°ëŠ¥ ì‚­ì œ"))
                     {
                         c.information.normalattack.ActionDesc.RemoveAt(n);
                     }
@@ -260,7 +260,7 @@ public class PlayerCharacterEditor: Editor
 
         EditorGUILayout.LabelField("\n");
         EditorGUI.BeginChangeCheck();
-        skill.arraySize= EditorGUILayout.IntSlider(new GUIContent("½ºÅ³ °¹¼ö"), skill.arraySize,0,10);
+        skill.arraySize= EditorGUILayout.IntSlider(new GUIContent("ìŠ¤í‚¬ ê°¯ìˆ˜"), skill.arraySize,0,10);
        
         if (skill.arraySize != 0)
         {
@@ -272,19 +272,19 @@ public class PlayerCharacterEditor: Editor
                 {
                     skill.GetArrayElementAtIndex(i).FindPropertyRelative("action").stringValue = "attack_basic";
                 }
-                EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("action"), new GUIContent($"{i + 1}¹ø ½ºÅ³ÀÇ ÇÔ¼ö¸¦ ÀÔ·Â"));
+                EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("action"), new GUIContent($"{i + 1}ë²ˆ ìŠ¤í‚¬ì˜ í•¨ìˆ˜ë¥¼ ì…ë ¥"));
                 if (GetActionType.checkType(skill.GetArrayElementAtIndex(i).FindPropertyRelative("action").stringValue) == false)
                 {
-                    EditorGUILayout.LabelField("ÇÔ¼ö Å½»ö ½ÇÆĞ");
+                    EditorGUILayout.LabelField("í•¨ìˆ˜ íƒìƒ‰ ì‹¤íŒ¨");
                 }
                 else
                 {
            
                 GUILayout.BeginHorizontal();
 
-                skill_folder[i] = EditorGUILayout.BeginFoldoutHeaderGroup(skill_folder[i], "½ºÅ³" + (i + 1) + ":" + skill.GetArrayElementAtIndex(i).FindPropertyRelative("action").stringValue);
+                skill_folder[i] = EditorGUILayout.BeginFoldoutHeaderGroup(skill_folder[i], "ìŠ¤í‚¬" + (i + 1) + ":" + skill.GetArrayElementAtIndex(i).FindPropertyRelative("action").stringValue);
 
-                if (GUILayout.Button("Ãß°¡"))
+                if (GUILayout.Button("ì¶”ê°€"))
                 {
                     c.information.actionset.Add("skill" + (i + 1));
                 }
@@ -292,15 +292,15 @@ public class PlayerCharacterEditor: Editor
                 GUILayout.EndHorizontal();
                 if (skill_folder[i])
                 {
-                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillname"), new GUIContent("ÀÌ¸§"));
-                        EditorGUILayout.LabelField("¼³¸í");
+                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillname"), new GUIContent("ì´ë¦„"));
+                        EditorGUILayout.LabelField("ì„¤ëª…");
                         
                         skill.GetArrayElementAtIndex(i).FindPropertyRelative("skilldescription").stringValue = EditorGUILayout.TextArea(skill.GetArrayElementAtIndex(i).FindPropertyRelative("skilldescription").stringValue, GUILayout.MinHeight(80));
-                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ActionType"), new GUIContent("Å¸ÀÔ"));
-                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("init_time"), new GUIContent("½ÃÀü ½Ã°£"));
+                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ActionType"), new GUIContent("íƒ€ì…"));
+                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("init_time"), new GUIContent("ì‹œì „ ì‹œê°„"));
 
                         SerializedProperty List = skill.GetArrayElementAtIndex(i).FindPropertyRelative("ActionDesc");
-                        if (GUILayout.Button("±â´É Ãß°¡"))
+                        if (GUILayout.Button("ê¸°ëŠ¥ ì¶”ê°€"))
                         {
                             c.information.skills[i].ActionDesc.Add(new ActionClass());
                         }
@@ -311,24 +311,24 @@ public class PlayerCharacterEditor: Editor
                         for (int n = 0; n < List.arraySize; n++)
                         {
                             EditorGUILayout.LabelField("\n");
-                            EditorGUILayout.LabelField($"{n + 1} ¹ø ±â´É");
+                            EditorGUILayout.LabelField($"{n + 1} ë²ˆ ê¸°ëŠ¥");
                             MakeSkillClassOnGUI(List.GetArrayElementAtIndex(n));
-                            if (GUILayout.Button("±â´É »èÁ¦"))
+                            if (GUILayout.Button("ê¸°ëŠ¥ ì‚­ì œ"))
                             {
                                 c.information.skills[i].ActionDesc.RemoveAt(n);
                             }
                             EditorGUILayout.LabelField("\n");
                         }
 
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("AtkPercent"), new GUIContent("°ø°İ·Â¹èÀ²(%)"));
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ATKUpgPer"), new GUIContent("·¹º§ º° »ó½Â ¹èÀ²(%)"));
-                        //skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("½ºÅ³ ·¹º§"), skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue, 1, 10);
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("target_team"), new GUIContent("¸ñÇ¥ ÆÀ"));
+                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("AtkPercent"), new GUIContent("ê³µê²©ë ¥ë°°ìœ¨(%)"));
+                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ATKUpgPer"), new GUIContent("ë ˆë²¨ ë³„ ìƒìŠ¹ ë°°ìœ¨(%)"));
+                        //skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("ìŠ¤í‚¬ ë ˆë²¨"), skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue, 1, 10);
+                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("target_team"), new GUIContent("ëª©í‘œ íŒ€"));
 
 
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("priority"), new GUIContent("¿ì¼±¼øÀ§ Á¤·Ä±âÁØ"));
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("PrioritySort"), new GUIContent("¿ì¼±¼øÀ§ ¸ñÇ¥±âÁØ"));
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("TargetMemberNumber"), new GUIContent("¸ñÇ¥ ´ë»ó ¼ö"));
+                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("priority"), new GUIContent("ìš°ì„ ìˆœìœ„ ì •ë ¬ê¸°ì¤€"));
+                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("PrioritySort"), new GUIContent("ìš°ì„ ìˆœìœ„ ëª©í‘œê¸°ì¤€"));
+                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("TargetMemberNumber"), new GUIContent("ëª©í‘œ ëŒ€ìƒ ìˆ˜"));
 
                     }
                 EditorGUILayout.EndFoldoutHeaderGroup();
@@ -336,34 +336,34 @@ public class PlayerCharacterEditor: Editor
 
             }
         }else
-            EditorGUILayout.LabelField("½ºÅ³ ¾øÀ½");
+            EditorGUILayout.LabelField("ìŠ¤í‚¬ ì—†ìŒ");
 
         EditorGUILayout.LabelField("\n");
-        lbcheck= GUILayout.Toggle(lbcheck, "ÇÊ»ì±â »ç¿ë ¿©ºÎ");
+        lbcheck= GUILayout.Toggle(lbcheck, "í•„ì‚´ê¸° ì‚¬ìš© ì—¬ë¶€");
         if (lbcheck)
         {
-            EditorGUILayout.PropertyField(LB.FindPropertyRelative("action"), new GUIContent("ÇÊ»ì±â ÇÔ¼ö¸¦ ÀÔ·Â(±âº» °ª:attack_basic)"));
+            EditorGUILayout.PropertyField(LB.FindPropertyRelative("action"), new GUIContent("í•„ì‚´ê¸° í•¨ìˆ˜ë¥¼ ì…ë ¥(ê¸°ë³¸ ê°’:attack_basic)"));
             if (GetActionType.checkType(LB.FindPropertyRelative("action").stringValue) == false)
             {
-                EditorGUILayout.LabelField("ÇÔ¼ö Å½»ö ½ÇÆĞ");
+                EditorGUILayout.LabelField("í•¨ìˆ˜ íƒìƒ‰ ì‹¤íŒ¨");
             }
             else
             {
 
                 GUILayout.BeginHorizontal();
 
-                lbfolder = EditorGUILayout.BeginFoldoutHeaderGroup(lbfolder, "ÇÊ»ì±â" + ":" + LB.FindPropertyRelative("action").stringValue);
+                lbfolder = EditorGUILayout.BeginFoldoutHeaderGroup(lbfolder, "í•„ì‚´ê¸°" + ":" + LB.FindPropertyRelative("action").stringValue);
 
                 GUILayout.EndHorizontal();
                 if (lbfolder)
                 {
-                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("skillname"), new GUIContent("ÀÌ¸§"));
-                    EditorGUILayout.LabelField("¼³¸í");
+                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("skillname"), new GUIContent("ì´ë¦„"));
+                    EditorGUILayout.LabelField("ì„¤ëª…");
                     LB.FindPropertyRelative("skilldescription").stringValue= EditorGUILayout.TextArea(LB.FindPropertyRelative("skilldescription").stringValue, GUILayout.MinHeight(80));
-                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("ActionType"), new GUIContent("Å¸ÀÔ"));
-                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("init_time"), new GUIContent("½ÃÀü ½Ã°£"));
+                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("ActionType"), new GUIContent("íƒ€ì…"));
+                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("init_time"), new GUIContent("ì‹œì „ ì‹œê°„"));
                     SerializedProperty List = LB.FindPropertyRelative("ActionDesc");
-                    if (GUILayout.Button("±â´É Ãß°¡"))
+                    if (GUILayout.Button("ê¸°ëŠ¥ ì¶”ê°€"))
                     {
                         c.information.LB.ActionDesc.Add(new ActionClass());
                     }
@@ -374,30 +374,30 @@ public class PlayerCharacterEditor: Editor
                     for (int n = 0; n < List.arraySize; n++)
                     {
                         EditorGUILayout.LabelField("\n");
-                        EditorGUILayout.LabelField($"{n + 1} ¹ø ±â´É");
+                        EditorGUILayout.LabelField($"{n + 1} ë²ˆ ê¸°ëŠ¥");
                         MakeSkillClassOnGUI(List.GetArrayElementAtIndex(n));
-                        if (GUILayout.Button("±â´É »èÁ¦"))
+                        if (GUILayout.Button("ê¸°ëŠ¥ ì‚­ì œ"))
                         {
                             c.information.LB.ActionDesc.RemoveAt(n);
                         }
                         EditorGUILayout.LabelField("\n");
                     }
 
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("AtkPercent"), new GUIContent("°ø°İ·Â¹èÀ²(%)"));
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("ATKUpgPer"), new GUIContent("·¹º§ ºñ·Ê ÃÖ´ë »ó½Â ¹èÀ²(%)"));
-                    //LB.FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("½ºÅ³ ·¹º§"), LB.FindPropertyRelative("skillLV").intValue, 1, 10);
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("target_team"), new GUIContent("¸ñÇ¥ ÆÀ"));
+                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("AtkPercent"), new GUIContent("ê³µê²©ë ¥ë°°ìœ¨(%)"));
+                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("ATKUpgPer"), new GUIContent("ë ˆë²¨ ë¹„ë¡€ ìµœëŒ€ ìƒìŠ¹ ë°°ìœ¨(%)"));
+                    //LB.FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("ìŠ¤í‚¬ ë ˆë²¨"), LB.FindPropertyRelative("skillLV").intValue, 1, 10);
+                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("target_team"), new GUIContent("ëª©í‘œ íŒ€"));
 
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("priority"), new GUIContent("¿ì¼±¼øÀ§ Á¤·Ä±âÁØ"));
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("PrioritySort"), new GUIContent("¿ì¼±¼øÀ§ ¸ñÇ¥±âÁØ"));
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("TargetMemberNumber"), new GUIContent("¸ñÇ¥ ´ë»ó ¼ö"));
+                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("priority"), new GUIContent("ìš°ì„ ìˆœìœ„ ì •ë ¬ê¸°ì¤€"));
+                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("PrioritySort"), new GUIContent("ìš°ì„ ìˆœìœ„ ëª©í‘œê¸°ì¤€"));
+                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("TargetMemberNumber"), new GUIContent("ëª©í‘œ ëŒ€ìƒ ìˆ˜"));
 
                 }
                 EditorGUILayout.EndFoldoutHeaderGroup();
             }
         }
         else
-            EditorGUILayout.LabelField("ÇÊ»ì±â ¾øÀ½");
+            EditorGUILayout.LabelField("í•„ì‚´ê¸° ì—†ìŒ");
 
         EditorGUILayout.LabelField("\n");
         string actionset = "";
@@ -407,35 +407,35 @@ public class PlayerCharacterEditor: Editor
         }
         if (actionset.Length != 0)
             actionset = actionset.Substring(0, actionset.Length - 1);
-        EditorGUILayout.LabelField("Çàµ¿ ¼ø¼­:" +actionset);
+        EditorGUILayout.LabelField("í–‰ë™ ìˆœì„œ:" +actionset);
         if (actionset.Length != 0)
         {
-            if (GUILayout.Button("Çàµ¿ »©±â"))
+            if (GUILayout.Button("í–‰ë™ ë¹¼ê¸°"))
             {
                 c.information.actionset.RemoveAt(c.information.actionset.Count-1);
             }
         }
         EditorGUILayout.LabelField("\n");
-        EditorGUILayout.LabelField("½¦ÀÌ´õ ¼³Á¤", bold);
-        EditorGUILayout.PropertyField(isshader,new GUIContent("½¦ÀÌ´õ"));
+        EditorGUILayout.LabelField("ì‰ì´ë” ì„¤ì •", bold);
+        EditorGUILayout.PropertyField(isshader,new GUIContent("ì‰ì´ë”"));
         if (isshader.boolValue)
         {
-            EditorGUILayout.PropertyField(material, new GUIContent("¸ŞÅÍ¸®¾ó"));
+            EditorGUILayout.PropertyField(material, new GUIContent("ë©”í„°ë¦¬ì–¼"));
 
-            EditorGUILayout.PropertyField(color, new GUIContent("»ö±ò"));
+            EditorGUILayout.PropertyField(color, new GUIContent("ìƒ‰ê¹”"));
         }
 
         EditorGUILayout.LabelField("\n");
-        EditorGUILayout.LabelField("¿¡´Ï¸ŞÀÌ¼Ç ¼³Á¤", bold);
-        EditorGUILayout.PropertyField(isanimation, new GUIContent("¿¡´Ï¸ŞÀÌ¼Ç"));
+        EditorGUILayout.LabelField("ì—ë‹ˆë©”ì´ì…˜ ì„¤ì •", bold);
+        EditorGUILayout.PropertyField(isanimation, new GUIContent("ì—ë‹ˆë©”ì´ì…˜"));
         if (isanimation.boolValue)
         {
           
-            EditorGUILayout.PropertyField(this_ani_controller, new GUIContent("¿¡´Ï¸ŞÀÌ¼Ç ¹«ºê"));
+            EditorGUILayout.PropertyField(this_ani_controller, new GUIContent("ì—ë‹ˆë©”ì´ì…˜ ë¬´ë¸Œ"));
 
         }
         EditorGUILayout.LabelField("\n");
-        if (GUILayout.Button("µ¥ÀÌÅÍ ¸¸µé±â"))
+        if (GUILayout.Button("ë°ì´í„° ë§Œë“¤ê¸°"))
         {
              this.c.information.normalattack.action_name = "normal";
             for(int i=0;i < this.c.information.skills.Length; i++)
@@ -469,8 +469,8 @@ public class PlayerCharacterEditor: Editor
             u.createChracterInformation(c);
 
         }
-        Characterlock = EditorGUILayout.Toggle("Ä³¸¯ÅÍ Àá±İ ¼³Á¤", Characterlock);
-        if (GUILayout.Button("ÇÃ·¹ÀÌ¾îºí Ä³¸¯ÅÍ µ¥ÀÌÅÍ »ı¼º"))
+        Characterlock = EditorGUILayout.Toggle("ìºë¦­í„° ì ê¸ˆ ì„¤ì •", Characterlock);
+        if (GUILayout.Button("í”Œë ˆì´ì–´ë¸” ìºë¦­í„° ë°ì´í„° ìƒì„±"))
         {
 
             PlayerData d = new PlayerData

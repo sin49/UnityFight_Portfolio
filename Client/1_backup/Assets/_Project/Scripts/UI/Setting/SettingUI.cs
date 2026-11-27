@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -37,7 +37,7 @@ public class SettingUI : MonoBehaviour
         BGAudioSlider.MaxCount = 100;
         SEAudioSlider.MaxCount = 100;
         BGAudioSlider.SetSliderVauleChangeInput((f) => {
-            Debug.Log("BG °ª º¯°æ °¨ÁöµÊ °ª:"+f);
+            Debug.Log("BG ê°’ ë³€ê²½ ê°ì§€ë¨ ê°’:"+f);
             if (f != 0)
             {
                 GameManager.instance.audiomixer.SetFloat("BG", Mathf.Log10(f) * 10);

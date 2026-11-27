@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -11,7 +11,7 @@ using Newtonsoft.Json;
 
 public partial class LoadManager : MonoBehaviour
 {
-   //Ä³¸¯ÅÍ ½ºÇÁ¶óÀÌÆ®µµ ¾ÆÀÌÅÛÀÌ¶û ºñ½ÁÇÏ°Ô ¹Ì¸® ·ÎµåÇÏ´Â ½ÄÀ¸·Î
+   //ìºë¦­í„° ìŠ¤í”„ë¼ì´íŠ¸ë„ ì•„ì´í…œì´ë‘ ë¹„ìŠ·í•˜ê²Œ ë¯¸ë¦¬ ë¡œë“œí•˜ëŠ” ì‹ìœ¼ë¡œ
 
 
     public bool onload;
@@ -219,7 +219,7 @@ public partial class LoadManager : MonoBehaviour
            
             List<string> StageinfoIDs=new List<string>();
            
-            //µ¥ÀÌÅÍ Ãß°¡
+            //ë°ì´í„° ì¶”ê°€
             foreach (StageInformation item in list) {
                 if(
                 !GameManager.instance.Account.get_StageList().ContainsKey(item.ID))
@@ -293,14 +293,14 @@ public partial class LoadManager : MonoBehaviour
     public TextAsset DummyAccount;
     public UserAccountData loaddummyAccount()
     {
-        Debug.Log("´õ¹Ì °èÁ¤ »ı¼º");
+        Debug.Log("ë”ë¯¸ ê³„ì • ìƒì„±");
         var networkMember = convertTextasset<UserAccountDataNetworkMember>(DummyAccount);
 
-        // 2. ½ÇÁ¦ µ¥ÀÌÅÍ Å¬·¡½º »ı¼º ¹× ¸®½ºÆ® ÃÊ±âÈ­
+        // 2. ì‹¤ì œ ë°ì´í„° í´ë˜ìŠ¤ ìƒì„± ë° ë¦¬ìŠ¤íŠ¸ ì´ˆê¸°í™”
         UserAccountData dummy = new UserAccountData();
         dummy.initializelist();
 
-        // 3. GetNetworkMember ÇÔ¼ö¸¦ ÅëÇØ List µ¥ÀÌÅÍ¸¦ Dictionary·Î ¾ÈÀüÇÏ°Ô º¯È¯
+        // 3. GetNetworkMember í•¨ìˆ˜ë¥¼ í†µí•´ List ë°ì´í„°ë¥¼ Dictionaryë¡œ ì•ˆì „í•˜ê²Œ ë³€í™˜
         dummy.GetNetworkMember(networkMember);
 
         return dummy;
@@ -328,9 +328,9 @@ public partial class LoadManager : MonoBehaviour
         PushCharacterdbsLoadRequest(characterIds, list => characterJsonReady = list.TrueForAll(info => info != null));
        
         yield return StartCoroutine(LoadAllItemJsonWithLegacySpritesAsync());
-        Debug.Log("¾ÆÀÌÅÛ È£Ãâ");
+        Debug.Log("ì•„ì´í…œ í˜¸ì¶œ");
         yield return StartCoroutine (LoadAllCharacterPortraitsAddressableAsync());
-        Debug.Log("Ä³¸¯ÅÍ È£Ãâ");
+        Debug.Log("ìºë¦­í„° í˜¸ì¶œ");
         GameManager.instance.Account.loadPlayerSprites();
 
         GameManager.instance.Account.PushItemDicLoadRequest();
@@ -456,7 +456,7 @@ public partial class LoadManager : MonoBehaviour
                 loadedcharacter[i].GetComponent<GameCharacter>().setAnimation(List[i]);
             }
         });
-        //ÀÌ°Ô ÀÌ·¸°Ô Èûµé°Ô ·ÎµåÇØ¾ß ÇÏ´Â ÀÏÀÎ°¡....
+        //ì´ê²Œ ì´ë ‡ê²Œ í˜ë“¤ê²Œ ë¡œë“œí•´ì•¼ í•˜ëŠ” ì¼ì¸ê°€....
         PushCharacterSFX("Hit", (Sounds) =>
         {
             Character_Audio_Player AudioPlayer;
@@ -584,7 +584,7 @@ public partial class LoadManager : MonoBehaviour
 
 
         Stage._stage.ResetStage(info,characters, Players, playerdatas);
-        Debug.Log("¸®·Îµù ¿Ï·á");
+        Debug.Log("ë¦¬ë¡œë”© ì™„ë£Œ");
     }
 
     public void BackMainMenu(StageInformation info)

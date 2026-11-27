@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Net;
 using UnityEngine;
@@ -133,9 +133,9 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        Debug.Log("´ë±â ½Ã°£ ÃÊ°ú");
-                        GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ " +
-                                "¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                        Debug.Log("ëŒ€ê¸° ì‹œê°„ ì´ˆê³¼");
+                        GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ " +
+                                "ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
                         yield break;
                     }
                     yield return null;
@@ -233,9 +233,9 @@ namespace network
                         timer += Time.fixedDeltaTime;
                         if (timer > ServerRespondWaitingTime)
                         {
-                            Debug.Log("´ë±â ½Ã°£ ÃÊ°ú Åë½Å ¿À·ù");
-                            GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ " +
-                                "¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                            Debug.Log("ëŒ€ê¸° ì‹œê°„ ì´ˆê³¼ í†µì‹  ì˜¤ë¥˜");
+                            GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ " +
+                                "ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
 
                             yield break;
                         }
@@ -253,7 +253,7 @@ namespace network
             {
                 if (GameManager.instance.ServerMessage == "ShopList Save Compete")
                 {
-                    Debug.Log("»óÁ¡ ÀúÀå ¼º°ø");
+                    Debug.Log("ìƒì  ì €ì¥ ì„±ê³µ");
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -262,16 +262,16 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        Debug.Log("´ë±â ½Ã°£ ÃÊ°ú Åë½Å ¿À·ù");
-                        GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ " +
-                            "¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                        Debug.Log("ëŒ€ê¸° ì‹œê°„ ì´ˆê³¼ í†µì‹  ì˜¤ë¥˜");
+                        GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ " +
+                            "ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
                         
                         yield break;
                     }
                     yield return null;
                 }
             }
-            //rerollcount »ç¿ë ¾ÈÇÔ
+            //rerollcount ì‚¬ìš© ì•ˆí•¨
 
         }
         
@@ -293,9 +293,9 @@ namespace network
                         timer += Time.fixedDeltaTime;
                         if (timer > ServerRespondWaitingTime)
                         {
-                            Debug.Log("´ë±â ½Ã°£ ÃÊ°ú Åë½Å ¿À·ù");
-                            GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ " +
-                                "¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                            Debug.Log("ëŒ€ê¸° ì‹œê°„ ì´ˆê³¼ í†µì‹  ì˜¤ë¥˜");
+                            GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ " +
+                                "ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
 
                             yield break;
                         }
@@ -313,7 +313,7 @@ namespace network
             {
                 if (GameManager.instance.ServerMessage == "ShopList Load Complete")
                 {
-                    Debug.Log("»óÁ¡ ºÒ·Á¿À±â ¼º°ø");
+                    Debug.Log("ìƒì  ë¶ˆë ¤ì˜¤ê¸° ì„±ê³µ");
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -322,9 +322,9 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        Debug.Log("´ë±â ½Ã°£ ÃÊ°ú Åë½Å ¿À·ù");
-                        GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ " +
-                            "¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                        Debug.Log("ëŒ€ê¸° ì‹œê°„ ì´ˆê³¼ í†µì‹  ì˜¤ë¥˜");
+                        GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ " +
+                            "ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
                         yield break;
                     }
                     yield return null;
@@ -355,7 +355,7 @@ namespace network
             network.Send(new C_CreateAccountData { name = name }.Write());
             yield return WaitForAccountResponse("account create Complete", true);
         }
-        public void updateAccount(UserAccountData data)//µ¿±âÈ­ ¿µ¾î ªO¾Æ¼­ ¼öÁ¤
+        public void updateAccount(UserAccountData data)//ë™ê¸°í™” ì˜ì–´ ì°¿ì•„ì„œ ìˆ˜ì •
         {
 
         }

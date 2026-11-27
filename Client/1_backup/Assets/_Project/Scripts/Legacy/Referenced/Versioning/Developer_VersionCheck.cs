@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -26,12 +26,12 @@ public class Developer_VersionCheck : MonoBehaviour
         this.FilePath = FilePath;
 
         inputfield.text = Version;
-        VersionText.text = FileName + " ¹öÀü:" + Version;
+        VersionText.text = FileName + " ë²„ì „:" + Version;
         UpdateButton.onClick.AddListener(() =>
         {
-            Debug.Log("°»½Å ¿Ï·á\n"+ "ÁÖÀÇ)ÇØ´ç ¿¡¼Â ¹øµé ´Ù½Ã »ı¼ºÇÒ °Í");
+            Debug.Log("ê°±ì‹  ì™„ë£Œ\n"+ "ì£¼ì˜)í•´ë‹¹ ì—ì…‹ ë²ˆë“¤ ë‹¤ì‹œ ìƒì„±í•  ê²ƒ");
             Version = inputfield.text;
-            VersionText.text = FileName + " ¹öÀü:" + Version;
+            VersionText.text = FileName + " ë²„ì „:" + Version;
             File.WriteAllText(FilePath, "Version:"+Version);
         });
         

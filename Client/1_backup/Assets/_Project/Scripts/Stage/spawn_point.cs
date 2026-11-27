@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,7 +16,7 @@ public class spawn_point : MonoBehaviour
         if(c.gameObject.activeSelf)
             c.gameObject.SetActive(false);
         c.transform.SetParent(parenttransform);
-        //distance¿¡ µû¶ó ¹èÄ¡
+        //distanceì— ë”°ë¼ ë°°ì¹˜
         /*  switch (c.this_pos)
           {
               case Position.front:

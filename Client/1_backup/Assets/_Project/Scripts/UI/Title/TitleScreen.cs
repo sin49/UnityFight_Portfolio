@@ -1,4 +1,4 @@
-
+ï»¿
 using System.Collections;
 
 using TMPro;
@@ -33,7 +33,7 @@ public class TitleScreen : MonoBehaviour
 
 
 
-    public void UpdateTitle()//ÃÊ±âÈ­
+    public void UpdateTitle()//ì´ˆê¸°í™”
     {
         inputField.gameObject.SetActive(false);
         ModeChangeFIeld.SetActive(false);
@@ -47,19 +47,19 @@ public class TitleScreen : MonoBehaviour
             UID.text = null;
             UID.gameObject.SetActive(false);
 
-            TitleButton_UID_Text.text = "°èÁ¤\n¿¬°á";
+            TitleButton_UID_Text.text = "ê³„ì •\nì—°ê²°";
             
         }
         else
         {
             UID.gameObject.SetActive(true);
             UID.text = "UID: " + cache.UID;
-            TitleButton_UID_Text.text = "ÃÊ±âÈ­";
+            TitleButton_UID_Text.text = "ì´ˆê¸°í™”";
 
         }
     }
  
-    public void UIDTitleButtonInput()//Á¢¼Ó ¹öÆ° ´­¸²
+    public void UIDTitleButtonInput()//ì ‘ì† ë²„íŠ¼ ëˆŒë¦¼
     {
         InvisibleBG.SetActive(true);
         if (cache == null)
@@ -85,44 +85,44 @@ public class TitleScreen : MonoBehaviour
     }
 
 
-    IEnumerator ConnectAccount(string UID)//°èÁ¤ ¿¬°áÁß ÄÚ·çÆ¾
+    IEnumerator ConnectAccount(string UID)//ê³„ì • ì—°ê²°ì¤‘ ì½”ë£¨í‹´
     {
 
         accountChecker.gameObject.SetActive(true);
-        accountChecker.text = "¿¬°á Áß";
-        yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(UID));//gmaemanageer¿¡ °èÁ¤À» ¿¬°áÇÏ´Â ÄÚ·çÆ¾À» ½ÇÇà ÈÄ ´ë±â
-        //yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(cache.UID));//gmaemanageer¿¡ °èÁ¤À» ¿¬°áÇÏ´Â ÄÚ·çÆ¾À» ½ÇÇà ÈÄ ´ë±â
+        accountChecker.text = "ì—°ê²° ì¤‘";
+        yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(UID));//gmaemanageerì— ê³„ì •ì„ ì—°ê²°í•˜ëŠ” ì½”ë£¨í‹´ì„ ì‹¤í–‰ í›„ ëŒ€ê¸°
+        //yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(cache.UID));//gmaemanageerì— ê³„ì •ì„ ì—°ê²°í•˜ëŠ” ì½”ë£¨í‹´ì„ ì‹¤í–‰ í›„ ëŒ€ê¸°
  
-            if (!GameManager.instance.OnError && GameManager.instance.Account != null)//¿¬°áµÊ
+            if (!GameManager.instance.OnError && GameManager.instance.Account != null)//ì—°ê²°ë¨
             {
                 StartCoroutine(LoadGame());
             }
-            else//¿¬°á¾ÈµÊ
+            else//ì—°ê²°ì•ˆë¨
             {
 
                 accountChecker.gameObject.SetActive(false);
-                GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ ¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
             }
         
 
     }
-    IEnumerator CreateAccount()//uid°¡ ¾øÀ¸¸é °èÁ¤ »ı¼º
+    IEnumerator CreateAccount()//uidê°€ ì—†ìœ¼ë©´ ê³„ì • ìƒì„±
     {
 
         inputField.gameObject.SetActive(true);
         yield return new WaitUntil(() => !inputField.gameObject.activeSelf);
         if(inputField.inputField.text != null)
         {
-            Debug.Log("Ã¼Å©1");
+            Debug.Log("ì²´í¬1");
             string username = inputField.getName();
-            Debug.Log("ÀÔ·ÂµÈ ÀÌ¸§" + username);
+            Debug.Log("ì…ë ¥ëœ ì´ë¦„" + username);
             accountChecker.gameObject.SetActive(true);
-            accountChecker.text = "°èÁ¤ »ı¼º Áß";
+            accountChecker.text = "ê³„ì • ìƒì„± ì¤‘";
             if(!GameManager.instance.singlemode)
             yield return StartCoroutine(GameManager.instance.createaccountcorutine(username));
             else
                 yield return StartCoroutine(GameManager.instance.createaccountcorutineSingle(username));
-            //uid ÀÔ·Â ÈÄ °èÁ¤ »ı¼º
+            //uid ì…ë ¥ í›„ ê³„ì • ìƒì„±
             if (!GameManager.instance.OnError && GameManager.instance.Account != null &&
                 GameManager.instance.Account.uid!=null&&
                 GameManager.instance.Account.uid.Length!=0)
@@ -131,7 +131,7 @@ public class TitleScreen : MonoBehaviour
                 accountChecker.gameObject.SetActive(false);
 
               
-                    Debug.Log(GameManager.instance.Account.uid + "°èÁ´ »ı¼ºµÊ");
+                    Debug.Log(GameManager.instance.Account.uid + "ê³„ì¡ ìƒì„±ë¨");
 
                     StartCoroutine(LoadGame());
            
@@ -140,7 +140,7 @@ public class TitleScreen : MonoBehaviour
             {
 
                 accountChecker.gameObject.SetActive(false);
-                GameManager.instance.ActiveError("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ ¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.");
+                GameManager.instance.ActiveError("ì„œë²„ì™€ì˜ ì—°ê²°ì´ ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
             }
             yield break;
         }
@@ -155,7 +155,7 @@ public class TitleScreen : MonoBehaviour
 
 
 
-    public void StartButtonInput()//½ÃÀÛ¹öÆ° ´­·ÈÀ» ¶§
+    public void StartButtonInput()//ì‹œì‘ë²„íŠ¼ ëˆŒë ¸ì„ ë•Œ
     {
         this.GetComponent<ClickAudioClipUser>().PlayClickSound();
 
@@ -170,13 +170,13 @@ public class TitleScreen : MonoBehaviour
         StartCoroutine(TryStartGame());
     }
     public float TouchedAnimationTime;
-    IEnumerator TryStartGame()//¼­¹ö ¿¬°á
+    IEnumerator TryStartGame()//ì„œë²„ ì—°ê²°
     {
         yield return new WaitForSeconds(TouchedAnimationTime);
         TitleParticleSystem.SetActive(false);
  
         accountChecker.gameObject.SetActive(true);
-        accountChecker.text = "¼­¹ö ¿¬°á ½Ãµµ Áß";
+        accountChecker.text = "ì„œë²„ ì—°ê²° ì‹œë„ ì¤‘";
         if (GameManager.instance.singlemode)
         {
             accountChecker.gameObject.SetActive(false);
@@ -194,7 +194,7 @@ public class TitleScreen : MonoBehaviour
         }
         else
         {
-            GameManager.instance.ActiveWarning("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ ¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.\n½Ì±Û¸ğµå·Î ÀüÈ¯"
+            GameManager.instance.ActiveWarning("ì„œë²„ì™€ì˜ ì—°ê²°ì´ ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.\nì‹±ê¸€ëª¨ë“œë¡œ ì „í™˜"
              , () =>
              {
                  GameManager.instance.ActiveSignleModeText();
@@ -202,7 +202,7 @@ public class TitleScreen : MonoBehaviour
                  StartCoroutine(CreateAccount());
              } );
          
-            //GameManager.instance.ActiveWarning("¼­¹ö¿ÍÀÇ ¿¬°áÀÌ ¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.",
+            //GameManager.instance.ActiveWarning("ì„œë²„ì™€ì˜ ì—°ê²°ì´ ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.",
             //    () =>
             //    {
             //        LoadManager.instance.LoadTitle();
@@ -214,7 +214,7 @@ public class TitleScreen : MonoBehaviour
     IEnumerator CheckAsset()
     {
         accountChecker.gameObject.SetActive(true);
-        accountChecker.text = "¸®¼Ò½º È®ÀÎ Áß..";
+        accountChecker.text = "ë¦¬ì†ŒìŠ¤ í™•ì¸ ì¤‘..";
         yield return StartCoroutine(GameManager.instance.TryCheckAppVer());
         
         if (cache == null)

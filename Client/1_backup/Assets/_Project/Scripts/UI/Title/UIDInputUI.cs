@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -62,7 +62,7 @@ public class UIDInputUI : MonoBehaviour
     {
         UserAccountData data = new UserAccountData() { uid=accountuid};
         FIleIOManager.MakeConnectionCache(data);
-        checktext.text = "°èÁ¤À» ¼º°øÀûÀ¸·Î ºÒ·Á¿Ô½À´Ï´Ù.";
+        checktext.text = "ê³„ì •ì„ ì„±ê³µì ìœ¼ë¡œ ë¶ˆë ¤ì™”ìŠµë‹ˆë‹¤.";
         accountOKButton.transform.parent.gameObject.SetActive(false);
         checktext.transform.parent.gameObject.SetActive(true);
     }
@@ -74,7 +74,7 @@ public class UIDInputUI : MonoBehaviour
         if (!GameManager.instance.singlemode && !GameManager.instance.OnServerConnect)
         {
             LoadingUI.SetActive(false);
-            checktext.text = "¼­¹ö¿ÍÀÇ Åë½ÅÀÌ ¿øÈ°ÇÏÁö ¾Ê½À´Ï´Ù.";
+            checktext.text = "ì„œë²„ì™€ì˜ í†µì‹ ì´ ì›í™œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.";
             checktext.transform.parent.gameObject.SetActive(true);
             yield break;
         }
@@ -87,7 +87,7 @@ public class UIDInputUI : MonoBehaviour
         {
 
       
-            accounttext.text = $"ÀÌ¸§:{GameManager.instance.Account.username}\n" +
+            accounttext.text = $"ì´ë¦„:{GameManager.instance.Account.username}\n" +
                 $"LV:{GameManager.instance.Account.accountlv}";
             accountuid = GameManager.instance.Account.uid;
             GameManager.instance.Account = null;
@@ -96,8 +96,8 @@ public class UIDInputUI : MonoBehaviour
         }
         else
         {
-            Debug.Log("°èÁ¤ ¾ø");
-            checktext.text = "UID¿Í ÀÏÄ¡ÇÑ °èÁ¤À» ªOÀ» ¼ö ¾ø½À´Ï´Ù.";
+            Debug.Log("ê³„ì • ì—†");
+            checktext.text = "UIDì™€ ì¼ì¹˜í•œ ê³„ì •ì„ ì°¿ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.";
             checktext.transform.parent.gameObject.SetActive(true);
         }
         GameManager.instance.DisConnectServer();
@@ -109,7 +109,7 @@ public class UIDInputUI : MonoBehaviour
     }
     public void CancelButtonInput2()
     {
-        checktext.text = "Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
+        checktext.text = "ì·¨ì†Œ ë˜ì—ˆìŠµë‹ˆë‹¤.";
         FIleIOManager.DeleteConnectionCache();
         accountOKButton.transform.parent.gameObject.SetActive(false);
         checktext.transform.parent.gameObject.SetActive(true);

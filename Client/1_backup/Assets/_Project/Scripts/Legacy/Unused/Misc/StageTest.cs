@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -20,10 +20,10 @@ using UnityEngine.UI;
 //    public void AddPullingChrList(GameCharacter character)
 //    {
 //        character.transform.SetParent(Stage._stage.PullingChrObjList.transform);
-//        //StackÀ» ½áº¸´Â ÀÌÀ¯
-//        //¾îµğ¼­ µé¾ú´ø°Å °°¾Ò´Âµ¥
-//        //ÀÏ¹İÀûÀ¸·Î ¾Õ ÀÎµ¦½º´Â ÀÚÁÖ È£ÃâµÇ´Â °æÇâÀÌ ÀÖ´Ù
-//        //=Áï ¼±ÀÔ¼±ÃâÀÌ °Ë»ö¿¡ È¿°úÀû?
+//        //Stackì„ ì¨ë³´ëŠ” ì´ìœ 
+//        //ì–´ë””ì„œ ë“¤ì—ˆë˜ê±° ê°™ì•˜ëŠ”ë°
+//        //ì¼ë°˜ì ìœ¼ë¡œ ì• ì¸ë±ìŠ¤ëŠ” ìì£¼ í˜¸ì¶œë˜ëŠ” ê²½í–¥ì´ ìˆë‹¤
+//        //=ì¦‰ ì„ ì…ì„ ì¶œì´ ê²€ìƒ‰ì— íš¨ê³¼ì ?
 //        PullingChrList.Push(character);
 //    }
 //    public GameCharacter GetCharacterFromPullingList(string uid)
@@ -137,7 +137,7 @@ using UnityEngine.UI;
 //    #endregion
 
 
-//    #region ½ºÅ×ÀÌÁö ÁøÇà
+//    #region ìŠ¤í…Œì´ì§€ ì§„í–‰
 //    public float left_time;
 //    float MaxLeftTime = 180;
 //    public GameObject UICanvas;
@@ -321,7 +321,7 @@ using UnityEngine.UI;
 //    }
 //    void StageClear()
 //    {
-//        Debug.Log("¶ó¿îµå Á¾·á");
+//        Debug.Log("ë¼ìš´ë“œ ì¢…ë£Œ");
 
 //        font_Canvas.gameObject.SetActive(false);
 //        slider_Canvas.gameObject.SetActive(false);
@@ -343,7 +343,7 @@ using UnityEngine.UI;
 //        }
 //        WinCanvas.getStageReward(litemist);
 //        WinCanvas.getPlayerData(PlayerDatas, info.StaminaNeed * 20);
-//        //ÄÚ·çÆ¾À¸·Î ¹Ù²Ù°í yield returnÀ¸·Î Ã³¸® ¾Æ´Ï¸é ´Ù Áı¾î ³Ö±â
+//        //ì½”ë£¨í‹´ìœ¼ë¡œ ë°”ê¾¸ê³  yield returnìœ¼ë¡œ ì²˜ë¦¬ ì•„ë‹ˆë©´ ë‹¤ ì§‘ì–´ ë„£ê¸°
 //        StartCoroutine(GameManager.instance.saveAccountcorutine(() =>
 //        {
 
@@ -365,7 +365,7 @@ using UnityEngine.UI;
 //            {
 //                a[n] = stagemisionClear(a[n]);
 //                if (a[n].Clear)
-//                    ClearLVText.text += "¡Ú";
+//                    ClearLVText.text += "â˜…";
 //            }
 
 
@@ -385,7 +385,7 @@ using UnityEngine.UI;
 //    }
 //    #endregion
 
-//    #region ÀÌÆåÆ® °ü¸®
+//    #region ì´í™íŠ¸ ê´€ë¦¬
 
 //    #endregion
 
@@ -397,7 +397,7 @@ using UnityEngine.UI;
 
 
 
-//    #region Ä³¸¯ÅÍ »ı¼º
+//    #region ìºë¦­í„° ìƒì„±
 
 //    List<GameObject> EnemySpawn;
 //    public spawn_point Player_spawn_point;
@@ -477,7 +477,7 @@ using UnityEngine.UI;
 //    }
 
 //    #endregion
-//    #region È­¸é
+//    #region í™”ë©´
 //    [UnityEngine.Range(0.5f, 1)]
 //    public float set_spawn_position_meter_by_viewport;
 //    public float viewport_snab_meter_z;
@@ -492,7 +492,7 @@ using UnityEngine.UI;
 
 //    #endregion
 
-//    #region Å×¶óÀÎ »ı¼º
+//    #region í…Œë¼ì¸ ìƒì„±
 //    public GameObject current_Field;
 //    Vector3 FieldInitaiValue { get; set; }
 //    GameObject next_Field;
@@ -552,7 +552,7 @@ using UnityEngine.UI;
 
 
 
-//    #region ¿ÉÀúºù
+//    #region ì˜µì €ë¹™
 //    public void update_information(int a, GameCharacter character)
 //    {
 

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -132,7 +132,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     #endregion
 
 
-    #region ½ºÅ×ÀÌÁö ÁøÇà
+    #region ìŠ¤í…Œì´ì§€ ì§„í–‰
     public float left_time;
     float MaxLeftTime = 180;
     public GameObject UICanvas;
@@ -348,7 +348,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     }
     void StageClear()
     {
-        Debug.Log("¶ó¿îµå Á¾·á");
+        Debug.Log("ë¼ìš´ë“œ ì¢…ë£Œ");
 
         font_Canvas.gameObject.SetActive(false);
         slider_Canvas.gameObject.SetActive(false);
@@ -370,7 +370,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         }
         WinCanvas.getStageReward(litemist);
         WinCanvas.getPlayerData(PlayerDatas, info.StaminaNeed * 20);
-        //ÄÚ·çÆ¾À¸·Î ¹Ù²Ù°í yield returnÀ¸·Î Ã³¸® ¾Æ´Ï¸é ´Ù Áı¾î ³Ö±â
+        //ì½”ë£¨í‹´ìœ¼ë¡œ ë°”ê¾¸ê³  yield returnìœ¼ë¡œ ì²˜ë¦¬ ì•„ë‹ˆë©´ ë‹¤ ì§‘ì–´ ë„£ê¸°
         StartCoroutine(GameManager.instance.saveAccountcorutine(() =>
         {
            
@@ -392,23 +392,23 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
                 a[n].Clear = true;
                 if (a[n].Clear)
                 {
-                    ClearLVText.text += "¡Ú";
+                    ClearLVText.text += "â˜…";
                     if (ClearLVText.text.Length == 1)
                         ClearLVText.text += "\n";
                 }
             }
 
             string currentID = info.ID;
-            string[] split = currentID.Split('-'); // "Main0-0"À» "Main0"°ú "0"À¸·Î ºĞ¸®
+            string[] split = currentID.Split('-'); // "Main0-0"ì„ "Main0"ê³¼ "0"ìœ¼ë¡œ ë¶„ë¦¬
             if (split.Length == 2)
             {
                 if (int.TryParse(split[1], out int stageNum))
                 {
-                    string nextStageID = split[0] + "-" + (stageNum + 1); // "Main0-1" »ı¼º
+                    string nextStageID = split[0] + "-" + (stageNum + 1); // "Main0-1" ìƒì„±
                     var nextStage = GameManager.instance.Account.get_Stage(nextStageID);
                     if (nextStage != null)
                     {
-                        nextStage.stagelock = false; // ´ÙÀ½ ½ºÅ×ÀÌÁö Àá±İ ÇØÁ¦
+                        nextStage.stagelock = false; // ë‹¤ìŒ ìŠ¤í…Œì´ì§€ ì ê¸ˆ í•´ì œ
                     }
                 }
             }
@@ -428,7 +428,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     }
     #endregion
 
-    #region ÀÌÆåÆ® °ü¸®
+    #region ì´í™íŠ¸ ê´€ë¦¬
 
     #endregion
 
@@ -440,7 +440,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
 
 
-    #region Ä³¸¯ÅÍ »ı¼º
+    #region ìºë¦­í„° ìƒì„±
 
     List<GameObject> EnemySpawn;
     public spawn_point Player_spawn_point;
@@ -520,7 +520,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     }
 
     #endregion
-    #region È­¸é
+    #region í™”ë©´
     [UnityEngine.Range(0.5f, 1)]
     public float set_spawn_position_meter_by_viewport;
     public float viewport_snab_meter_z;
@@ -535,7 +535,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
   
     #endregion
 
-    #region Å×¶óÀÎ »ı¼º
+    #region í…Œë¼ì¸ ìƒì„±
     public GameObject current_Field;
     GameObject Terrain;
     GameObject next_Field;
@@ -605,7 +605,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     
    
-    #region ¿ÉÀúºù
+    #region ì˜µì €ë¹™
     public void update_information(int a, GameCharacter character)
     {
         

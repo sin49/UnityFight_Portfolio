@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,8 +24,8 @@ public class LVUpUI : MonoBehaviour
         LVText.text = LV;
         LVIntroduceText.text = "";
         if (PastStamina != currentstamina)
-            LVIntroduceText.text += $"ÃÖ´ë ½ºÅ×¹Ì³ª {PastStamina} ¿¡¼­ {currentstamina} ·Î Áõ°¡";
-        LVIntroduceText.text += $"\n½ºÅ×¹Ì³ª È¸º¹";
+            LVIntroduceText.text += $"ìµœëŒ€ ìŠ¤í…Œë¯¸ë‚˜ {PastStamina} ì—ì„œ {currentstamina} ë¡œ ì¦ê°€";
+        LVIntroduceText.text += $"\nìŠ¤í…Œë¯¸ë‚˜ íšŒë³µ";
         this.gameObject.SetActive(true);
     }
 }

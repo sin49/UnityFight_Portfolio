@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Security.Cryptography;
 using System.IO;
 using System.Text;
@@ -110,7 +110,7 @@ namespace DataExecute
             }
             catch
             {
-                Debug.Log("¸Ê ºÒ·Á¿À±â ¿¡·¯");
+                Debug.Log("ë§µ ë¶ˆë ¤ì˜¤ê¸° ì—ëŸ¬");
                 return null;
             }
         }
@@ -122,7 +122,7 @@ namespace DataExecute
             
             if (!new FileInfo(filepath).Exists)
             {
-                Debug.Log("»ı¼º");
+                Debug.Log("ìƒì„±");
                 CreateUserAccountTemplet(filepath);
             }
           
@@ -134,7 +134,7 @@ namespace DataExecute
 
             if (!new FileInfo(filepath).Exists)
             {
-                Debug.Log("»ı¼º");
+                Debug.Log("ìƒì„±");
                 CreateUserAccountTemplet(filepath, version);
             }
             var a= JsonToObject<UserAccountDataNetworkMember>(ReadFile(filepath));
@@ -241,7 +241,7 @@ namespace DataExecute
 
         //    UserAccountData templet = GetUserAccountTemplet();
             
-        //    Debug.Log("°èÁ¤ ¾÷µ¥ÀÌÆ®");
+        //    Debug.Log("ê³„ì • ì—…ë°ì´íŠ¸");
            
         //    foreach (var d in templet.get_CharacterDictionary())
         //    {
@@ -400,7 +400,7 @@ namespace DataExecute
                 encryptfile += (char)b[n];
             }
             createFile(path, encryptfile);
-            Debug.Log("¿¬°á Ä³½Ã »ı¼º");
+            Debug.Log("ì—°ê²° ìºì‹œ ìƒì„±");
             changefileexception(filepath, filename, "txt", "Enctypt");
         }
         public byte[] LoadEncryptFile(string filepath, string filename)
@@ -508,14 +508,14 @@ namespace DataExecute
         #endregion
 
 
-        #region ¹Ì»ç¿ë
-        //xml,json °øºÎ¸¦ À§ÇØ °èÁ¤ÀÇ µ¥ÀÌÅÍ¸¦ À¯Àú µ¥ÀÌÅÍ ¸Ê µ¥ÀÌÅÍ, Ä³¸¯ÅÍ µ¥ÀÌÅÍ·Î ³ª´²¼­ ÄÚµùÇÏ´Ù°¡
-        //ÆÄÀÏ ÇÏ³ª·Î °ü¸®ÇÏ´Â°Ô ³´°Ú´Ù´Â ÆÇ´ÜÀ¸·Î
-        //ÀüºÎ ºñÈ°¼ºÈ­ ½ÃÅ°°í
-        //accountµ¥ÀÌÅÍ ÇÏ³ª¸¸ °ü¸®ÇÏ±â·Î °áÁ¤
+        #region ë¯¸ì‚¬ìš©
+        //xml,json ê³µë¶€ë¥¼ ìœ„í•´ ê³„ì •ì˜ ë°ì´í„°ë¥¼ ìœ ì € ë°ì´í„° ë§µ ë°ì´í„°, ìºë¦­í„° ë°ì´í„°ë¡œ ë‚˜ëˆ ì„œ ì½”ë”©í•˜ë‹¤ê°€
+        //íŒŒì¼ í•˜ë‚˜ë¡œ ê´€ë¦¬í•˜ëŠ”ê²Œ ë‚«ê² ë‹¤ëŠ” íŒë‹¨ìœ¼ë¡œ
+        //ì „ë¶€ ë¹„í™œì„±í™” ì‹œí‚¤ê³ 
+        //accountë°ì´í„° í•˜ë‚˜ë§Œ ê´€ë¦¬í•˜ê¸°ë¡œ ê²°ì •
 
-        //Q ¿Ö ³²±è?
-        //A °øºÎÀÇ ÈçÀûÀ» ³²±â±â À§ÇØ
+        //Q ì™œ ë‚¨ê¹€?
+        //A ê³µë¶€ì˜ í”ì ì„ ë‚¨ê¸°ê¸° ìœ„í•´
         //public UserAccountData GetUserData()
         //{
         //    XmlDocument xml = new XmlDocument();

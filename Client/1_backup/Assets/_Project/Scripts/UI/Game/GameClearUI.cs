@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using static UnityEngine.PlayerLoop.EarlyUpdate;
@@ -73,7 +73,7 @@ public class GameClearUI : MonoBehaviour
                 {
                     i.skipAnim();
                 }
-                Debug.Log("ƒ≥∏Ø≈Õ UI æ÷¥œ Ω∫≈µ");
+                Debug.Log("Ï∫êÎ¶≠ÌÑ∞ UI Ïï†Îãà Ïä§ÌÇµ");
                 break;
             }
              foreach (GameClearCharacterIcon i in chricons)

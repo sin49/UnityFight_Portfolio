@@ -1,4 +1,4 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -302,7 +302,7 @@ namespace menu
         //        LayOutCount++;
         //        ScrollViewContent.GetComponent<RectTransform>().sizeDelta = new Vector2(0, ContentSizeUpScale * LayOutCount);
         //        SecondLayOut = pullingLayout(LayOutTransform).transform;
-        //        Debug.Log("2¹øÂ° ·¹ÀÌ¾Æ¿ô");
+        //        Debug.Log("2ë²ˆì§¸ ë ˆì´ì•„ì›ƒ");
         //    }
 
         //    secondListCount++;

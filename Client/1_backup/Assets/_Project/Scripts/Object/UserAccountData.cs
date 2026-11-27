@@ -1,4 +1,4 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -144,7 +144,7 @@ public class UserAccountData
         d.itemid = d.itemid.Substring(0, 1).ToUpper() + d.itemid.Substring(1);
         if (LoadManager.instance.getitem(d.itemid) == null)
         {
-            Debug.Log("ºñÁ¤»óÀûÀÎ µ¥ÀÌÅÍ ÀÔ·ÂÀ» ¹ß°ß, ÀÔ·ÂÀ» Á¾·áÇÕ´Ï´Ù.");
+            Debug.Log("ë¹„ì •ìƒì ì¸ ë°ì´í„° ì…ë ¥ì„ ë°œê²¬, ì…ë ¥ì„ ì¢…ë£Œí•©ë‹ˆë‹¤.");
             return;
         }
     
@@ -163,7 +163,7 @@ public class UserAccountData
         {
             if (LoadManager.instance.getitem(kvp.Key) == null)
             {
-                Debug.Log("ºñÁ¤»óÀûÀÎ µ¥ÀÌÅÍ¸¦ ¹ß°ß, µ¥ÀÌÅÍ¸¦ »èÁ¦ÇÕ´Ï´Ù.");
+                Debug.Log("ë¹„ì •ìƒì ì¸ ë°ì´í„°ë¥¼ ë°œê²¬, ë°ì´í„°ë¥¼ ì‚­ì œí•©ë‹ˆë‹¤.");
                 itemlist.Remove(kvp.Key);
           
             }
@@ -220,7 +220,7 @@ public class UserAccountData
         {
             Clist.Add(d);
             Characterlist.Add(d.id, d);
-            Debug.Log("Ä³¸¯ÅÍ ³ÖÀ½");
+            Debug.Log("ìºë¦­í„° ë„£ìŒ");
         }
     
            
@@ -291,13 +291,13 @@ public class UserAccountData
 
         if (Stagelist.ContainsKey(d.ID))
         {
-            Debug.Log(d.ID + "º¯°æµÊ");
+            Debug.Log(d.ID + "ë³€ê²½ë¨");
             Stagelist[d.ID] = d;
            
         }
         else
         {
-            Debug.Log(d.ID+ "Ãß°¡µÊ");
+            Debug.Log(d.ID+ "ì¶”ê°€ë¨");
             Stagelist.Add(d.ID, d);
            
         }

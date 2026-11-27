@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,8 +34,8 @@ public class Character_Animation
 
     }
 
-    //ÇÊ¿äÇÑ°Å animator¹Ş±â
-    //ÇÚµé·¯¿¡ ¿¡´Ï¸ŞÀÌ¼Ç ½ÇÇà ±â´É Ãß°¡ÇÏ±â
+    //í•„ìš”í•œê±° animatorë°›ê¸°
+    //í•¸ë“¤ëŸ¬ì— ì—ë‹ˆë©”ì´ì…˜ ì‹¤í–‰ ê¸°ëŠ¥ ì¶”ê°€í•˜ê¸°
 
     public void initialize_animation()
     {
@@ -70,12 +70,12 @@ public class Character_Animation
 
        
     }
-    //¿¡´Ï¸ŞÀÌ¼Ç ¼Óµµ Á¶Àı
+    //ì—ë‹ˆë©”ì´ì…˜ ì†ë„ ì¡°ì ˆ
     public void set_animation_speed(float s)
     {
         ani.speed = s;
     }
-    //ÇöÀç ¿¡´Ï¸ŞÀÌ¼ÇÀ» ¸ØÃá´Ù
+    //í˜„ì¬ ì—ë‹ˆë©”ì´ì…˜ì„ ë©ˆì¶˜ë‹¤
     public void stop_current_animation()
     {
       
@@ -86,7 +86,7 @@ public class Character_Animation
    
         ani.Play("idle",0,0);
     }
-    //¸ØÃè´ø ¿¡´Ï¸ŞÀÌ¼ÇÀ» ´Ù½Ã Àç»ıÇÑ´Ù.
+    //ë©ˆì·„ë˜ ì—ë‹ˆë©”ì´ì…˜ì„ ë‹¤ì‹œ ì¬ìƒí•œë‹¤.
     public void resume_animation()
     {
         if (ani_buffer.animation_name == null)
@@ -95,7 +95,7 @@ public class Character_Animation
         ani.Play(ani_buffer.animation_name, 0, ani_buffer.animation_length);
         ani_buffer.animation_name =null;
     }
-    //Æ¯Á¤ ÆÄ¶ó¹ÌÅÍ¸¦ ¸®¼ÂÇÑ´Ù
+    //íŠ¹ì • íŒŒë¼ë¯¸í„°ë¥¼ ë¦¬ì…‹í•œë‹¤
  public   void reset_parameter(string s)
     {
 
@@ -147,4 +147,4 @@ public class Character_Animation
         return false;
     }
 }
-//°¢µµ,Æ÷Áö¼Ç ¹«Á¶°Ç 0ÀÌ µÇµµ·Ï °íÄ¡±â
+//ê°ë„,í¬ì§€ì…˜ ë¬´ì¡°ê±´ 0ì´ ë˜ë„ë¡ ê³ ì¹˜ê¸°

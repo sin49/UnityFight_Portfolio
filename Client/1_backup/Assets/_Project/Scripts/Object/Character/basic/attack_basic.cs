@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +6,7 @@ public class attack_basic : iAct
 {
   
    protected GameCharacter _target;
-    //chr=º»ÀÎ ,_target=´ë»ó
+    //chr=ë³¸ì¸ ,_target=ëŒ€ìƒ
     protected List<GameCharacter> _Target_list = new List<GameCharacter>();
 
     public bool actionchecker()

@@ -1,16 +1,16 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 namespace PrioritySystem
 {
     public class Distance_Member : Priority_Member
     {
-        //vector3.zero·ÎºÎÅÍÀÇ °Å¸® ¼øÀ¸·Î
+        //vector3.zeroë¡œë¶€í„°ì˜ ê±°ë¦¬ ìˆœìœ¼ë¡œ
         public Distance_Member(GameCharacter c) : base(c)
         {
             _priority_point = (Vector3.zero - c.transform.position).magnitude;
         }
-        //v·ÎºÎÅÍ °Å¸® ¼øÀ¸·Î
+        //vë¡œë¶€í„° ê±°ë¦¬ ìˆœìœ¼ë¡œ
         public Distance_Member(GameCharacter c, Vector3 v) : base(c)
         {
             _priority_point = (v - c.transform.position).magnitude;

@@ -1,10 +1,10 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class LoadingBackGroundMove : MonoBehaviour
 {
-    //πÊ«‚?
+    //Î∞©Ìñ•?
     public float Speed;
 
 

@@ -16,7 +16,7 @@ public class range_bullet : MonoBehaviour
     Rigidbody rgd;
     float magni;
     Vector3 vector;
-    /*Vector3 calculate_vector_by_time()//�ð��� ����
+    /*Vector3 calculate_vector_by_time()
     {
         vector = target_chr.position - transform.position;
         magni = vector.magnitude;

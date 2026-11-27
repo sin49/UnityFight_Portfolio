@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -81,7 +81,7 @@ namespace menu
                     GradeText.text = "";
                     for (int n = 0; n < data.Grade; n++)
                     {
-                        GradeText.text += "¡Ú";
+                        GradeText.text += "â˜…";
                     }
                 }
             }

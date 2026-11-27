@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -44,8 +44,8 @@ public class cameraMove : MonoBehaviour
                 float y_value = this.transform.position.y;
                 z_move = (target_gc.transform.position.z - Stage._stage.screenCenter.z) * speed_weight * Time.deltaTime;
                 this.transform.Translate(0, 0, z_move,Space.World);
-               //Ã³À½¿¡´Â ÁÂÇ¥°è¸¦ È¸Àü½ÃÄÑ¼­ È¸ÀüÃà ¸ÂÃáÈÄ translateÇß´Âµ¥
-               //Ä«¸Ş¶óÀÇ È¸Àü °ªÀÌ ¹Ù²î´Ï °è»êÀÌ ³Ê¹« º¹ÀâÇØÁ®¼­ space.world¸¦ ÀÌ¿ëÇÏ±â·Î ÇÔ
+               //ì²˜ìŒì—ëŠ” ì¢Œí‘œê³„ë¥¼ íšŒì „ì‹œì¼œì„œ íšŒì „ì¶• ë§ì¶˜í›„ translateí–ˆëŠ”ë°
+               //ì¹´ë©”ë¼ì˜ íšŒì „ ê°’ì´ ë°”ë€Œë‹ˆ ê³„ì‚°ì´ ë„ˆë¬´ ë³µì¡í•´ì ¸ì„œ space.worldë¥¼ ì´ìš©í•˜ê¸°ë¡œ í•¨
             }
         }
     }

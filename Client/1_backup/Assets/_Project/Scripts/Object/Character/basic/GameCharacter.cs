@@ -48,7 +48,6 @@ public class GameCharacter : _GameOBj, Character {
             }
         }
         #region backup
-        //set_target();//Ÿ�� ����
         //if (target_distance != 9999 && target_distance > information.distancenumber)
         //{
 
@@ -70,7 +69,7 @@ public class GameCharacter : _GameOBj, Character {
         //}
         #endregion
     }
-    #region ĳ����
+    #region 캐릭터
 
     public string ID;
     public string chr_name;
@@ -82,7 +81,7 @@ public class GameCharacter : _GameOBj, Character {
 
     CharacterData data;
     #endregion
-    #region �ɷ�ġ
+    #region 능력치
     public List<StatusEffect> StautusEffectList;
     public CharacterInformation information { get { return _information; }set { _information = value; } }
     [SerializeField]
@@ -100,7 +99,7 @@ public class GameCharacter : _GameOBj, Character {
 
     public float HitteDamageNumber=1;
 
-    #region ������ �ҷ�����
+    #region 데이터 불러오기
     public void set_Character(CharacterInformation c, CharacterData d)
     {
         CharacterContentMapping.NormalizeData(c);
@@ -120,8 +119,6 @@ public class GameCharacter : _GameOBj, Character {
 
         //Initialized();
     }
-    //�켱�� Hit(����)�� Die(���� �� ����Ʈ�� Ȱ��)
-    //(�������� ����Ʈ�� �ʿ��ϴٰ� ������ �� ����)
     public void GetEffect(ParticleSystem Hitparticle, ParticleSystem Dieparticle)
     {
         HitEffect = Hitparticle;
@@ -135,7 +132,7 @@ public class GameCharacter : _GameOBj, Character {
 
 
     #endregion
-    #region �ʱ�ȭ
+    #region 초기화
 
     protected override void Initialized()
     {
@@ -175,7 +172,7 @@ public class GameCharacter : _GameOBj, Character {
     }
 
     #endregion
-    #region Ȱ��ȭ
+    #region 활성화
     public override void active_obj()
     {
         base.active_obj();
@@ -195,7 +192,7 @@ public class GameCharacter : _GameOBj, Character {
     }
 
     #endregion
-    #region �ǰ�&ȸ�� ó��
+    #region 피격 & 회복 처리
     public void set_pulling()
     {
         is_pulling = true;
@@ -247,11 +244,10 @@ public class GameCharacter : _GameOBj, Character {
     {
         if ((current_hp += a) > MAX_hp)
             current_hp = MAX_hp;
-        //ȸ�� ��Ʈ?
         notifyObserver();
     }
     #endregion
-    #region ���� ���� ó��
+    #region 상태 효과 처리
     float forceTimer;
   public  bool focused;
     public override void forced(Vector3 vec, float forced_time)
@@ -271,7 +267,7 @@ public class GameCharacter : _GameOBj, Character {
     }
    
     #endregion
-    #region ������
+    #region 옵저버
     Stage s;
     List<Character_observer> MyObserver = new List<Character_observer>();
     public void AddObserver(Character_observer s)
@@ -293,7 +289,7 @@ public class GameCharacter : _GameOBj, Character {
         }
     }
     #endregion
-    #region �ൿ
+    #region 행동
     float action_delay = 1f;
     float delay_time;
 
@@ -351,7 +347,6 @@ public class GameCharacter : _GameOBj, Character {
         else
         {
            
-            //���� �ൿ�� ���ٸ� ����
             if (action_queue.Count == 0)
                 return;
 
@@ -395,7 +390,7 @@ public class GameCharacter : _GameOBj, Character {
         notifyObserver();
     }
     #endregion
-    #region �ʻ��
+    #region 필살기
     public bool is_LB_can_use_anywhere;
     public float LB_gauge { get; set; }
     
@@ -426,11 +421,11 @@ public class GameCharacter : _GameOBj, Character {
     }
     public void use_LB()
     {
-        Debug.Log("LB��� ��ư Ŭ��");
+        Debug.Log("LB 사용 버튼 클릭");
         if (LB_gauge >= LB_gauge_max)
         {
             
-            Debug.Log("LB���");
+            Debug.Log("LB 사용");
            
             execute_handler(CancelAction_handler);
             execute_LB_handler();
@@ -451,19 +446,13 @@ public class GameCharacter : _GameOBj, Character {
 
     }
     #endregion
-    #region �ڵ鷯
+    #region 핸들러
     List<Action> Move_handler = new List<Action>();
-    //�ǰ� �ڵ鷯
     List<Action<int>> Hitted_Handler = new List<Action<int>>();
-    //ȸ�� �ڵ鷯
     List<Action<int>> Healed_Handler = new List<Action<int>>();
-    //�� ������ ���� �ߵ��ϴ� �ڵ鷯
     List<Func<bool>> frame_handelr = new List<Func<bool>>();
-    //�ൿ�� ����ϴ� �ڵ鷯
     List<Action> CancelAction_handler = new List<Action>();
-    //�ൿ�� �����ϴ� �ڵ鷯
     List<Action<Character_action>> Action_handler = new List<Action<Character_action>>();
-    //�ʻ�� �ڵ鷯
     List<Action> LB_handler = new List<Action>();
     public void register_frame_handler(Func<bool> a)
     {
@@ -550,7 +539,6 @@ public class GameCharacter : _GameOBj, Character {
         Hitted_Handler.Add(hitted);
         Healed_Handler.Add(heal);
         Move_handler.Add(move);
-        //ȸ�� ��Ʈ �߰�
         Action_handler.Add((a) => act_corutine = StartCoroutine(Act(a)));
         CancelAction_handler.Add(() => { if (act_corutine != null) { StopCoroutine(act_corutine);act_corutine = null; }
             on_action = false;
@@ -558,7 +546,7 @@ public class GameCharacter : _GameOBj, Character {
         });
        
         LB_handler.Add(() => StartCoroutine(Act_LB()));
-        LB_handler.Add(() => { Debug.Log("LB�ʱ�ȭ"); this.LB_gauge = 0; }) ;
+        LB_handler.Add(() => { Debug.Log("LB 초기화"); this.LB_gauge = 0; }) ;
     }
     public void execute_Heal_handler(int n)
     {
@@ -575,7 +563,7 @@ public class GameCharacter : _GameOBj, Character {
         }
     }
     #endregion
-    #region Ÿ����&�̵�
+    #region 타게팅 & 이동
     GameCharacter chasing_target;
 
 
@@ -626,7 +614,6 @@ public class GameCharacter : _GameOBj, Character {
 
                 });
                     frame_handelr.Add(func);
-                //���ϸ����Ͱ� ���� ��
                 if (is_animation)
                 {
                     Func<bool> func2 = new Func<bool>(() =>
@@ -677,7 +664,7 @@ public class GameCharacter : _GameOBj, Character {
 
     }
     #endregion
-    #region ���̴�
+    #region 셰이더
     protected CharacterShader chr_shader;
     protected override void initialize_shader(ColorShaderManager m = null)
     {
@@ -687,7 +674,7 @@ public class GameCharacter : _GameOBj, Character {
         chr_shader.set_Emission_by_team(T);
     }
     #endregion
-    #region ���ϸ��̼�
+    #region 애니메이션
     Character_Animation C_ani;
     public bool is_animation=true;
     public RuntimeAnimatorController this_ani_controller;
@@ -704,7 +691,6 @@ public class GameCharacter : _GameOBj, Character {
         {
             is_animation = true;
             this_ani_controller = animator;
-            //Debug.Log("���ϸ����� �ڵ鷯 ����");
             //C_ani = new Character_Animation(this,animator);
         }
         else
@@ -715,7 +701,7 @@ public class GameCharacter : _GameOBj, Character {
 
 
     #endregion
-    #region ����
+    #region 사운드
     Character_Audio_Player AudioPlayer;
     
     //bool InitializeAudio()
@@ -732,7 +718,7 @@ public class GameCharacter : _GameOBj, Character {
     //}
 
     #endregion
-    #region ����Ʈ
+    #region 이펙트
     Character_Particle_System particle_System;
 
     public ParticleSystem HitEffect;

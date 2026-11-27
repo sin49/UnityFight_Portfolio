@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -32,7 +32,7 @@ public class AccountTempletEditor : Editor
        
 
             //EditorGUI.BeginChangeCheck();
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("AccountText"), new GUIContent("°èÁ¤"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("AccountText"), new GUIContent("ê³„ì •"));
 
             //if (EditorGUI.EndChangeCheck())
 
@@ -63,30 +63,30 @@ public class AccountTempletEditor : Editor
         if (account != null)
         {
     
-            //EditorGUILayout.LabelField("¹öÀü: " + account.FindPropertyRelative("LauncherVersion").stringValue);
+            //EditorGUILayout.LabelField("ë²„ì „: " + account.FindPropertyRelative("LauncherVersion").stringValue);
             EditorGUILayout.LabelField("uid: " + account.FindPropertyRelative("_uid").stringValue);
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("username"), new GUIContent("ÀÌ¸§"));
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("_accountlv"), new GUIContent("°èÁ¤·¹º§"));
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("_MaxStamina"), new GUIContent("ÃÖ´ë ½ºÅ×¹Ì³ª"));
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("_Stamina"), new GUIContent("½ºÅ×¹Ì³ª"));
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("_Max_Exp"), new GUIContent("ÃÖ´ë °æÇèÄ¡"));
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("_Exp"), new GUIContent("°æÇèÄ¡"));
-            EditorGUILayout.PropertyField(account.FindPropertyRelative("StarChracter"), new GUIContent("´ëÇ¥ Ä³¸¯ÅÍ"));
-            EditorGUILayout.LabelField("ÃÖ±Ù Á¢¼Ó ³¯Â¥: " + account.FindPropertyRelative("LastestConnect").stringValue);
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("username"), new GUIContent("ì´ë¦„"));
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("_accountlv"), new GUIContent("ê³„ì •ë ˆë²¨"));
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("_MaxStamina"), new GUIContent("ìµœëŒ€ ìŠ¤í…Œë¯¸ë‚˜"));
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("_Stamina"), new GUIContent("ìŠ¤í…Œë¯¸ë‚˜"));
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("_Max_Exp"), new GUIContent("ìµœëŒ€ ê²½í—˜ì¹˜"));
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("_Exp"), new GUIContent("ê²½í—˜ì¹˜"));
+            EditorGUILayout.PropertyField(account.FindPropertyRelative("StarChracter"), new GUIContent("ëŒ€í‘œ ìºë¦­í„°"));
+            EditorGUILayout.LabelField("ìµœê·¼ ì ‘ì† ë‚ ì§œ: " + account.FindPropertyRelative("LastestConnect").stringValue);
 
 
             EditorGUILayout.LabelField("\n");
 
-            EditorGUILayout.LabelField("¾ÆÀÌÅÛ");
+            EditorGUILayout.LabelField("ì•„ì´í…œ");
          
             SerializedProperty s = account.FindPropertyRelative("Itemlist");
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("ItemData"), new GUIContent("¾ÆÀÌÅÛ Á¤º¸"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("ItemData"), new GUIContent("ì•„ì´í…œ ì •ë³´"));
 
-            if (GUILayout.Button("¾ÆÀÌÅÛ Ãß°¡"))
+            if (GUILayout.Button("ì•„ì´í…œ ì¶”ê°€"))
             {
                 ItemData d = JsonUtility.FromJson<ItemData>(editor.ItemData.text);
                 if (d == null)
-                    Debug.Log("Àß¸øµÈ ¾ÆÀÌÅÛ µ¥ÀÌÅÍ ÀÔ´Ï´Ù.");
+                    Debug.Log("ì˜ëª»ëœ ì•„ì´í…œ ë°ì´í„° ì…ë‹ˆë‹¤.");
                 else
                 {
                     editor.account.Itemlist.Add(new item() { itemid = d.id, data = d });
@@ -102,10 +102,10 @@ public class AccountTempletEditor : Editor
 
                 EditorGUILayout.LabelField("ID: " + item.FindPropertyRelative("itemid").stringValue);
                 ItemData data = m.LoadItemData(item.FindPropertyRelative("itemid").stringValue);
-                EditorGUILayout.LabelField("ÀÌ¸§: " + data.Name);
-                EditorGUILayout.LabelField("¼³¸í: " + data.desc);
-                EditorGUILayout.PropertyField(item.FindPropertyRelative("Amount"), new GUIContent("°¹¼ö"));
-                if (GUILayout.Button("¾ÆÀÌÅÛ »èÁ¦"))
+                EditorGUILayout.LabelField("ì´ë¦„: " + data.Name);
+                EditorGUILayout.LabelField("ì„¤ëª…: " + data.desc);
+                EditorGUILayout.PropertyField(item.FindPropertyRelative("Amount"), new GUIContent("ê°¯ìˆ˜"));
+                if (GUILayout.Button("ì•„ì´í…œ ì‚­ì œ"))
                 {
                     editor.account.Itemlist.RemoveAt(n);
                    
@@ -114,16 +114,16 @@ public class AccountTempletEditor : Editor
                 EditorGUILayout.LabelField("\n");
             }
             EditorGUILayout.LabelField("\n");
-            EditorGUILayout.LabelField("Ä³¸¯ÅÍ");
+            EditorGUILayout.LabelField("ìºë¦­í„°");
             SerializedProperty chrlist = account.FindPropertyRelative("Characterlist");
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("CharacterInfo"), new GUIContent("Ä³¸¯ÅÍ Á¤º¸"));
-            characterlock = EditorGUILayout.Toggle("Ä³¸¯ÅÍ Àá±İ »óÅÂ", characterlock);
-            if (GUILayout.Button("ÇÃ·¹ÀÌ¾îºí Ä³¸¯ÅÍ µ¥ÀÌÅÍ »ı¼º"))
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("CharacterInfo"), new GUIContent("ìºë¦­í„° ì •ë³´"));
+            characterlock = EditorGUILayout.Toggle("ìºë¦­í„° ì ê¸ˆ ìƒíƒœ", characterlock);
+            if (GUILayout.Button("í”Œë ˆì´ì–´ë¸” ìºë¦­í„° ë°ì´í„° ìƒì„±"))
             {
                 if (editor.CharacterInfo == null)
-                    Debug.Log("µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù.");
+                    Debug.Log("ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤.");
                 else if (JsonUtility.FromJson<CharacterInformation>(editor.CharacterInfo.text) == null)
-                    Debug.Log("Àß¸øµÈ µ¥ÀÌÅÍ ÀÔ´Ï´Ù.");
+                    Debug.Log("ì˜ëª»ëœ ë°ì´í„° ì…ë‹ˆë‹¤.");
                 else
                 {
                     CharacterInformation info = CharacterContentMapping.NormalizeData(JsonUtility.FromJson<CharacterInformation>(editor.CharacterInfo.text));
@@ -158,8 +158,8 @@ public class AccountTempletEditor : Editor
 
                 EditorGUILayout.LabelField("ID: " + item.FindPropertyRelative("id").stringValue);
               
-                EditorGUILayout.PropertyField(item.FindPropertyRelative("characterlock"), new GUIContent("Ä³¸¯ÅÍ Àá±İ »óÅÂ"));
-                if (GUILayout.Button("Ä³¸¯ÅÍ »èÁ¦"))
+                EditorGUILayout.PropertyField(item.FindPropertyRelative("characterlock"), new GUIContent("ìºë¦­í„° ì ê¸ˆ ìƒíƒœ"));
+                if (GUILayout.Button("ìºë¦­í„° ì‚­ì œ"))
                 {
                     editor.account.Characterlist.RemoveAt(n);
                     
@@ -169,14 +169,14 @@ public class AccountTempletEditor : Editor
             }
 
             EditorGUILayout.LabelField("\n");
-            EditorGUILayout.LabelField("½ºÅ×ÀÌÁö");
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("StageData"), new GUIContent("½ºÅ×ÀÌÁö Á¤º¸"));
+            EditorGUILayout.LabelField("ìŠ¤í…Œì´ì§€");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("StageData"), new GUIContent("ìŠ¤í…Œì´ì§€ ì •ë³´"));
 
-            if (GUILayout.Button("½ºÅ×ÀÌÁö Ãß°¡"))
+            if (GUILayout.Button("ìŠ¤í…Œì´ì§€ ì¶”ê°€"))
             {
                 StageInformation d = JsonUtility.FromJson<StageInformation>(editor.StageData.text);
                 if (d == null)
-                    Debug.Log("Àß¸øµÈ ½ºÅ×ÀÌÁö µ¥ÀÌÅÍ ÀÔ´Ï´Ù.");
+                    Debug.Log("ì˜ëª»ëœ ìŠ¤í…Œì´ì§€ ë°ì´í„° ì…ë‹ˆë‹¤.");
                 else
                 {
                     editor.account.Stagelist.Add(new StageData()
@@ -197,11 +197,11 @@ public class AccountTempletEditor : Editor
                 SerializedProperty item = Stagelist.GetArrayElementAtIndex(n);
 
                 EditorGUILayout.LabelField("ID: " + item.FindPropertyRelative("ID").stringValue);
-                EditorGUILayout.LabelField("ÀÌ¸§: " + item.FindPropertyRelative("name").stringValue);
+                EditorGUILayout.LabelField("ì´ë¦„: " + item.FindPropertyRelative("name").stringValue);
 
 
-                EditorGUILayout.PropertyField(item.FindPropertyRelative("stagelock"), new GUIContent("Àá±İ»óÅÂ"));
-                if (GUILayout.Button("½ºÅ×ÀÌÁö »èÁ¦"))
+                EditorGUILayout.PropertyField(item.FindPropertyRelative("stagelock"), new GUIContent("ì ê¸ˆìƒíƒœ"));
+                if (GUILayout.Button("ìŠ¤í…Œì´ì§€ ì‚­ì œ"))
                 {
                     editor.account.Stagelist.RemoveAt(n);
                    
@@ -212,9 +212,9 @@ public class AccountTempletEditor : Editor
             EditorGUILayout.LabelField("\n");
 
 
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("FIlePath"), new GUIContent("ÀúÀå °æ·Î"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("FileName"), new GUIContent("ÆÄÀÏ ÀÌ¸§"));
-            if (GUILayout.Button("ÀúÀå"))
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("FIlePath"), new GUIContent("ì €ì¥ ê²½ë¡œ"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("FileName"), new GUIContent("íŒŒì¼ ì´ë¦„"));
+            if (GUILayout.Button("ì €ì¥"))
             {
 
                 m.createAccount(editor.account,
@@ -224,7 +224,7 @@ public class AccountTempletEditor : Editor
         }
         else
         {
-            EditorGUILayout.LabelField("°èÁ¤À» ªOÀ» ¼ö ¾ø½À´Ï´Ù.");
+            EditorGUILayout.LabelField("ê³„ì •ì„ ì°¿ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
         }
         serializedObject.ApplyModifiedProperties();
     }

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DataExecute;
@@ -58,13 +58,13 @@ public class GameManager : MonoBehaviour
 
         DataExecute.UserDataManager dataManager = new DataExecute.UserDataManager();
 
-        // shop_basic.jsonÀ» ÀĞ¾î¿È (Assets/StreamingAssets/Shop/shop_basic.json ¿¡ ÀÖ¾î¾ß ÇÔ)
+        // shop_basic.jsonì„ ì½ì–´ì˜´ (Assets/StreamingAssets/Shop/shop_basic.json ì— ìˆì–´ì•¼ í•¨)
         ShopItemDictionary shopData = dataManager.readShopCatalog("shop_basic");
 
         if (shopData != null && shopData.ItemDictionary.Count > 0)
         {
-            Debug.Log("»óÁ¡ JSON ·Îµå ¼º°ø: shop_basic.json");
-            // Ã¹ ¹øÂ° ¹­À½(List)¿¡ ÀÖ´Â °æÇèÄ¡ Æ÷¼ÇµéÀ» °¡Á®¿È
+            Debug.Log("ìƒì  JSON ë¡œë“œ ì„±ê³µ: shop_basic.json");
+            // ì²« ë²ˆì§¸ ë¬¶ìŒ(List)ì— ìˆëŠ” ê²½í—˜ì¹˜ í¬ì…˜ë“¤ì„ ê°€ì ¸ì˜´
             foreach (ShopItem item in shopData.ItemDictionary[0].List)
             {
                 CurrentShopList.Add(item);
@@ -72,7 +72,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("»óÁ¡ JSONÀ» Ã£Áö ¸øÇß½À´Ï´Ù. °æ·Î¸¦ È®ÀÎÇÏ¼¼¿ä.");
+            Debug.LogWarning("ìƒì  JSONì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ê²½ë¡œë¥¼ í™•ì¸í•˜ì„¸ìš”.");
         }
 
         DeactiveLoadingImg();
@@ -302,8 +302,8 @@ public class GameManager : MonoBehaviour
     public void Deleteaccountcorutine()
     {
         FIleIOManager.DeleteConnectionCache();
-        ActiveWarning("Å¬¶óÀÌ¾ğÆ®ÀÇ µ¥ÀÌÅÍ°¡ ÃÊ±âÈ­ µÇ¾ú½À´Ï´Ù.\n" +
-            "Å¸ÀÌÆ²·Î µ¹¾Æ°©´Ï´Ù.", () =>
+        ActiveWarning("í´ë¼ì´ì–¸íŠ¸ì˜ ë°ì´í„°ê°€ ì´ˆê¸°í™” ë˜ì—ˆìŠµë‹ˆë‹¤.\n" +
+            "íƒ€ì´í‹€ë¡œ ëŒì•„ê°‘ë‹ˆë‹¤.", () =>
             {
                 Account = null;
                 LoadManager.instance.LoadTitle();
@@ -311,7 +311,7 @@ public class GameManager : MonoBehaviour
         
     }
     
-    public IEnumerator createaccountcorutine(string username)//ÄÚ·çÆ¾À¸·Î ¸¸µé¾î¾ßÇÏ³ª?
+    public IEnumerator createaccountcorutine(string username)//ì½”ë£¨í‹´ìœ¼ë¡œ ë§Œë“¤ì–´ì•¼í•˜ë‚˜?
     {
         if (singlemode)
         {
@@ -353,7 +353,7 @@ public class GameManager : MonoBehaviour
 
 
     }
-    public IEnumerator ConnectAccountCorutine(string uid)//°èÁ¤ ¿¬°á ½Ãµµ
+    public IEnumerator ConnectAccountCorutine(string uid)//ê³„ì • ì—°ê²° ì‹œë„
     {
         if (singlemode)
         {
@@ -366,7 +366,7 @@ public class GameManager : MonoBehaviour
         DeactiveLoadingImg();
         if (!OnError && Account != null) FIleIOManager.MakeConnectionCache(Account);
     }
-    public IEnumerator FakeConnectAccountCorutine(string uid)//¼­¹ö °íÀå ¹®Á¦·Î ½Ì±Û ÀüÈ¯ °¡Â¥ °èÁ¤ »ı¼º
+    public IEnumerator FakeConnectAccountCorutine(string uid)//ì„œë²„ ê³ ì¥ ë¬¸ì œë¡œ ì‹±ê¸€ ì „í™˜ ê°€ì§œ ê³„ì • ìƒì„±
     {
         if (!singlemode)
         {
@@ -376,9 +376,9 @@ public class GameManager : MonoBehaviour
 
         OnError = false;
         ActiveLoadingImg();
-        yield return new WaitForSeconds(0.2f); // ¿¬Ãâ¿ë ´ë±â
+        yield return new WaitForSeconds(0.2f); // ì—°ì¶œìš© ëŒ€ê¸°
 
-        // 1. UserDataManager¸¦ ÅëÇØ ·ÎÄÃ¿¡ ¸¸µé¾îµĞ ¿Ïº®ÇÑ ÅÛÇÃ¸´(AccountTemplet.json)À» ºÒ·¯¿É´Ï´Ù.
+        // 1. UserDataManagerë¥¼ í†µí•´ ë¡œì»¬ì— ë§Œë“¤ì–´ë‘” ì™„ë²½í•œ í…œí”Œë¦¿(AccountTemplet.json)ì„ ë¶ˆëŸ¬ì˜µë‹ˆë‹¤.
         DataExecute.UserDataManager dataManager = new DataExecute.UserDataManager();
         UserAccountDataNetworkMember templateMember = dataManager.GetUserAccountTemplet();
 
@@ -387,24 +387,24 @@ public class GameManager : MonoBehaviour
             Account = new UserAccountData();
         }
 
-        // 2. ¼­¹ö¿¡¼­ ¹ŞÀº °ÍÃ³·³ ÅÛÇÃ¸´ µ¥ÀÌÅÍ¸¦ °èÁ¤¿¡ µ¤¾î¾º¿ó´Ï´Ù.
+        // 2. ì„œë²„ì—ì„œ ë°›ì€ ê²ƒì²˜ëŸ¼ í…œí”Œë¦¿ ë°ì´í„°ë¥¼ ê³„ì •ì— ë®ì–´ì”Œì›ë‹ˆë‹¤.
         Account.GetNetworkMember(templateMember);
 
-        // 3. UI ±¸µ¿À» À§ÇØ UID¿Í °ñµå/½ºÅ×¹Ì³ª¸¦ ³Ë³ËÇÏ°Ô ¼¼ÆÃÇØ Áİ´Ï´Ù.
+        // 3. UI êµ¬ë™ì„ ìœ„í•´ UIDì™€ ê³¨ë“œ/ìŠ¤í…Œë¯¸ë‚˜ë¥¼ ë„‰ë„‰í•˜ê²Œ ì„¸íŒ…í•´ ì¤ë‹ˆë‹¤.
         Account.uid = uid;
-        Account.username = "Æ÷Æ®Æú¸®¿À(½Ì±Û)";
+        Account.username = "í¬íŠ¸í´ë¦¬ì˜¤(ì‹±ê¸€)";
         Account.MaxStamina = 999;
         Account.Stamina = 999;
         Account.SetMoney(999999);
    
 
-        // 4. ·ÎÄÃ Ä³½Ã °»½Å ÈÄ È­¸é ÀüÈ¯
+        // 4. ë¡œì»¬ ìºì‹œ ê°±ì‹  í›„ í™”ë©´ ì „í™˜
         FIleIOManager.MakeConnectionCache(Account);
 
         DeactiveLoadingImg();
         yield break;
     }
-    public IEnumerator saveAccountcorutine(Action act)//°èÁ¤ ÀúÀå
+    public IEnumerator saveAccountcorutine(Action act)//ê³„ì • ì €ì¥
     {
         if (singlemode)
         {
@@ -427,7 +427,7 @@ public class GameManager : MonoBehaviour
     static Tuple<float, int> calculatebydate(string current, string Lastest, float timer, int stamina, int Maxstamina)
     {
      
-        //DateTime.parse=yyyymmddhhmmss ÇüÅÂ¿¡ »ç¿ë½Ã ¿À·ù ¹ß»ı->DateTime.ParseExact »ç¿ë
+        //DateTime.parse=yyyymmddhhmmss í˜•íƒœì— ì‚¬ìš©ì‹œ ì˜¤ë¥˜ ë°œìƒ->DateTime.ParseExact ì‚¬ìš©
        
         if (stamina < Maxstamina)
         {

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -28,7 +28,7 @@ public class DataInitUI : MonoBehaviour
         FIleIOManager.DeleteConnectionCache();
         if (title != null)
             title.UpdateTitle();
-        CheckText.text = "ÃÊ±âÈ­ µÇ¾ú½À´Ï´Ù.";
+        CheckText.text = "ì´ˆê¸°í™” ë˜ì—ˆìŠµë‹ˆë‹¤.";
         OKButton.transform.parent.gameObject.SetActive(false);
         CheckButton.transform.parent.gameObject.SetActive(true);
       
@@ -53,7 +53,7 @@ public class DataInitUI : MonoBehaviour
     }
     public void CancelButtonInput()
     {
-        CheckText.text = "Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
+        CheckText.text = "ì·¨ì†Œ ë˜ì—ˆìŠµë‹ˆë‹¤.";
         OKButton.transform.parent.gameObject.SetActive(false);
         CheckButton.transform.parent.gameObject.SetActive(true);
     }

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -42,21 +42,21 @@ public class CharacterGradeUpgradeUI : MonoBehaviour
     CharacterUpgradeUI upgui;
     public Button BackButton;
 
-    [Header("ÇöÀç ´É·ÂÄ¡")]
+    [Header("í˜„ìž¬ ëŠ¥ë ¥ì¹˜")]
     public TextMeshProUGUI currentGrade;
     public TextMeshProUGUI currentHP;
     public TextMeshProUGUI currentATK;
 
-    [Header("°­È­ ÈÄ ´É·ÂÄ¡")]
+    [Header("ê°•í™” í›„ ëŠ¥ë ¥ì¹˜")]
     public TextMeshProUGUI AfterUpgGrade;
     public TextMeshProUGUI AfterUpgHP;
     public TextMeshProUGUI AfterUpgATK;
 
-    [Header("°­È­ ¼öÄ¡")]
+    [Header("ê°•í™” ìˆ˜ì¹˜")]
     public TextMeshProUGUI UpgHP;
     public TextMeshProUGUI UpgATK;
 
-    [Header("ÇÇ½º")]
+    [Header("í”¼ìŠ¤")]
     public TextMeshProUGUI PieceStatus;
     public PieceItemIconUI iconUI;
     item piece;
@@ -91,17 +91,17 @@ public class CharacterGradeUpgradeUI : MonoBehaviour
     {
         string s = "";
         for (int i = 0; i < PData.Grade; i++)
-            s += "¡Ú";
+            s += "â˜…";
         for (int i = 0; i < 5 - PData.Grade; i++)
-            s += "¡Ù";
+            s += "â˜†";
         currentGrade.text =s;
         currentATK.text = (Cinfo.BaseATK + Cinfo.ATK_Grownth * PData.LV* PData.Grade).ToString();
         currentHP.text = (Cinfo.BaseHP + Cinfo.HP_Grownth * PData.LV* PData.Grade).ToString();
         s = "";
         for (int i = 0; i < PData.Grade+1; i++)
-            s += "¡Ú";
+            s += "â˜…";
         for (int i = 0; i < 5 -( PData.Grade+1); i++)
-            s += "¡Ù";
+            s += "â˜†";
         AfterUpgGrade.text =s;
         AfterUpgATK.text = (Cinfo.BaseATK + Cinfo.ATK_Grownth * PData.LV * (PData.Grade+1)).ToString();
         AfterUpgHP.text = (Cinfo.BaseHP + Cinfo.HP_Grownth * PData.LV * (PData.Grade + 1)).ToString();

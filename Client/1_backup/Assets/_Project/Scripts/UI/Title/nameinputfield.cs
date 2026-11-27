@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -44,11 +44,11 @@ public class nameinputfield : MonoBehaviour
             return;
         if (sliceSpcialChacharacter(s[s.Length-1]) == 0)
         {
-            inputwarningtext.text = "»ç¿ëÇÒ ¼ö ¾ø´Â ¹®ÀÚÀÔ´Ï´Ù!";
+            inputwarningtext.text = "ì‚¬ìš©í•  ìˆ˜ ì—†ëŠ” ë¬¸ìì…ë‹ˆë‹¤!";
         }
         else if (s.Length > 8)
         {
-            inputwarningtext.text = "8±ÛÀÚ¸¦ ÃÊ°úÇÒ ¼ö ¾ø½À´Ï´Ù!";
+            inputwarningtext.text = "8ê¸€ìë¥¼ ì´ˆê³¼í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤!";
         }
         else
         {

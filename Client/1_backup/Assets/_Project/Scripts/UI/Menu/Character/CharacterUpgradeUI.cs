@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -117,9 +117,9 @@ namespace menu
                 DescText.text = info.Desc;
                 string s = null;
                 for (int i = 0; i < d.Grade; i++)
-                    s += "¡Ú";
+                    s += "â˜…";
                 for (int i = 0; i < 5 - d.Grade; i++)
-                    s += "¡Ù";
+                    s += "â˜†";
                 unlockGradetext.text = s;
                 item piece = GameManager.instance.Account.get_item(CharacterContentMapping.Get(info.id).LegacyFragmentItemId);
                 //if (piece != null)
@@ -182,9 +182,9 @@ namespace menu
                 NameText.text = d.Name;
                 string s = null;
                 for (int i = 0; i < d.Grade; i++)
-                    s += "¡Ú";
+                    s += "â˜…";
                 for (int i = 0; i < 5 - d.Grade; i++)
-                    s += "¡Ù";
+                    s += "â˜†";
                 GradeText.text = s;
                 ExpText.text = d.EXP + "/" + d.getmaxexp(d.LV);
                 ExpSlider.fillAmount= d.EXP/ d.getmaxexp(d.LV);

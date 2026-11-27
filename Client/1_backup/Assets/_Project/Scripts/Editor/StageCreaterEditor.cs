@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -50,35 +50,35 @@ using DataExecute;
         serializedObject.Update();
         //base.OnInspectorGUI();
         EditorGUILayout.PropertyField(data.FindPropertyRelative("ID"), new GUIContent("ID"));
-        if (GUILayout.Button("∏ ¡§∫∏ ∫“∑¡ø¿±‚"))
+        if (GUILayout.Button("ÎßµÏ†ïÎ≥¥ Î∂àÎ†§Ïò§Í∏∞"))
         {
             var a = manager.LoadStageinfo(data.FindPropertyRelative("ID").stringValue);
             if (a != null)
             {
                 stage.data = a;
-                EditorGUILayout.LabelField("∏ ¡§∫∏ ∫“∑¡ø¿±‚ º∫∞¯");
+                EditorGUILayout.LabelField("ÎßµÏ†ïÎ≥¥ Î∂àÎ†§Ïò§Í∏∞ ÏÑ±Í≥µ");
             }
             else
             {
-                EditorGUILayout.LabelField("∏ ¡§∫∏ ∫“∑¡ø¿±‚ Ω«∆–");
+                EditorGUILayout.LabelField("ÎßµÏ†ïÎ≥¥ Î∂àÎ†§Ïò§Í∏∞ Ïã§Ìå®");
             }
         }
         EditorGUILayout.PropertyField(DataJson, new GUIContent("Json"));
-        if (GUILayout.Button("∏ ¡§∫∏ ∫“∑¡ø¿±‚2"))
+        if (GUILayout.Button("ÎßµÏ†ïÎ≥¥ Î∂àÎ†§Ïò§Í∏∞2"))
         {
             var a = CharacterContentMapping.NormalizeData(JsonUtility.FromJson<StageInformation>(stage.DataJson.text));
             if (a != null)
             {
                 stage.data = a;
-                EditorGUILayout.LabelField("∏ ¡§∫∏ ∫“∑¡ø¿±‚ º∫∞¯");
+                EditorGUILayout.LabelField("ÎßµÏ†ïÎ≥¥ Î∂àÎ†§Ïò§Í∏∞ ÏÑ±Í≥µ");
             }
             else
             {
-                EditorGUILayout.LabelField("∏ ¡§∫∏ ∫“∑¡ø¿±‚ Ω«∆–");
+                EditorGUILayout.LabelField("ÎßµÏ†ïÎ≥¥ Î∂àÎ†§Ïò§Í∏∞ Ïã§Ìå®");
             }
             //DataJson= null;
         }
-        if (GUILayout.Button("√ ±‚»≠"))
+        if (GUILayout.Button("Ï¥àÍ∏∞Ìôî"))
         {
             stage.data = new StageInformation();
             stage.data.spawn = new List<spawnInformation>();
@@ -89,11 +89,11 @@ using DataExecute;
         }
         EditorGUILayout.LabelField("\n");
 
-        EditorGUILayout.PropertyField(data.FindPropertyRelative("name"), new GUIContent("¿Ã∏ß"));
-        EditorGUILayout.PropertyField(data.FindPropertyRelative("StaminaNeed"), new GUIContent("Ω∫≈◊πÃ≥™ ø‰±∏∑Æ"));
+        EditorGUILayout.PropertyField(data.FindPropertyRelative("name"), new GUIContent("Ïù¥Î¶Ñ"));
+        EditorGUILayout.PropertyField(data.FindPropertyRelative("StaminaNeed"), new GUIContent("Ïä§ÌÖåÎØ∏ÎÇò ÏöîÍµ¨Îüâ"));
         EditorGUI.BeginChangeCheck();
 
-        EditorGUILayout.IntSlider(data.FindPropertyRelative("waveNumber"), 1, 5, new GUIContent("ø˛¿Ã∫Í º˝¿⁄"));
+        EditorGUILayout.IntSlider(data.FindPropertyRelative("waveNumber"), 1, 5, new GUIContent("Ïõ®Ïù¥Î∏å Ïà´Ïûê"));
         if (EditorGUI.EndChangeCheck())
         {
             if (stage.data.spawn == null)
@@ -105,13 +105,13 @@ using DataExecute;
             }
         }
         EditorGUILayout.LabelField("\n");
-        clistfolder= EditorGUILayout.BeginFoldoutHeaderGroup(clistfolder,"µÓ¿Â ¿˚ ¡æ∑˘");
+        clistfolder= EditorGUILayout.BeginFoldoutHeaderGroup(clistfolder,"Îì±Ïû• Ï†Å Ï¢ÖÎ•ò");
         if (clistfolder)
         {
             for (int i = 0; i < CList.arraySize; i++)
             {
                 var data = CList.GetArrayElementAtIndex(i);
-                EditorGUILayout.LabelField(i + 1 + "π¯ ¿˚");
+                EditorGUILayout.LabelField(i + 1 + "Î≤à Ï†Å");
 
               
                 EditorGUILayout.PropertyField(data.FindPropertyRelative("id"), new GUIContent("ID"));
@@ -119,24 +119,24 @@ using DataExecute;
                 CharacterInformation obj = null;
                 if ((obj = manager.readCharacterinformation(data.FindPropertyRelative("id").stringValue)) == null)
                 {
-                    EditorGUILayout.LabelField("idøÕ ¿œƒ°«œ¥¬ ƒ≥∏Ø≈Õ∏¶ πﬂ∞ﬂ«“ ºˆ æ¯Ω¿¥œ¥Ÿ!");
-                    EditorGUILayout.LabelField("¿Ã µ•¿Ã≈Õ∏¶ ¿˙¿Â«œ¡ˆ æ Ω¿¥œ¥Ÿ", g);
+                    EditorGUILayout.LabelField("idÏôÄ ÏùºÏπòÌïòÎäî Ï∫êÎ¶≠ÌÑ∞Î•º Î∞úÍ≤¨Ìï† Ïàò ÏóÜÏäµÎãàÎã§!");
+                    EditorGUILayout.LabelField("Ïù¥ Îç∞Ïù¥ÌÑ∞Î•º Ï†ÄÏû•ÌïòÏßÄ ÏïäÏäµÎãàÎã§", g);
                 }
                 else
                 {
                     if (stage.data.SpawnCharacterList[i].id == "")
                     {
-                        Debug.Log("∫“∑¡ø¿±‚");
+                        Debug.Log("Î∂àÎ†§Ïò§Í∏∞");
                         stage.data.SpawnCharacterList[i].setData(obj);
                     }
                  
-                    EditorGUILayout.PropertyField(data.FindPropertyRelative("LV"), new GUIContent("∑π∫ß"));
+                    EditorGUILayout.PropertyField(data.FindPropertyRelative("LV"), new GUIContent("Î†àÎ≤®"));
 
-                    if (GUILayout.Button("Ω∫∆˘ ¡§∫∏ ª˝º∫"))
+                    if (GUILayout.Button("Ïä§Ìè∞ Ï†ïÎ≥¥ ÏÉùÏÑ±"))
                     {
                         stage.data.spawn.Add(new spawnInformation(i));
                     }
-                    if (GUILayout.Button("ªË¡¶"))
+                    if (GUILayout.Button("ÏÇ≠Ï†ú"))
                     {
                         stage.data.SpawnCharacterList.RemoveAt(i);
                         for (int n = 0; n < stage.data.spawn.Count; n++)
@@ -157,7 +157,7 @@ using DataExecute;
             EditorGUILayout.LabelField("\n");
 
             EditorGUILayout.LabelField("\n");
-            if (GUILayout.Button("µÓ¿Â ¿˚ ª˝º∫"))
+            if (GUILayout.Button("Îì±Ïû• Ï†Å ÏÉùÏÑ±"))
             {
                 stage.data.SpawnCharacterList.Add(new CharacterData());
                 stage.data.spawn.Add(new spawnInformation(stage.data.SpawnCharacterList.Count - 1));
@@ -165,21 +165,21 @@ using DataExecute;
         }
         EditorGUILayout.EndFoldoutHeaderGroup();
         EditorGUILayout.LabelField("\n");
-        spawnfolder = EditorGUILayout.BeginFoldoutHeaderGroup(spawnfolder, "¿˚ ª˝º∫ ¡§∫∏");
+        spawnfolder = EditorGUILayout.BeginFoldoutHeaderGroup(spawnfolder, "Ï†Å ÏÉùÏÑ± Ï†ïÎ≥¥");
         if (spawnfolder)
         {
             for (int i = 0; i < spawn.arraySize; i++)
             {
                 var spawndata = spawn.GetArrayElementAtIndex(i);
-                EditorGUILayout.LabelField(i + 1 + "π¯ ª˝º∫ ¡§∫∏");
+                EditorGUILayout.LabelField(i + 1 + "Î≤à ÏÉùÏÑ± Ï†ïÎ≥¥");
 
  
                 EditorGUILayout.LabelField( stage.data.SpawnCharacterList[spawndata.FindPropertyRelative("index").intValue].id);
-                EditorGUILayout.PropertyField(spawndata.FindPropertyRelative("number"), new GUIContent("ª˝º∫ ºˆ"));
-                spawndata.FindPropertyRelative("round").intValue=EditorGUILayout.IntSlider("µÓ¿Â ∂ÛøÓµÂ",spawndata.FindPropertyRelative("round").intValue, 1, stage.data.waveNumber);
+                EditorGUILayout.PropertyField(spawndata.FindPropertyRelative("number"), new GUIContent("ÏÉùÏÑ± Ïàò"));
+                spawndata.FindPropertyRelative("round").intValue=EditorGUILayout.IntSlider("Îì±Ïû• ÎùºÏö¥Îìú",spawndata.FindPropertyRelative("round").intValue, 1, stage.data.waveNumber);
 
 
-                if (GUILayout.Button("ªË¡¶"))
+                if (GUILayout.Button("ÏÇ≠Ï†ú"))
                 {
 
                     stage.data.spawn.RemoveAt(i);
@@ -190,27 +190,27 @@ using DataExecute;
         }
         EditorGUILayout.EndFoldoutHeaderGroup();
             EditorGUILayout.LabelField("\n");
-            RewardListfolder = EditorGUILayout.BeginFoldoutHeaderGroup(RewardListfolder, "≈âµÊ ∞°¥…«— æ∆¿Ã≈€");
+            RewardListfolder = EditorGUILayout.BeginFoldoutHeaderGroup(RewardListfolder, "Ìù≠Îìù Í∞ÄÎä•Ìïú ÏïÑÏù¥ÌÖú");
             if (RewardListfolder)
             {
                 for (int i = 0; i < RewardList.arraySize; i++)
                 {
                     var rewarddata = RewardList.GetArrayElementAtIndex(i);
                 EditorGUI.BeginChangeCheck();
-                    EditorGUILayout.LabelField(i + 1 + "π¯ æ∆¿Ã≈€");
+                    EditorGUILayout.LabelField(i + 1 + "Î≤à ÏïÑÏù¥ÌÖú");
                     var item = rewarddata.FindPropertyRelative("item");
                     EditorGUILayout.PropertyField(item.FindPropertyRelative("itemid"), new GUIContent("ID"));
                 ItemData d = null ;
                     if ((d=manager.LoadItemData(item.FindPropertyRelative("itemid").stringValue) )== null)
                     {
-                        EditorGUILayout.LabelField("idøÕ ¿œƒ°«œ¥¬ æ∆¿Ã≈€¿ª πﬂ∞ﬂ«“ ºˆ æ¯Ω¿¥œ¥Ÿ!");
-                        EditorGUILayout.LabelField("¿Ã µ•¿Ã≈Õ∏¶ ¿˙¿Â«œ¡ˆ æ Ω¿¥œ¥Ÿ", g);
+                        EditorGUILayout.LabelField("idÏôÄ ÏùºÏπòÌïòÎäî ÏïÑÏù¥ÌÖúÏùÑ Î∞úÍ≤¨Ìï† Ïàò ÏóÜÏäµÎãàÎã§!");
+                        EditorGUILayout.LabelField("Ïù¥ Îç∞Ïù¥ÌÑ∞Î•º Ï†ÄÏû•ÌïòÏßÄ ÏïäÏäµÎãàÎã§", g);
                     }
                     else
                     {
                         EditorGUILayout.LabelField(d.Name);
-                        EditorGUILayout.PropertyField(item.FindPropertyRelative("Amount"), new GUIContent("∞πºˆ"));
-                        EditorGUILayout.PropertyField(rewarddata.FindPropertyRelative("per"), new GUIContent("µÓ¿Â »Æ∑¸"));
+                        EditorGUILayout.PropertyField(item.FindPropertyRelative("Amount"), new GUIContent("Í∞ØÏàò"));
+                        EditorGUILayout.PropertyField(rewarddata.FindPropertyRelative("per"), new GUIContent("Îì±Ïû• ÌôïÎ•†"));
                     }
                     EditorGUILayout.LabelField("\n");
 
@@ -218,7 +218,7 @@ using DataExecute;
             
             EditorGUILayout.LabelField("\n");
 
-            if (GUILayout.Button("µÂ∂¯ æ∆¿Ã≈€ ª˝º∫"))
+            if (GUILayout.Button("ÎìúÎûç ÏïÑÏù¥ÌÖú ÏÉùÏÑ±"))
             {
                 stage.data.rewardlist.Add(new StageReward());
             }
@@ -226,29 +226,29 @@ using DataExecute;
        
         EditorGUILayout.EndFoldoutHeaderGroup();
         EditorGUILayout.LabelField("\n");
-        missionfolder = EditorGUILayout.BeginFoldoutHeaderGroup(missionfolder, "πÃº« ¡æ∑˘");
+        missionfolder = EditorGUILayout.BeginFoldoutHeaderGroup(missionfolder, "ÎØ∏ÏÖò Ï¢ÖÎ•ò");
         if (missionfolder)
         {
-            if(GUILayout.Button("πÃº« √ﬂ∞°"))
+            if(GUILayout.Button("ÎØ∏ÏÖò Ï∂îÍ∞Ä"))
             {
                 stage.data.missionarray.Add(new StageMission());
             }
             for(int n = 0; n < Missions.arraySize; n++)
             {
                 EditorGUILayout.PropertyField(Missions.GetArrayElementAtIndex(n).FindPropertyRelative("mission")
-                    , new GUIContent($"{n}π¯¬∞ πÃº« ¡æ∑˘"));
+                    , new GUIContent($"{n}Î≤àÏß∏ ÎØ∏ÏÖò Ï¢ÖÎ•ò"));
                 
             }
         }
         EditorGUILayout.LabelField("\n");
 
-        EditorGUILayout.PropertyField(Terrain, new GUIContent("ªÁøÎ«“ ≈◊∂Û¿Œ «¡∏Æ∆’"));
+        EditorGUILayout.PropertyField(Terrain, new GUIContent("ÏÇ¨Ïö©Ìï† ÌÖåÎùºÏù∏ ÌîÑÎ¶¨Ìåπ"));
         EditorGUILayout.LabelField("\n");
      
 
 
 
-        if (GUILayout.Button("∏  µ•¿Ã≈Õ ª˝º∫"))
+        if (GUILayout.Button("Îßµ Îç∞Ïù¥ÌÑ∞ ÏÉùÏÑ±"))
             {
                 bool chk = true;
                 foreach (CharacterData data in stage.data.SpawnCharacterList)
@@ -270,11 +270,11 @@ using DataExecute;
                 {
                     string s = PlayerSettings.bundleVersion;
                     manager.createStageinfo(stage.data, s);
-                EditorGUILayout.LabelField("µ•¿Ã≈Õ ª˝º∫ º∫∞¯!");
+                EditorGUILayout.LabelField("Îç∞Ïù¥ÌÑ∞ ÏÉùÏÑ± ÏÑ±Í≥µ!");
             }
                 else
                 {
-                    EditorGUILayout.LabelField("µ•¿Ã≈Õ ª˝º∫ Ω«∆–!", g);
+                    EditorGUILayout.LabelField("Îç∞Ïù¥ÌÑ∞ ÏÉùÏÑ± Ïã§Ìå®!", g);
                 }
             }
 

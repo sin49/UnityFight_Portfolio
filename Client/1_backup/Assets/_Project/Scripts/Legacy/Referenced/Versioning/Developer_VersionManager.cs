@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -18,7 +18,7 @@ public class Developer_VersionManager : MonoBehaviour
     {
         
         LoadssetBundleVersion();
-        ApplicationVersion.text ="ø°«√∏Æƒ…¿Ãº« πˆ¿¸:"+ Application.version;
+        ApplicationVersion.text ="ÏóêÌîåÎ¶¨ÏºÄÏù¥ÏÖò Î≤ÑÏ†Ñ:"+ Application.version;
         WriteButton.onClick.AddListener(() =>
         {
            
@@ -29,7 +29,7 @@ public class Developer_VersionManager : MonoBehaviour
                 ApplicationVersion= MakeVersionText(ApplicationVersion, FileName[n], VersionCheckers[n].Version);
             }
             File.WriteAllText(assetBundleDir + "\\ApplicationVersion.txt", ApplicationVersion);
-            Debug.Log(assetBundleDir + "\\ApplicationVersion.txt" + "ª˝º∫øœ∑·\n");
+            Debug.Log(assetBundleDir + "\\ApplicationVersion.txt" + "ÏÉùÏÑ±ÏôÑÎ£å\n");
         });
     }
     static string MakeVersionText(string text, string bundlename,string version)

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +10,7 @@ public class ChracterGameIconUI : CharacterIconUI
     LBAct a;
     protected override void buttoninput()
     {
-        Debug.Log("delegate ½ÇÇà" + a.ToString());
+        Debug.Log("delegate ì‹¤í–‰" + a.ToString());
         a();
     }
     protected override void Awake()

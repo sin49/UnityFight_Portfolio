@@ -1,4 +1,4 @@
-using menu;
+ï»¿using menu;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,11 +11,11 @@ namespace menu
 
     public class CharacterListSortUI : MonoBehaviour
     {
-        [Header("Á¤·Ä ±âÁØ")]
+        [Header("ì •ë ¬ ê¸°ì¤€")]
         public Toggle namesorttoggle;
         public Toggle positionsorttoggle;
         public Toggle LVsorttoggle;
-        [Header("¿À¸§Â÷¼ø ³»¸²Â÷¼ø")]
+        [Header("ì˜¤ë¦„ì°¨ìˆœ ë‚´ë¦¼ì°¨ìˆœ")]
         public Toggle Asctoggle;
         public Toggle Desctoggle;
 

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -15,21 +15,21 @@ namespace menu
         public GameObject invisibleBG;
         public Button BackButton;
 
-        [Header("ÇöÀç ´É·ÂÄ¡")]
+        [Header("í˜„ìž¬ ëŠ¥ë ¥ì¹˜")]
         public TextMeshProUGUI currentLV;
         public TextMeshProUGUI currentHP;
         public TextMeshProUGUI currentATK;
 
-        [Header("°­È­ ÈÄ ´É·ÂÄ¡")]
+        [Header("ê°•í™” í›„ ëŠ¥ë ¥ì¹˜")]
         public TextMeshProUGUI AfterUpgLV;
         public TextMeshProUGUI AfterUpgHP;
         public TextMeshProUGUI AfterUpgATK;
 
-        [Header("°­È­ ¼öÄ¡")]
+        [Header("ê°•í™” ìˆ˜ì¹˜")]
         public TextMeshProUGUI UpgHP;
         public TextMeshProUGUI UpgATK;
 
-        [Header("°æÇèÄ¡")]
+        [Header("ê²½í—˜ì¹˜")]
         public TextMeshProUGUI AddExp;
         public TextMeshProUGUI Exp;
 

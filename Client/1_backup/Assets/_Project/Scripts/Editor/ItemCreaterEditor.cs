@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -17,30 +17,30 @@ public class ItemCreaterEditor : Editor
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
-        EditorGUILayout.PropertyField(data.FindPropertyRelative("id"),new GUIContent("æ∆¿Ãµ"));
-        if (GUILayout.Button("æ∆¿Ã≈€ ∫“∑¡ø¿±‚"))
+        EditorGUILayout.PropertyField(data.FindPropertyRelative("id"),new GUIContent("ÏïÑÏù¥Îîî"));
+        if (GUILayout.Button("ÏïÑÏù¥ÌÖú Î∂àÎ†§Ïò§Í∏∞"))
         {
             var a = new UserDataManager();
            var b=  a.LoadItemData(data.FindPropertyRelative("id").stringValue);
             if (b != null)
             {
                 item.data = b;
-                EditorGUILayout.LabelField("∫“∑¡ø¿±‚ º∫º€");
+                EditorGUILayout.LabelField("Î∂àÎ†§Ïò§Í∏∞ ÏÑ±ÏÜ°");
             }
             else
-                EditorGUILayout.LabelField("∫“∑¡ø¿±‚ Ω«∆–");
+                EditorGUILayout.LabelField("Î∂àÎ†§Ïò§Í∏∞ Ïã§Ìå®");
         }
-        if (GUILayout.Button("√ ±‚»≠"))
+        if (GUILayout.Button("Ï¥àÍ∏∞Ìôî"))
         {
             item.data = new ItemData();
 
         }
         EditorGUILayout.LabelField("\n");
-        EditorGUILayout.PropertyField(data.FindPropertyRelative("Name"), new GUIContent("¿Ã∏ß"));
-        EditorGUILayout.LabelField("º≥∏Ì");
+        EditorGUILayout.PropertyField(data.FindPropertyRelative("Name"), new GUIContent("Ïù¥Î¶Ñ"));
+        EditorGUILayout.LabelField("ÏÑ§Î™Ö");
         data.FindPropertyRelative("desc").stringValue = EditorGUILayout.TextArea(data.FindPropertyRelative("desc").stringValue);
         EditorGUILayout.LabelField("\n");
-        if (GUILayout.Button("æ∆¿Ã≈€ ª˝º∫"))
+        if (GUILayout.Button("ÏïÑÏù¥ÌÖú ÏÉùÏÑ±"))
         {
             var a = new UserDataManager();
             a.CreateItemData(item.data);

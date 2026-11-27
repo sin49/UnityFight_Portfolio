@@ -1,4 +1,4 @@
-using menu;
+ï»¿using menu;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,7 +16,7 @@ public class MenuUIHeader : MonoBehaviour
 
     public Button ShopButton;
     /// <summary>/// 
-    ///ÇöÁ¦ ÆäÀÌÁö¿¡ µû¶ó ¹öÆ°ÀÌ ´­·ÁÁ³´ÂÁö¸¦ ÆÇ´ÜÇÏ´Â ÇÔ¼ö
+    ///í˜„ì œ í˜ì´ì§€ì— ë”°ë¼ ë²„íŠ¼ì´ ëˆŒë ¤ì¡ŒëŠ”ì§€ë¥¼ íŒë‹¨í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     public void UpdateButtons(GameObject UI)
     {

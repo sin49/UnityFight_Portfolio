@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,9 +42,9 @@ namespace menu
                 for (int i = 0; i < d.stagemission.Count; i++)
                 {
                     if(d.stagemission[i].Clear)
-                    s += "¡Ú";
+                    s += "â˜…";
                     else
-                        s += "¡Ù";
+                        s += "â˜†";
                 }
               
                 StageClearLevel.text = s;

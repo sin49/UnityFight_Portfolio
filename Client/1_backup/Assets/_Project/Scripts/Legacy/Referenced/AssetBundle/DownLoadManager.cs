@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,7 +10,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.IO;
 
-//´Ù¿î·Îµå °ü·Ã
+//ë‹¤ìš´ë¡œë“œ ê´€ë ¨
 public class DownLoadManager:MonoBehaviour
 {
     //public event AsyncCompletedEventHandler DownloadFileCompleted;
@@ -68,7 +68,7 @@ public class DownLoadManager:MonoBehaviour
         });
     }
 
-    #region UnityWebRequest ±¸Çö
+    #region UnityWebRequest êµ¬í˜„
  public   IEnumerator DownLoadBundle()
     {
 
@@ -121,7 +121,7 @@ public class DownLoadManager:MonoBehaviour
         GameManager.instance.ServerMessage = "Asset Download Complete";
     }
     #endregion
-    //#region c#±¸Çö
+    //#region c#êµ¬í˜„
     //public IEnumerator DownLoadBundlebyC(string[] URL,string Directory,int FileByte)
     //{
 
@@ -142,10 +142,10 @@ public class DownLoadManager:MonoBehaviour
     //{
 
     //    // e.BytesReceived
-    //    //   ¹ÞÀº µ¥ÀÌÅÍÀÇ Å©±â¸¦ ÀúÀåÇÕ´Ï´Ù.
+    //    //   ë°›ì€ ë°ì´í„°ì˜ í¬ê¸°ë¥¼ ì €ìž¥í•©ë‹ˆë‹¤.
     //    ProgressBar.minValue =DownLoadByte+ e.BytesReceived;
     //    // e.TotalBytesToReceive
-    //    //   ¹Þ¾Æ¾ß ÇÒ ¸ðµç µ¥ÀÌÅÍÀÇ Å©±â¸¦ ÀúÀåÇÕ´Ï´Ù.
+    //    //   ë°›ì•„ì•¼ í•  ëª¨ë“  ë°ì´í„°ì˜ í¬ê¸°ë¥¼ ì €ìž¥í•©ë‹ˆë‹¤.
 
 
 
@@ -158,7 +158,7 @@ public class DownLoadManager:MonoBehaviour
 
     //void fileDownloadCompleted(object sender, AsyncCompletedEventArgs e)
     //{
-    //    //´Ù¿î·Îµå ui Á¦°Å
+    //    //ë‹¤ìš´ë¡œë“œ ui ì œê±°
 
     //    DownLoadByte += DownLoadByteQueue.Dequeue();
 
@@ -167,7 +167,7 @@ public class DownLoadManager:MonoBehaviour
     //    DownloadTaskText.transform.parent.gameObject.SetActive(false);
     //}
     //#endregion
-    #region ÆÄÀÏ ¿ë·® °è»ê
+    #region íŒŒì¼ ìš©ëŸ‰ ê³„ì‚°
     IEnumerator DownLoadFileByteCalculate(int FileByte)
     {
         long DownLoadByteMax = FileByte * 1024;
@@ -185,10 +185,10 @@ public class DownLoadManager:MonoBehaviour
         }
         
         ProgressBar.maxValue = DownLoadByteMax;
-        Debug.Log("´Ù¿î·Îµå ¹ÙÀÌÆ®" + DownLoadByte);
-        DownloadTaskText.text = $"{DownLoadByte}{s}ÀÇ µ¥ÀÌÅÍ¸¦ ´Ù¿î·Îµå ÇÕ´Ï´Ù";
+        Debug.Log("ë‹¤ìš´ë¡œë“œ ë°”ì´íŠ¸" + DownLoadByte);
+        DownloadTaskText.text = $"{DownLoadByte}{s}ì˜ ë°ì´í„°ë¥¼ ë‹¤ìš´ë¡œë“œ í•©ë‹ˆë‹¤";
         DownloadTaskText.transform.parent.gameObject.SetActive(true);
-        //´Ù¿î·Îµå ¹öÆ° È®ÀÎ½Ã
+        //ë‹¤ìš´ë¡œë“œ ë²„íŠ¼ í™•ì¸ì‹œ
         yield return new WaitUntil(() => { return DownLoadBtnPush; });
     }
     #endregion

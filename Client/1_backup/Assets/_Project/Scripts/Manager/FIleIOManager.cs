@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -213,12 +213,12 @@ public static class FIleIOManager
         if (File.Exists(path))
         {
             File.Delete(path);
-            Debug.Log("ÆÄÀÏ »èÀç ¿Ï·á:" + path);
+            Debug.Log("íŒŒì¼ ì‚­ì¬ ì™„ë£Œ:" + path);
 
         }
         else
         {
-            Debug.Log("ÆÄÀÏÀ» ªOÀ» ¼ö ¾ø½À´Ï´Ù.:" + path);
+            Debug.Log("íŒŒì¼ì„ ì°¿ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.:" + path);
         }
         cache = null;
     }

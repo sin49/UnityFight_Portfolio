@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -60,12 +60,12 @@ public class Character_action
 
 
 
-    public float init_time;//½ÇÇà Àü ´ë±â ½Ã°£
+    public float init_time;//ì‹¤í–‰ ì „ ëŒ€ê¸° ì‹œê°„
     public string action_name;
 
 
 
-    public Team target_team;//player==¿ì¸®ÆÀ,enemy==»ó´ë¹æ
+    public Team target_team;//player==ìš°ë¦¬íŒ€,enemy==ìƒëŒ€ë°©
     public string action;
    
 
@@ -90,7 +90,7 @@ public class Character_action
         ActionDesc = new List<ActionClass>();
         skillname = "test";
 
-        skilldescription = $"test description °ø°İ·ÂÀÇ % ¸¸Å­ ºí¶óºí¶ó";
+        skilldescription = $"test description ê³µê²©ë ¥ì˜ % ë§Œí¼ ë¸”ë¼ë¸”ë¼";
         this.action = null;
         target_team = t;
         this.init_time = init_time;
@@ -129,8 +129,8 @@ public class Character_action
 
             }
             string n;
-            n = $"{action_name}ÀÌ {c.name} ÃøÀ¸·Î ½ÇÇà µÊ\n" +
-                $"¾×¼Ç ´ë»ó:";
+            n = $"{action_name}ì´ {c.name} ì¸¡ìœ¼ë¡œ ì‹¤í–‰ ë¨\n" +
+                $"ì•¡ì…˜ ëŒ€ìƒ:";
             foreach (List<GameCharacter> targetlist in Targets)
             {
                 foreach (GameCharacter target in targetlist)
@@ -143,17 +143,17 @@ public class Character_action
             for (int i = 0; i < ActionDesc.Count; i++)
             {
                 act.Active(DMG, skillLV, ActionDesc[i], Targets[i]);
-                Debug.Log("¾×¼Ç ½ÇÇà Áß" + i);
+                Debug.Log("ì•¡ì…˜ ì‹¤í–‰ ì¤‘" + i);
 
             }
         }
         catch
         {
-            Debug.Log($"ºÒ·Á¿À±â ½ÇÆĞ: ½Ãµµ ÇÔ¼ö{action}");
+            Debug.Log($"ë¶ˆë ¤ì˜¤ê¸° ì‹¤íŒ¨: ì‹œë„ í•¨ìˆ˜{action}");
             return;
         }
        
-    }//½ÇÇà
+    }//ì‹¤í–‰
  
    
 }
@@ -182,7 +182,7 @@ public class ActionClass
     public AttackType attacktype=AttackType.single;
     public float attacksize=0;
     public int TargetMemberNumber;
-    public Team target_team;//player==¿ì¸®ÆÀ,enemy==»ó´ë¹æ
+    public Team target_team;//player==ìš°ë¦¬íŒ€,enemy==ìƒëŒ€ë°©
     public float getfigurepercent(int LV)
     {
         return  (int)Mathf.Round(figure + Mathf.Round(figureByMaxLV / 9) * (LV- 1)) ;

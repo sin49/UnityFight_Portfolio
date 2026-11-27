@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,28 +14,28 @@ public class DebugButton : MonoBehaviour
             item i = new item();
             switch (item)
             {
-                case "µ·":
+                case "ëˆ":
                     i.itemid = "I01";
                     i.Amount = 10000;
                     break;
-                case "°æÇèÄ¡1":
+                case "ê²½í—˜ì¹˜1":
                     i.itemid = "I02";
                     i.Amount = 1000;
                     break;
-                case "°æÇèÄ¡2":
+                case "ê²½í—˜ì¹˜2":
                     i.itemid = "I03";
                     i.Amount = 100;
                     break;
-                case "°æÇèÄ¡3":
+                case "ê²½í—˜ì¹˜3":
                     i.itemid = "I04";
                     i.Amount = 10;
                     break;
-                case "µî±Ş °­È­":
+                case "ë“±ê¸‰ ê°•í™”":
                     i.itemid = "I05";
                     i.Amount = 10;
                     break;
                 default:
-                    Debug.Log("¾Ë¼ö¾ø´Â ¾ÆÀÌÅÛ");
+                    Debug.Log("ì•Œìˆ˜ì—†ëŠ” ì•„ì´í…œ");
                     break;
             }
           
