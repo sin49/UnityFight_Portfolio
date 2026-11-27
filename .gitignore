@@ -20,3 +20,7 @@
 
 # Local online-recovery test accounts and generated harness/build artifacts
 /.online-recovery/
+
+# test harness build output
+tests/**/bin/
+tests/**/obj/
