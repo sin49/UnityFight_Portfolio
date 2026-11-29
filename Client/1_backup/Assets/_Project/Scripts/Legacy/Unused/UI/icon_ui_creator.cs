@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class icon_uii_creater : MonoBehaviour
+public class icon_ui_creator : MonoBehaviour
 {
   
     void Start()

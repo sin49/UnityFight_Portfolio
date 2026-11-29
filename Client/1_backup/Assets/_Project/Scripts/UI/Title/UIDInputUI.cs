@@ -59,7 +59,7 @@ public class UIDInputUI : MonoBehaviour
     public void OKButtonInput2()
     {
         UserAccountData data = new UserAccountData() { uid=accountuid};
-        FIleIOManager.MakeConnectionCache(data);
+        FileIOManager.MakeConnectionCache(data);
         checktext.text = "계정을 성공적으로 불려왔습니다.";
         accountOKButton.transform.parent.gameObject.SetActive(false);
         checktext.transform.parent.gameObject.SetActive(true);
@@ -106,7 +106,7 @@ public class UIDInputUI : MonoBehaviour
     public void CancelButtonInput2()
     {
         checktext.text = "취소 되었습니다.";
-        FIleIOManager.DeleteConnectionCache();
+        FileIOManager.DeleteConnectionCache();
         accountOKButton.transform.parent.gameObject.SetActive(false);
         checktext.transform.parent.gameObject.SetActive(true);
      

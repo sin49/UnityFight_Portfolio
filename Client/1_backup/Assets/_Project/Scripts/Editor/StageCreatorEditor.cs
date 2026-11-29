@@ -4,10 +4,10 @@ using UnityEngine;
 using UnityEditor;
 using DataExecute;
 
-[CustomEditor(typeof(StageCreater)), CanEditMultipleObjects]
-    public class StageCreaterEditor : Editor
+[CustomEditor(typeof(StageCreator)), CanEditMultipleObjects]
+    public class StageCreatorEditor : Editor
     {
-    StageCreater stage;
+    StageCreator stage;
     SerializedProperty DataJson;
         SerializedProperty data;
     SerializedProperty CList;
@@ -24,7 +24,7 @@ using DataExecute;
         private void OnEnable()
         {
         manager = new UserDataManager();
-        stage = target as StageCreater;
+        stage = target as StageCreator;
         data = serializedObject.FindProperty("data");
       spawn = data.FindPropertyRelative("spawn");
         CList = data.FindPropertyRelative("SpawnCharacterList");

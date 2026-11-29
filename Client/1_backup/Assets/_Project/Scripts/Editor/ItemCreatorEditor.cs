@@ -4,14 +4,14 @@ using UnityEngine;
 using UnityEditor;
 using DataExecute;
 
-[CustomEditor(typeof(ItemCreater)), CanEditMultipleObjects]
-public class ItemCreaterEditor : Editor
+[CustomEditor(typeof(ItemCreator)), CanEditMultipleObjects]
+public class ItemCreatorEditor : Editor
 {
-    ItemCreater item;
+    ItemCreator item;
     SerializedProperty data;
     private void OnEnable()
     {
-        item = target as ItemCreater;
+        item = target as ItemCreator;
         data = serializedObject.FindProperty("data");
     }
     public override void OnInspectorGUI()

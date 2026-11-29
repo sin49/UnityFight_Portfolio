@@ -211,7 +211,7 @@ public class Tutorial : ScriptMessageBox
                     Messagebox.transform.parent.gameObject.SetActive(true);
                     Time.timeScale=0;
                     yield return new WaitUntil(()=>
-                   EventSystem.current.currentSelectedGameObject!=null && EventSystem.current.currentSelectedGameObject.GetComponent<ChracterGameIconUI>()!=null
+                   EventSystem.current.currentSelectedGameObject!=null && EventSystem.current.currentSelectedGameObject.GetComponent<CharacterGameIconUI>()!=null
                      );//버튼 누른거로 확인 1. eventsystem으로 확인2.캐릭터 능력치로 확인
                     Time.timeScale = 1;
                     Messagebox.transform.parent.gameObject.SetActive(false);
@@ -236,7 +236,7 @@ public class Tutorial : ScriptMessageBox
                     yield return new WaitUntil(
                          () => SceneManager.GetActiveScene().name == "Loading");
                     GameManager.instance.GamePlayCache.BasciGamePlayTutorialComplete1 = true;
-                    FIleIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
+                    FileIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
                     Messagebox.transform.parent.gameObject.SetActive(false);
                     yellowframe.transform.gameObject.SetActive(false);
                     yield return new WaitUntil(
@@ -296,7 +296,7 @@ public class Tutorial : ScriptMessageBox
                     {
                         this.gameObject.SetActive(false);
                         GameManager.instance.GamePlayCache.BasciGamePlayTutorialComplete2 = true;
-                        FIleIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
+                        FileIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
                     }
                     break;
                         default:
@@ -315,7 +315,7 @@ public class Tutorial : ScriptMessageBox
             yield return null;
         }
         GameManager.instance.GamePlayCache.BasciGamePlayTutorialComplete2 = true;
-        FIleIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
+        FileIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
         this.gameObject.SetActive(false);
 
     }

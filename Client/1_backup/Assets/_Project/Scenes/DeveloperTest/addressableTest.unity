@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0006fa161a2fd3046ba76499188b96c7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AddresablesPortotypeTest
+  m_EditorClassIdentifier: Assembly-CSharp::AddressablesPrototypeTest
 --- !u!1 &1056408474
 GameObject:
   m_ObjectHideFlags: 0

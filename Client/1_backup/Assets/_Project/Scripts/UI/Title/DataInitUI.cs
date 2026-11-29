@@ -25,7 +25,7 @@ public class DataInitUI : MonoBehaviour
     }
     public void OKButtonInput()
     {
-        FIleIOManager.DeleteConnectionCache();
+        FileIOManager.DeleteConnectionCache();
         if (title != null)
             title.UpdateTitle();
         CheckText.text = "초기화 되었습니다.";
@@ -43,7 +43,7 @@ public class DataInitUI : MonoBehaviour
         else if(setting!=null)
         {
             setting.invisibleBG.SetActive(false);
-            if (FIleIOManager.cache == null)
+            if (FileIOManager.cache == null)
             {
                 GameManager.instance.DisConnectServer();
                 SceneManager.LoadScene("Title");

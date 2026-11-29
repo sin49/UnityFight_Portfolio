@@ -168,11 +168,11 @@ public class GameManager : MonoBehaviour
     public int GraphicSettingindex = 2;
     public void SaveSetting()
     {
-        FIleIOManager.CreateSetting(_settingdata);
+        FileIOManager.CreateSetting(_settingdata);
     }
     public void loadSetting()
     {
-        _settingdata = FIleIOManager.loadSetting();
+        _settingdata = FileIOManager.loadSetting();
         if( _settingdata.BGMVolume!=0 ) 
         audiomixer.SetFloat("BG", Mathf.Log10(_settingdata.BGMVolume) * 10);
         else
@@ -185,7 +185,7 @@ public class GameManager : MonoBehaviour
     }
     public void ReWriteSetting(string section, string key, string value)
     {
-        FIleIOManager.ReWriteSetting(section, key, value);
+        FileIOManager.ReWriteSetting(section, key, value);
     }
     #endregion
 
@@ -260,7 +260,7 @@ public class GameManager : MonoBehaviour
   
     public void Deleteaccountcorutine()
     {
-        FIleIOManager.DeleteConnectionCache();
+        FileIOManager.DeleteConnectionCache();
         ActiveWarning("클라이언트의 데이터가 초기화 되었습니다.\n" +
             "타이틀로 돌아갑니다.", () =>
             {
@@ -281,7 +281,7 @@ public class GameManager : MonoBehaviour
         ActiveLoadingImg();
         yield return StartCoroutine(network.TryCreateAccount(username));
         DeactiveLoadingImg();
-        if (!OnError && Account != null) FIleIOManager.MakeConnectionCache(Account);
+        if (!OnError && Account != null) FileIOManager.MakeConnectionCache(Account);
     }
     public IEnumerator createaccountcorutineSingle(string username)
     {
@@ -311,7 +311,7 @@ public class GameManager : MonoBehaviour
         ActiveLoadingImg();
         yield return StartCoroutine(network.TryConnectAccount(uid));
         DeactiveLoadingImg();
-        if (!OnError && Account != null) FIleIOManager.MakeConnectionCache(Account);
+        if (!OnError && Account != null) FileIOManager.MakeConnectionCache(Account);
     }
     public IEnumerator FakeConnectAccountCorutine(string uid)//서버 고장 문제로 싱글 전환 가짜 계정 생성
     {
@@ -345,7 +345,7 @@ public class GameManager : MonoBehaviour
         Account.SetMoney(999999);
 
         // 4. 로컬 캐시 갱신 후 화면 전환
-        FIleIOManager.MakeConnectionCache(Account);
+        FileIOManager.MakeConnectionCache(Account);
 
         DeactiveLoadingImg();
         yield break;

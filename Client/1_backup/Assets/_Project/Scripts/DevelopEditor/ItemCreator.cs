@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemCreater : MonoBehaviour
+public class ItemCreator : MonoBehaviour
 {
     public ItemData data;
 }

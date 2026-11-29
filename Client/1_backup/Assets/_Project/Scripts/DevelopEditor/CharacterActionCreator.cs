@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterActionCreater : MonoBehaviour
+public class CharacterActionCreator : MonoBehaviour
 {
 
 }

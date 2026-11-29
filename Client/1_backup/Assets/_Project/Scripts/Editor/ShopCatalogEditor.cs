@@ -4,17 +4,17 @@ using UnityEngine;
 using UnityEditor;
 using DataExecute;
 
-[CustomEditor(typeof(ShopCatalogCreater))]
+[CustomEditor(typeof(ShopCatalogCreator))]
 public class ShopCatalogEditor:Editor
     {
     SerializedProperty data;
-    ShopCatalogCreater Shop;
+    ShopCatalogCreator Shop;
     UserDataManager manager;
     bool[] folder;
     bool checker;
     private void OnEnable()
     {
-        Shop = target as ShopCatalogCreater;
+        Shop = target as ShopCatalogCreator;
         if (Shop.data==null)
             Shop.data = new ShopItemDictionary();
         data = serializedObject.FindProperty("data");

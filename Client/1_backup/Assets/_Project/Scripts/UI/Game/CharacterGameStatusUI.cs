@@ -7,7 +7,7 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class CharacterGameStatusUI : character_status_ui
 {
-    public ChracterGameIconUI iconUI;
+    public CharacterGameIconUI iconUI;
     public GameObject sprite_mask;
     Animator ani;
     private void Awake()

@@ -34,7 +34,7 @@ public class TitleScreen : MonoBehaviour
         accountChecker.gameObject.SetActive(false);
         StartButton.gameObject.SetActive(true);
 
-        cache = FIleIOManager.cache;
+        cache = FileIOManager.cache;
         if (cache == null)
         {
             UID.text = null;

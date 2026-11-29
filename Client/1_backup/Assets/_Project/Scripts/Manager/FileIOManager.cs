@@ -8,7 +8,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public static class FIleIOManager 
+public static class FileIOManager 
 {
    static string ObjectTojson(object obj)
     {

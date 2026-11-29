@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ChracterGameIconUI : CharacterIconUI
+public class CharacterGameIconUI : CharacterIconUI
 {
     delegate void LBAct();
     LBAct a;

@@ -72,7 +72,7 @@ namespace menu
         {
             GameManager.instance.GamePlayCache.CharacterSortOption1 = (int)sortoption1;
             GameManager.instance.GamePlayCache.CharacterSortOption2 = (int)sortoption2;
-            FIleIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
+            FileIOManager.MakeGamePlayCache(GameManager.instance.GamePlayCache);
         }
         void LoadGamePlayCache()
         {
@@ -89,7 +89,7 @@ namespace menu
             {
                 sortoption1 = charactersortoption1.LV;
                 sortoption2 = charactersortoption2.Desc;
-                FIleIOManager.MakeGamePlayCache(new GamePlayCache()
+                FileIOManager.MakeGamePlayCache(new GamePlayCache()
                 {
                     CharacterSortOption1 = (int)sortoption1,
                     CharacterSortOption2 = (int)sortoption2
