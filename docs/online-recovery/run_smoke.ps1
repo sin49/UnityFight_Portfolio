@@ -28,7 +28,7 @@ try {
         $sdkVersion = ($sdkLine -split ' ')[0]
         $compiler = Join-Path $dotnetRoot "sdk/$sdkVersion/Roslyn/bincore/csc.dll"
         $clientRoot = Join-Path $repoRoot 'Client/1_backup/Assets/_Project/Scripts/NetWorkManager'
-        $sources = @('NetworkManager.cs','PacketHandler.cs','Packet/01Packet.cs','Packet/ClientPacketManager.cs',
+        $sources = @('NetworkManager.cs','PacketHandler.cs','Packet/PacketCommon.cs','Packet/AccountPackets.cs','Packet/ShopPackets.cs','Packet/VersionPackets.cs','Packet/ClientPacketManager.cs',
             'Core/Session.cs','Core/RecvBuffer.cs','Core/SendBuffer.cs','Core/ServerSession.cs','Core/Connector.cs','Core/PacketQueue.cs') |
             ForEach-Object { Join-Path $clientRoot $_ }
         $sources += Join-Path $PSScriptRoot 'ClientTransportSmoke.cs'
