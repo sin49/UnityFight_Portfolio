@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 [Serializable]
-public class Character_action
+public class Character_action : IBattleAction
 {
 
     public string skillname;
@@ -52,6 +52,7 @@ public class Character_action
     public int SkillUpgrradefee { get {return 1000 + 1000 * (2 * skillLV); } }
 
     public float init_time;//실행 전 대기 시간
+    public float WindupTime => init_time;   // IBattleAction
     public string action_name;
 
     public Team target_team;//player==우리팀,enemy==상대방
