@@ -30,7 +30,7 @@ try { .\docs\online-recovery\run_smoke.ps1 -Storage mysql -Transport } finally {
 | D6 | 중간 | `MainMenuUI.cs:61` | 메뉴 진입마다 `SetMoney(9999999)` 테스트 지급 → D5와 겹쳐 재접속 시 이상한 금액 | 테스트 지급 삭제 또는 개발 빌드 전용 디버그 메뉴로 |
 | D7 | 낮음 | `schema.sql` | `accountinfojson.UID varchar(12)` vs `accountdailyshopdb.UID varchar(15)` 길이 불일치, 계정 전체를 JSON 한 칸에 저장 | 포트폴리오 범위에선 유지. 면접에서 "정규화 대신 JSON 문서 저장을 택한 이유와 한계"로 설명 |
 | D8 | 실행 중에만 켬 (11/29 `SET GLOBAL`, MariaDB 재시작 시 꺼짐) | 이벤트 `InitializeDailyShopDB` | 이벤트는 ENABLED인데 서버의 `event_scheduler`가 **OFF** → 일일 상점이 한 번도 초기화되지 않음. 개인 상점 6행이 처음 만든 그대로 남아 있음 | `my.ini`에 `event_scheduler=ON` (재시작 필요) 또는 `SET GLOBAL event_scheduler=ON`. 서버 코드에서 날짜 비교로 초기화하는 방식도 가능 |
-| D9 | 낮음 | `accountinfojson` | 부하 테스트 계정 5,596개(`servertest`) + 11/29 테스트로 생긴 `concurrent_*` 56개·`client_transport_*` 2개, 상점 테스트 행 `shopchk212620` 1개가 실제 테스트 계정과 섞여 있음 | 시연 전 정리 여부 결정. 지우지 말고 남긴다면 "더미 클라이언트로 동시 접속 부하 테스트를 했던 흔적"으로 설명 가능 |
+| D9 | ✅ 11/29 정리 | `accountinfojson` | 부하 테스트 계정 5,596개(`servertest`)와 11/29 테스트 계정 59개·상점 테스트 행 1개를 백업 후 삭제. 백업: `.online-recovery/db-backup/` (git 제외). 남은 계정 12개 (수동 테스트 계정) | — |
 
 ## 3. 월요일까지 할 일 — 담당 정하기용
 
