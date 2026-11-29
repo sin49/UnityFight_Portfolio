@@ -20,6 +20,9 @@ if (-not $perl) {
 
 & $perl (Join-Path $PSScriptRoot 'make.pl') $client $workFwd | Out-Null
 & $perl (Join-Path $PSScriptRoot 'sync.pl') $client "$workFwd/Client.csproj"
+# editor-only scripts (Editor folders) = Assembly-CSharp-Editor, built against the runtime copy
+& $perl (Join-Path $PSScriptRoot 'make.pl') $client $workFwd 'Assembly-CSharp-Editor.csproj' 'EditorScripts.csproj' | Out-Null
+& $perl (Join-Path $PSScriptRoot 'sync.pl') $client "$workFwd/EditorScripts.csproj" editor
 
 $xml = Get-Content "$work\Client.csproj" -Raw
 $player = $xml -replace ';UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_WIN', ';'
@@ -30,10 +33,11 @@ Set-Content "$work\Player.csproj" $player -NoNewline -Encoding utf8
 '<configuration><packageSources><clear /></packageSources></configuration>' | Set-Content "$work\NuGet.Config" -Encoding utf8
 
 $failed = $false
-foreach ($p in 'Client', 'Player') {
+$names = @{ Client = 'Editor'; Player = 'Player'; EditorScripts = 'Editor-only scripts' }
+foreach ($p in 'Client', 'Player', 'EditorScripts') {
     $out = dotnet build "$work\$p.csproj" --configfile "$work\NuGet.Config" --no-incremental -v q -clp:ErrorsOnly 2>&1
     $errors = $out | Select-String 'error CS'
-    $name = if ($p -eq 'Client') { 'Editor' } else { 'Player' }
+    $name = $names[$p]
     if ($errors) { $failed = $true; "$name : FAIL"; $errors | Select-Object -First 15 | ForEach-Object { '  ' + $_.Line } }
     else { "$name : OK (0 errors)" }
 }

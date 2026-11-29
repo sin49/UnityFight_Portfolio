@@ -122,7 +122,8 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 | `41f8a816` | 안 쓰는 import 제거 (`Unity.VisualScripting` 9곳, 런타임 `SettingUI.cs`의 `UnityEditor`), 연속 빈 줄 → 한 줄 (103개 파일, Legacy 폴더 제외) |
 | (이 커밋) | `tools/client-check`: Unity 없이 클라이언트 전체 컴파일 (Editor / Player 조건) |
 
-정리하면서 본 것 (고치지 않음, 기록만):
-- 서버 `StageMission.Read`가 `mission`을 `ToUInt16`(2바이트)로 읽고 4바이트 이동 — 쓰기는 `int`. 값이 작아 지금은 맞지만 재화 16비트 문제(D5)와 같은 종류의 불일치
-- 주석 처리된 옛 코드 블록: `sqltask.cs`(구 문자열 SQL), `UserDataManager.cs`, 서버 `PacketHandler.cs` — 본인 작성 흔적이라 지우지 않음. 원하면 일괄 정리 가능
-- 파일 이름 오타 `FIleIOManager.cs`, `DeveolopEditor/` — MonoBehaviour·폴더 이름 변경은 씬/프리팹 연결에 영향 가능해 손대지 않음
+추가 정리 (2026-11-29, 본인 요청):
+- `b7da86bc` 주석 처리된 옛 코드 790줄 삭제 (58개 파일, 설명 주석·TODO·#region 유지)
+- 이름 오타: 폴더 `DeveolopEditor`→`DevelopEditor`, `FIle1`→`File1`, 클래스 `FIleIOManager`→`FileIOManager`, `ChracterGameIconUI`→`CharacterGameIconUI`, `*Creater`→`*Creator`, `AddresablesPortotypeTest`→`AddressablesPrototypeTest`, 프리팹·씬 이름 3개, 파일·클래스 이름이 달랐던 `CharacterListCreater.cs`→`CharacterListSort.cs`. .meta를 같이 옮겨 씬·프리팹 연결(GUID) 유지. **직렬화되는 필드 이름은 바꾸지 않음** (프리팹·씬에 저장된 값이 끊김)
+- 서버 `StageMission.Read` 4바이트로 통일
+- `tools/client-check`가 에디터 전용 스크립트까지 검사 (런타임·플레이어·에디터 3종 모두 오류 0)
