@@ -1,4 +1,4 @@
-"""Concurrent account create/save/load against the real server (AI-written test tool).
+﻿"""Concurrent account create/save/load against the real server (AI-written test tool).
 Reproduces / verifies the shared-MySqlConnection problem (db-review D1).
 Each worker creates one uniquely named test account ("concurrent_<run>_<n>").
 
@@ -32,7 +32,7 @@ def recv_packet(sock):
 def send(sock, pid, payload):
     sock.sendall(struct.pack("<HH", len(payload) + 4, pid) + payload)
 
-def worker(idx, run_id, rounds, port, barrier, results):
+def worker(idx, run_id, rounds, port, barrier, results, created):
     ok = fail = 0
     errors = []
     try:
@@ -46,6 +46,7 @@ def worker(idx, run_id, rounds, port, barrier, results):
             _, off = take_text(payload)
             account = payload[off:]
             uid, _ = take_text(account)
+            created.append(uid)
             for r in range(rounds):
                 barrier.wait()                               # everyone saves at the same moment
                 try:
@@ -70,6 +71,29 @@ def worker(idx, run_id, rounds, port, barrier, results):
             pass
     results[idx] = (ok, fail, errors)
 
+def cleanup(a, data_root, uids):
+    """Delete only the accounts this run created (by UID)."""
+    if not uids:
+        return
+    if a.storage == "file":
+        removed = 0
+        for uid in uids:
+            f = data_root / "DBprototype" / (uid + ".json")
+            if f.exists():
+                f.unlink(); removed += 1
+        print(f"cleanup: removed {removed} test account files")
+        return
+    import os
+    pw = os.environ.get("UNITYFIGHT_DB_PASSWORD")
+    if not pw:
+        print("cleanup skipped: UNITYFIGHT_DB_PASSWORD not set")
+        return
+    ids = ",".join("'" + u + "'" for u in uids if u.isalnum())   # UIDs are 12 hex chars
+    sql = f"DELETE FROM accountinfojson WHERE uid IN ({ids}); SELECT ROW_COUNT();"
+    r = subprocess.run([a.mysql_client, "-u", "root", "-h", "127.0.0.1", "-D", "01database", "-N", "-e", sql],
+                       env={**os.environ, "MYSQL_PWD": pw}, capture_output=True, text=True)
+    print("cleanup: deleted", r.stdout.strip() or "?", "test accounts", ("(" + r.stderr.strip() + ")") if r.returncode else "")
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--storage", choices=["file", "mysql"], default="mysql")
@@ -77,6 +101,8 @@ def main():
     p.add_argument("--rounds", type=int, default=5)
     p.add_argument("--port", type=int, default=17879)
     p.add_argument("--data-root", default=str(ROOT / ".online-recovery/concurrent-data"))
+    p.add_argument("--keep-accounts", action="store_true", help="do not delete the test accounts afterwards")
+    p.add_argument("--mysql-client", default="D:/mariadb/bin/mysql.exe")
     a = p.parse_args()
 
     data_root = pathlib.Path(a.data_root).resolve()
@@ -101,7 +127,8 @@ def main():
         run_id = str(int(time.time()))
         barrier = threading.Barrier(a.clients, timeout=20)
         results = [None] * a.clients
-        threads = [threading.Thread(target=worker, args=(i, run_id, a.rounds, a.port, barrier, results))
+        created = []
+        threads = [threading.Thread(target=worker, args=(i, run_id, a.rounds, a.port, barrier, results, created))
                    for i in range(a.clients)]
         for t in threads: t.start()
         for t in threads: t.join(60)
@@ -119,6 +146,8 @@ def main():
         for l in sorted(set(server_errs))[:8]:
             print("  server:", l[:200])
         print("PASS" if total_ok == expected and not server_errs else "FAIL")
+        if not a.keep_accounts:
+            cleanup(a, data_root, created)
     finally:
         proc.terminate()
         try: proc.wait(5)
