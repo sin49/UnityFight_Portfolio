@@ -108,3 +108,21 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 | label | 실행 | 평균 프레임 ms | p95 ms | GC 할당 B/프레임 | 할당 있는 프레임 % | GC 횟수 | B/행동 |
 |---|---|---|---|---|---|---|---|
 | baseline | | | | | | | |
+
+---
+
+## 2026-11-29 — 동작이 바뀌지 않는 정리 (AI, 본인 요청)
+기준: 동작·책임은 그대로, 보기 좋게만. 매번 원본과 줄 단위 비교 + 빌드 + 왕복/동시접속/전투 테스트로 확인.
+
+| 커밋 | 내용 |
+|---|---|
+| `ddd4decb` | 패킷 `01Packet.cs`(서버·클라 각 650줄, 14종) → `PacketCommon`(+번호표 주석) / `AccountPackets` / `ShopPackets` / `VersionPackets` |
+| `d612d7fc` | 커밋돼 있던 빌드 결과물 194개(`Server/**/bin`, `obj`, `Client/1_backup/obj`) 추적 해제 + `.gitignore` 보완 (기존 규칙은 저장소 루트의 `/Server/bin`만 걸러서 무효였음) |
+| `e694b0f3` | 데이터 클래스 파일 분리: 클라 `dataclass.cs`(9종) → `CacheData` / `CharacterData` / `ItemData` / `StageData`, 서버 `GameData.cs`(14종) → `AccountData` / `CharacterData` / `ItemData` / `StageData` / `ShopData`, 서버 `PacketHandler.cs` 안의 파일 저장 클래스 → `LocalTask.cs` |
+| `41f8a816` | 안 쓰는 import 제거 (`Unity.VisualScripting` 9곳, 런타임 `SettingUI.cs`의 `UnityEditor`), 연속 빈 줄 → 한 줄 (103개 파일, Legacy 폴더 제외) |
+| (이 커밋) | `tools/client-check`: Unity 없이 클라이언트 전체 컴파일 (Editor / Player 조건) |
+
+정리하면서 본 것 (고치지 않음, 기록만):
+- 서버 `StageMission.Read`가 `mission`을 `ToUInt16`(2바이트)로 읽고 4바이트 이동 — 쓰기는 `int`. 값이 작아 지금은 맞지만 재화 16비트 문제(D5)와 같은 종류의 불일치
+- 주석 처리된 옛 코드 블록: `sqltask.cs`(구 문자열 SQL), `UserDataManager.cs`, 서버 `PacketHandler.cs` — 본인 작성 흔적이라 지우지 않음. 원하면 일괄 정리 가능
+- 파일 이름 오타 `FIleIOManager.cs`, `DeveolopEditor/` — MonoBehaviour·폴더 이름 변경은 씬/프리팹 연결에 영향 가능해 손대지 않음
