@@ -46,15 +46,6 @@ class PacketHandler
         string tmp2;
         Downloadstartindex1 = douwnloadindex1 + 1;
 
-        //if (tmp != d.Version)
-        //{;
-        //    tmp2 = s2.Substring(douwnloadindex1, downloadindex2 - douwnloadindex1);
-        //    S_ApplicationDownLoadPacket apppkt = new S_ApplicationDownLoadPacket();
-        //    apppkt.ApplicationDownLoadLink = tmp2;
-        //    apppkt.message = "you need to update application";
-        //    session.Send(apppkt.Write());
-        //    return;
-        //}
         S_DownLoadPacket pkt = new S_DownLoadPacket();
         pkt.URL = new List<string>();
         pkt.FileName = new List<string>();

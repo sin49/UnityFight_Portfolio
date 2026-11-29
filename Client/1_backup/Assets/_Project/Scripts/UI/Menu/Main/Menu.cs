@@ -26,10 +26,6 @@ namespace menu
 
         public void ActiveUI(GameObject UI)
         {
-            //if (tutorialUI.gameObject.activeSelf)
-            //{
-            //    return;
-            //}
         
             if (currentUI != null)
                 currentUI.SetActive(false);
@@ -66,7 +62,6 @@ namespace menu
 
                 currentUI.SetActive(false);
                 currentUI = LastestUI.Pop();
-                //updatestack(currentUI);
                 currentUI.SetActive(true);
                
                 if (LastestUI.Count == 0)
@@ -74,7 +69,6 @@ namespace menu
                     BackButton.gameObject.SetActive(false);
                     MainCanvas.gameObject.SetActive(true);
                 }
-                //header.UpdateButtons(currentUI);
             }
             else
             {

@@ -26,4 +26,3 @@ public enum Shopid { Daily }
 public enum charactersortoption1 { LV, name,position}
 public enum charactersortoption2 { Desc, Asc }
 
-//public enum SpawnType {Round,Timer }

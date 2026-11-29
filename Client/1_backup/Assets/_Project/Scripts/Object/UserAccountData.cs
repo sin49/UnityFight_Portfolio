@@ -94,10 +94,6 @@ public class UserAccountData
         {
             kvp.Value.data = LoadManager.instance.getitem(kvp.Value.itemid);
         }
-        //for (int i = 0; i < _Itemlist.Count; i++)
-        //{
-        //    _Itemlist[i].data = LoadManager.instance.getitem(_Itemlist[i].itemid);
-        //}
     }
 
     public Dictionary<string, item> get_itemList()
@@ -262,8 +258,6 @@ public class UserAccountData
     }
     public void set_Stage(StageData d)
     {
-  //if(Stagelist==null)
-  //          Stagelist = new Dictionary<string, StageData>();
 
         if (Stagelist.ContainsKey(d.ID))
         {
@@ -298,7 +292,6 @@ public class UserAccountData
 
     public void AccountUpdate()
     {
-        //LastestConnect = DateTime.Now.ToString("yyyyMMddhhmmss");
         if (Stamina < MaxStamina)
         {
             if (_StaminaTimer > 0)
@@ -311,7 +304,6 @@ public class UserAccountData
              
             }
         }
-        //Debug.Log("StageCount" + Stagelist.Count);
     }
 
     #region network
@@ -392,7 +384,6 @@ public class UserAccountData
         TutorialClear2 = member.TutorialClear2;
         _Stamina = member._Stamina;
         _StaminaTimer = member._StaminaTimer;
-        //Stagelist.Clear();
         itemlist.Clear();
         Characterlist.Clear();
 

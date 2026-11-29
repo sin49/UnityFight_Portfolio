@@ -27,7 +27,6 @@ public class Character_Animation
     {
         ani_buffer = new animation_buffer();
         reset_all_parameter();
-        //ani.Play("idle", 0, 0);
 
     }
     public void active_stun_timer_animator(float f)
@@ -95,9 +94,6 @@ public class Character_Animation
             case "OnMove":
                 ani.SetBool("OnMove", false);
                 break;
-            //case "NotBattle":
-            //    ani.SetBool("NotBattle", false);
-            //        break;
             default:
                 break;
         }

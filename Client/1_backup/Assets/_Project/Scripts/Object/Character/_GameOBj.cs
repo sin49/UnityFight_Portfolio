@@ -15,12 +15,6 @@ public class _GameOBj : MonoBehaviour,GameObj
         }
          cap = GetComponent<CapsuleCollider>();
     }
-    //bool Isgrounded()
-    //{
-        
-    //    Vector3 feet = transform.position + cap.center - Vector3.up * (cap.height * 0.5f - cap.radius);
-    //    return Physics.SphereCast(feet + Vector3.up * 0.05f, cap.radius * 0.9f, Vector3.down, out _, 0.15f, groundMask);
-    //}
 
     protected bool checker()
     {
@@ -199,7 +193,6 @@ foreach(Action<float> act in CantHandle_handler)
         if (on_viewport && !IsInsideViewport(viewport_position))
             on_viewport = false;
 
-        //Debug.Log(viewport_position);
         if (on_viewport)
          {
              if (cant_handle_time > 0)
@@ -253,8 +246,6 @@ foreach(Action<float> act in CantHandle_handler)
         _Destroy_handler.Clear();
         CantHandle_handler.Clear();
         register_Handler();
-        //if(isShader)
-        //    register_shader_handler();
     }
     protected virtual void register_Handler()
     {

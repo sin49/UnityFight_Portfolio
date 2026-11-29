@@ -30,11 +30,6 @@ public class GameManager : MonoBehaviour
             act2.Invoke();
 
         ////act.Invoke();
-        //ActiveLoadingImg();
-        //yield return network.TrySaveShopList(shopid,list, Account.uid);
-        //DeactiveLoadingImg();
-        //if (!OnError)
-        //    act2.Invoke();
 
     }
     public IEnumerator RequestShopList(int shopid,Action act)
@@ -45,16 +40,6 @@ public class GameManager : MonoBehaviour
         CurrentShopList.Clear();
         ActiveLoadingImg();
         yield return new WaitForSeconds(0.1f);
-
-        //TextAsset shopJsonAsset = Resources.Load<TextAsset>("Json/Shop/shop_basic");
-
-        //ShopItemDictionary shopData = null;
-        //if (shopJsonAsset != null)
-        //{
-
-        //    shopData = JsonUtility.FromJson<ShopItemDictionary>(shopJsonAsset.text);
-
-        //}
 
         DataExecute.UserDataManager dataManager = new DataExecute.UserDataManager();
 
@@ -80,15 +65,6 @@ public class GameManager : MonoBehaviour
         if (!OnError && act != null)
             act.Invoke();
 
-        //     if (CurrentShopList == null)
-        //         CurrentShopList = new List<ShopItem>();
-
-        //    ActiveLoadingImg();
-        //yield return     network.TryRequestShopList(shopid, Account.uid);
-        //     DeactiveLoadingImg();
-        //     if(!OnError)
-        //         act.Invoke();
-
     }
     #endregion
     public TextMeshProUGUI ChasingLOG;
@@ -113,7 +89,6 @@ public class GameManager : MonoBehaviour
     public WarningMessage Warning;
     public void ActiveGrayBG()
     {
-        //Debug.Log("GrayBG Active");
         grayBG.SetActive(true);
     }
     public void ActiveInvisibleBG()
@@ -225,7 +200,6 @@ public class GameManager : MonoBehaviour
         }
 
         network =new UnityNetWorkHandler( this.gameObject.GetComponent<NetworkManager>());
-        //GamePlayCache= FIleIOManager.LoadGameplayCache();
         GamePlayCache = new GamePlayCache() { BasciGamePlayTutorialComplete1 = true ,BasciGamePlayTutorialComplete2=true,CharacterSortOption1=0,CharacterSortOption2=0};
         error.gameObject.SetActive(false);
 
@@ -251,15 +225,6 @@ public class GameManager : MonoBehaviour
     {
         yield break;
 
-        //List<string> bundleversion = new List<string>();
-        //yield return StartCoroutine(LoadManager.instance.CheckBundleVersion("character", (s) => { bundleversion.Add(s); }));
-        //yield return StartCoroutine(network.TryCheckApplication(bundleversion));
-
-        //if (ServerMessage == "Asset Download Need")
-        //{
-        //    //yield return new WaitUntil(() => ServerMessage == "Asset Download Complete");
-        //    yield return StartCoroutine(DownLoadManager.instance.DownLoadBundle());
-        //}
     }
     [SerializeField] ClientRunMode runMode = ClientRunMode.Standalone;
     public ClientRunMode RunMode { get { return runMode; } }
@@ -331,14 +296,6 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(0.2f);
         Account= LoadManager.instance.loaddummyAccount();
         //Account.
-
-      //  Account = new UserAccountData();
-      //instance.  Account.username = username;
-      //  instance.Account.StarChracter = "";
-      //  instance.Account.uid = "singlemode";
-      //  instance.Account.MaxStamina = 999;
-      //  instance.Account.Stamina = 999;
-      //  instance.Account.initializelist();
 
         DeactiveLoadingImg();
 
@@ -415,9 +372,7 @@ public class GameManager : MonoBehaviour
     #region calculate stamina
     static Tuple<float, int> calculatebydate(string current, string Lastest, float timer, int stamina, int Maxstamina)
     {
-     
-        //DateTime.parse=yyyymmddhhmmss 형태에 사용시 오류 발생->DateTime.ParseExact 사용
-       
+
         if (stamina < Maxstamina)
         {
             TimeSpan ts = DateTime.ParseExact(current, "yyyyMMddHHmmss", null) - DateTime.ParseExact(Lastest, "yyyyMMddHHmmss", null);

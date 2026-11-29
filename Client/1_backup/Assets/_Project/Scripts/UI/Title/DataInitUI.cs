@@ -32,7 +32,6 @@ public class DataInitUI : MonoBehaviour
         OKButton.transform.parent.gameObject.SetActive(false);
         CheckButton.transform.parent.gameObject.SetActive(true);
       
-        //SceneManager.LoadScene("Title");
     }
     public void CheckButtonInput()
     {

@@ -22,9 +22,6 @@ public class GameCharacter : _GameOBj, Character {
 
         execute_frame_handler();
 
-        //if (is_LB_can_use_anywhere&&Auto_LB)
-        //    use_LB();
-
             set_target();
         if (chasing_target != null)
         {
@@ -43,32 +40,14 @@ public class GameCharacter : _GameOBj, Character {
                 {
                     C_ani.stop_move_animation();
                 }
-                //if (!is_LB_can_use_anywhere && Auto_LB)
-                //    use_LB();
                 Character_Act();
             }
         }
 
         #region backup
-        //if (target_distance != 9999 && target_distance > information.distancenumber)
-        //{
-
-        //    is_target_on_distance = false;
-
-        //    chase_target();
 
         //} else if (target_distance == 9999)
-        //{
 
-        //}
-        //else
-        //{
-
-        //    is_target_on_distance = true;
-        //    if (!is_LB_can_use_anywhere&&Auto_LB)
-        //        use_LB();
-        //    Character_Act();
-        //}
         #endregion
     }
 
@@ -128,7 +107,6 @@ public class GameCharacter : _GameOBj, Character {
         if (grade == 0)
             grade = 1;
 
-        //Initialized();
     }
     public void GetEffect(ParticleSystem Hitparticle, ParticleSystem Dieparticle)
     {
@@ -168,7 +146,6 @@ public class GameCharacter : _GameOBj, Character {
         LB_gauge = 0;
         if (is_animation)
             initialize_animation();
-        //InitializeAudio();
         particle_System = this.GetComponent<Character_Particle_System>();
         StautusEffectList = new List<StatusEffect>();
     }
@@ -682,7 +659,6 @@ public class GameCharacter : _GameOBj, Character {
         {
             is_animation = true;
             this_ani_controller = animator;
-            //C_ani = new Character_Animation(this,animator);
         }
         else
         {
@@ -705,19 +681,6 @@ public class GameCharacter : _GameOBj, Character {
     #endregion
     #region 사운드
     Character_Audio_Player AudioPlayer;
-    
-    //bool InitializeAudio()
-    //{
-    //    if (TryGetComponent<Character_Audio_Player>(out AudioPlayer))
-    //    {
-    //        //Hitted_Handler.Add((a) => { AudioPlayer.PlaySFX("Hit"); });
-    //        //Action_handler.Add(AudioPlayer.PlaySfxByActionHandler);
-    //        return true;
-           
-    //    }
-    //    else
-    //        return false;
-    //}
 
     #endregion
     #region 이펙트

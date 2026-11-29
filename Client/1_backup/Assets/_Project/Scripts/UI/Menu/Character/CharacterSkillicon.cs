@@ -54,10 +54,6 @@ namespace menu
                    
                     s = s.Substring(0, i) + replaceValue + s.Substring(i + ("figure" + n).Length);
                     n++;
-                    //s = s.Substring(0, i);
-                    //s += ActionPower[n];
-                    //s+= s.Substring(i + ("figure" + n).Length);
-                    //n++;
                 }
                 
             } while (i != -1);
@@ -74,24 +70,11 @@ namespace menu
 
                     s = s.Substring(0, i) + replaceValue + s.Substring(i + ("duration" + n).Length);
                     n++;
-                    //s = s.Substring(0, i) + Actionsec[n] + s.Substring(i + ("duration" + n).Length);
-                    //n++;
                 }
             } while (i != -1);
       
             skilldescriptionText.text = s;
-            //foreach (ActionClass ac in skill.ActionDesc)
-            //{
-            //    if (ac.getfigurepercent(skill.skillLV) != 0)
-            //        ActionPower.Add(ac.getfigurepercent(skill.skillLV));
-            //    if (ac.getEffectPower(skill.skillLV) != 0)
-            //        Actionsec.Add(ac.getEffectPower(skill.skillLV));
-            //}
-            //if (s != -1)
-            //    skilldescriptionText.text =
-            //    this.skill.skilldescription.Substring(0, s)
             //    + this.skill.AtkPercent +
-            //    this.skill.skilldescription.Substring(s);
 
         }
         public virtual void set_skill(Character_action skill, CharacterUpgradeUI ui=null)

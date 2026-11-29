@@ -190,10 +190,8 @@ namespace menu
     public class CharacterUI : CharacterSortListUIHandler
     {
 
-        //public GameObject characterList;
         public GameObject characterListContent;
         public Transform CharacterUnlockList;
-        //public Transform CharacterlockList;
 
         public List<GameObject> AwakeDeActiveUIs = new List<GameObject>();
 
@@ -209,7 +207,6 @@ namespace menu
 
         private void Awake()
         {
-            //characterList.SetActive(false);
             CharacterUpgrade.SetActive(false);
             foreach(GameObject item in AwakeDeActiveUIs)
             {
@@ -221,7 +218,6 @@ namespace menu
         protected override void InitializeList()
         {
             base.InitializeList();
-            //SecondLayOut = null;
         }
         private void OnEnable()
         {
@@ -244,7 +240,6 @@ namespace menu
                         CreateListIcon(CharacterUnlockList).GetComponent<CharacterListIconUI>().setData(list[n], this.transform,
       (charactersortoption1)GameManager.instance.GamePlayCache.CharacterSortOption1, infolist[n]);
                         //CreateListIcon(CharacterUnlockList).GetComponent<CharacterListIconUI>().setData(list[n], this.transform,
-                        //    (charactersortoption1)GameManager.instance.GamePlayCache.CharacterSortOption1, infolist[n]);
 
                     }
                     else
@@ -255,43 +250,14 @@ namespace menu
                     }
 
                 }
-                //else
-                //{
-                //    if (infolist != null)
-                //    {
                 //        CreateSecondListIcon(CharacterlockList).GetComponent<CharacterListIconUI>().setData(list[n], this.transform,
-                //            (charactersortoption1)GameManager.instance.GamePlayCache.CharacterSortOption1, infolist[n]);
 
-                //    }
-                //    else
-                //    {
                 //        CreateSecondListIcon(CharacterlockList).GetComponent<CharacterListIconUI>().setData(list[n], this.transform
-                //           );
-                //    }
 
-                //}
             }
 
             ScrollViewContent.GetComponent<VerticalLayoutGroup>().spacing = 500 + 250 * (unlockreated - 1);
         }
-
-        //int secondListCount;
-        //Transform SecondLayOut;
-        //protected virtual GameObject CreateSecondListIcon(Transform LayOutTransform)
-        //{
-
-        //    if (SecondLayOut == null || secondListCount == LayOutAcceptCount)
-        //    {
-        //        secondListCount = 0;
-        //        LayOutCount++;
-        //        ScrollViewContent.GetComponent<RectTransform>().sizeDelta = new Vector2(0, ContentSizeUpScale * LayOutCount);
-        //        SecondLayOut = pullingLayout(LayOutTransform).transform;
-        //        Debug.Log("2번째 레이아웃");
-        //    }
-
-        //    secondListCount++;
-        //    return pullingIcon(SecondLayOut);
-        //}
 
     }
 

@@ -48,7 +48,6 @@ namespace menu
         }
         void PurchaseButtonInput()
         {
-            //i.Amount -= count;
             Debug.Log("구매 시작");
 
            GameManager.instance. CurrentShopList[index].Amount -= count;
@@ -74,18 +73,9 @@ namespace menu
                 }));
 
             //StartCoroutine(GameManager.instance.saveAccountcorutine(() =>
-            //{
 
-            //    GameManager.instance.Account.set_item(new item() { itemid = i.Needitemid, Amount = -(Price * count) });
-
-            //    GameManager.instance.Account.set_item(new item() { itemid = i.itemid, data = LoadManager.instance.getitem(i.itemid), Amount = count });
-
-            //    shop.notifyObserver(GameManager.instance.Account.get_item(i.Needitemid));
             //   //리스트 갱신
-            //    this.gameObject.SetActive(false);
-            //    GameManager.instance.DeactiveInvisibleBG();
 
-            //}));
         }
         void setUI()
         {

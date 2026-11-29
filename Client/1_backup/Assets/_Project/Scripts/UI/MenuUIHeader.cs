@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 public class MenuUIHeader : MonoBehaviour
 {
-    //public Button MainButton;
 
     public Button StageButton;
 
@@ -21,7 +20,6 @@ public class MenuUIHeader : MonoBehaviour
     public void UpdateButtons(GameObject UI)
     {
    
-        //MainButton.interactable = true;
         StageButton.interactable =
             true;
         CharacterButton.interactable =
@@ -30,8 +28,6 @@ public class MenuUIHeader : MonoBehaviour
             true;
         ShopButton.interactable =
             true;
-        //if (UI== Menu.instance.MainUI.gameObject)
-        //    MainButton.interactable = false;
       /*  else */if (UI.transform.parent == Menu.instance.StageUI.transform.parent)
             StageButton.interactable = false;
         else if (UI.transform.parent == Menu.instance.CharacterUI.transform.parent)
@@ -45,11 +41,7 @@ public class MenuUIHeader : MonoBehaviour
     {
         
         //MainButton.onClick.AddListener(() =>
-        //{
 
-        //    Menu.instance.ActiveUI(Menu.instance.MainUI.gameObject);
-
-        //});
         StageButton.onClick.AddListener(() =>
         {
             Menu.instance.StageUI.transform.parent.gameObject.SetActive(true);

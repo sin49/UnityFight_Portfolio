@@ -29,8 +29,6 @@ public class ItemIconUI : MonoBehaviour
     public void ItemButtonInput()
     {
 
-            //GameManager.instance.ActiveDescPopUp(d.data.Name, d.data.desc, this.transform);
-
     }
     public virtual void setItem(item i)
     {

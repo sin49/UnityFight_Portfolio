@@ -45,23 +45,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         _stage = this;
        
         BackGroundAudioPlayer.instance.PlaystageBG();
-        //if (icon_plate != null && chr_icon_ui != null)
-        //{
-        //    for (int i = 0; i < icon_ui_list.Length; i++)
-        //    {
-        //        GameObject ui = Instantiate(chr_icon_ui);
-        //        ui.transform.SetParent(icon_plate.transform);
-        //        icon_ui_list[i] = ui.GetComponent<CharacterGameStatusUI>();
-        //    }
-        //}
         WinCanvas.transform.parent.gameObject.SetActive(false);
         LoseCanvas.SetActive(false);
     }
 
     #region UI
     //icon
-    //public GameObject icon_plate;
-    //public GameObject chr_icon_ui;
    public CharacterGameStatusUI[] icon_ui_list = new CharacterGameStatusUI[5];
     public Canvas slider_Canvas;
     public Canvas font_Canvas;
@@ -274,7 +263,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
                 left_time = 0;
                 break;
             }
-            //set_CenterPoint_viewport();
             TerrainGenerate();
             if (EnemyCreated.Count == 0)
             {
@@ -433,14 +421,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
         for (int n = 0; n < Players.Count; n++)
         {
-            //set_player_spawn_position();
             GameCharacter chr =Instantiate(Players[n]).GetComponent<GameCharacter>();
             PlayerCreated.Add(chr);
             Player_spawn_point.spawn(chr);
             chr.gameObject.layer = 6;
             chr.T = Team.Player;
             var a = icon_ui_list[4 - n];
-            //pulling_HPbar(chr);
             chr.AddObserver(this);
             create_slider(chr);
 
@@ -481,7 +467,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         Enemy_spawn_point.reset_spawn_index();
         for (int n = 0; n < EnemySpawn.Count; n++)
         {
-            //set_enemy_spawn_position();
 
             GameCharacter chr = GetCharacterFromPullingList(EnemySpawn[n].GetComponent<GameCharacter>().information.id) ?? Instantiate(EnemySpawn[n]).GetComponent<GameCharacter>();
             
@@ -492,7 +477,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             EnemyCreated.Add(chr);
             Enemy_spawn_point.spawn(chr);
 
-            //pulling_HPbar(chr);
             chr.AddObserver(this);
             create_slider(chr);  
         }
@@ -526,8 +510,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     {
         if (Terrain != null)
         {
-            //current_Field.gameObject.SetActive(false);
-            //current_Field = null;
             current_Field = Instantiate( Terrain);
 
             current_Field.gameObject.SetActive(true);

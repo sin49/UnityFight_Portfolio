@@ -94,10 +94,6 @@ namespace menu
                 NamePanel.SetActive(false);
             }
         }
-        //private void OnDisable()
-        //{
-        //    data = null;
-        //}
         protected  override void buttoninput()
         {
             if (!LoadManager.instance.onload)

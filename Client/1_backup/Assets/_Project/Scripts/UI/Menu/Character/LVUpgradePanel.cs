@@ -49,7 +49,6 @@ namespace menu
         float ExpsliderTimeweight=5f;
         int ADDEXP;
         CharacterUpgradeUI upgui;
-        //List<int> ExpsliderMaxValueList;
 
         public ExpItemPanel[] ExpItems = new ExpItemPanel[3];
 
@@ -252,7 +251,6 @@ namespace menu
                 Exp.text = PData.EXP + "/" + maxEXP;
 
             }
-            //Exp.text = PData.EXP + "/" + maxEXP;
 
         }
     
@@ -261,8 +259,6 @@ namespace menu
             
             BackButton.onClick.AddListener(BackButtonInput);
             UpgButton.onClick.AddListener(UpgradeButtonInput);
-
-            //ExpsliderMaxValueList = new List<int>();
 
             if (GameManager.instance.Account.get_item("I02") == null)
             {

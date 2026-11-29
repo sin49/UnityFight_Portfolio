@@ -261,23 +261,8 @@ public static class FIleIOManager
             _cache = value; } }
     public static void MakeConnectionCache(UserAccountData data)
     {
-        //ConnectionCache cache=loadConnectionCache();
-        //if (cache == null)
-        //{
-        //    cache = new ConnectionCache()
-        //    {
-        //        Name = System.Net.Dns.GetHostName(),
-        //        IP = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName()).ToString()
         //        ,
-        //        LaunchingVersion = Application.version,
-        //        UID = data.uid,
-        //        LastestConnection = DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss"),
-        //        accountBackupjsondata = ObjectTojson(data)
 
-        //    };
-        //}
-        //else
-        //{
         if(cache==null)
             cache = new ConnectionCache();
 
@@ -288,7 +273,6 @@ public static class FIleIOManager
             cache.UID = data.uid;
             cache.LastestConnection = DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss");
             cache.accountBackupjsondata = ObjectTojson(data);
-        //}
 
         string s = ObjectTojson(cache);
         var encrypt = Encrypt(StringToByte(s), "420241");

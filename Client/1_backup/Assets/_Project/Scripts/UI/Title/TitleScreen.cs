@@ -24,8 +24,6 @@ public class TitleScreen : MonoBehaviour
     public UIDInputUI UIDInputUI;
 
     public GameObject ModeChangeFIeld;
-    //public Button StandAloneButton;
-    //public Button OnlineButton;
 
     ConnectionCache cache;
 
@@ -34,7 +32,6 @@ public class TitleScreen : MonoBehaviour
         inputField.gameObject.SetActive(false);
         ModeChangeFIeld.SetActive(false);
         accountChecker.gameObject.SetActive(false);
-        //TitleParticleSystem.SetActive(true);
         StartButton.gameObject.SetActive(true);
 
         cache = FIleIOManager.cache;
@@ -85,7 +82,6 @@ public class TitleScreen : MonoBehaviour
         accountChecker.gameObject.SetActive(true);
         accountChecker.text = "연결 중";
         yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(UID));//gmaemanageer에 계정을 연결하는 코루틴을 실행 후 대기
-        //yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(cache.UID));//gmaemanageer에 계정을 연결하는 코루틴을 실행 후 대기
  
             if (!GameManager.instance.OnError && GameManager.instance.Account != null)//연결됨
             {
@@ -191,10 +187,7 @@ public class TitleScreen : MonoBehaviour
          
             //GameManager.instance.ActiveWarning("서버와의 연결이 원활하지 않습니다.",
             //    () =>
-            //    {
-            //        LoadManager.instance.LoadTitle();
 
-            //    });
         }
     }
    

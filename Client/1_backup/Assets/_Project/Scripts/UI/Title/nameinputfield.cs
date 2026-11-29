@@ -9,15 +9,12 @@ public class nameinputfield : MonoBehaviour
     public TMP_InputField inputField;
     public TextMeshProUGUI inputwarningtext;
     public Button inputButton;
-    //public Button CancelButton;
     void Awake()
     {
         inputField.onValueChanged.AddListener(InputfieldvalueChnge);
         inputButton.interactable = false;
         inputButton.onClick.AddListener(buttonListner);
         inputButton.onClick.AddListener(setName);
-        //CancelButton.onClick.AddListener(CancelInput);
-        //CancelButton.onClick.AddListener(buttonListner);
        
     }
    void CancelInput()

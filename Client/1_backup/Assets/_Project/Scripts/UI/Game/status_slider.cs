@@ -21,10 +21,5 @@ public class status_slider : MonoBehaviour
     {
         slider.value = (float)current_vaule / (float)max_vaule;
     }
-    //public float check_vaule()
-    //{
 
-    //    return  slider.value;
-       
-    //}
 }

@@ -66,7 +66,6 @@ public class ShopCatalogEditor:Editor
                 for (int n = 0; n < i; n++)
                 {
 
-                    //Shop.data.ItemDictionary.Add(new ShopItemList() {List=new List<ShopItem>() });
                     data.FindPropertyRelative("ItemDictionary").InsertArrayElementAtIndex(0);
                   
                     data.FindPropertyRelative("ItemDictionary").GetArrayElementAtIndex(0).FindPropertyRelative("List").ClearArray();
@@ -91,8 +90,6 @@ public class ShopCatalogEditor:Editor
                 for (int i = 0; i < list.arraySize; i++)
                 {
                     SerializedProperty itemproperty = list.GetArrayElementAtIndex(i);
-                    //SerializedProperty itemproperty = data.FindPropertyRelative("ItemDictionary").GetArrayElementAtIndex(n);
-                    //EditorGUILayout.LabelField((i + 1) + "번");
 
                     EditorGUILayout.PropertyField(itemproperty.FindPropertyRelative("itemid"), new GUIContent("아이템 코드"));
 

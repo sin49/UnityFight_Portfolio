@@ -19,21 +19,12 @@ namespace menu
             s.createstarcharacter(Character, CharacterRotateSpeed);
 
         }
-        //public void MakeStarCharacterModeling(object o)
-        //{
-        //    GameObject a = o as GameObject;
-
-        //    StarCharacterStanding s = Character_Standing.GetComponent<StarCharacterStanding>();
-        //    s.createstarcharacter(a, CharacterRotateSpeed);
-
-        //}
 
         public TextMeshProUGUI AccountNameText;
         public TextMeshProUGUI PlvText;
         public TextMeshProUGUI Stamina;
         public TextMeshProUGUI UID;
         public Image StaminaSlider;
-        //public Slider StaminaSlider;
 
         public Image ExpSlider;
         public TextMeshProUGUI Exp;
@@ -60,7 +51,6 @@ namespace menu
             Stamina.text = GameManager.instance.Account.Stamina.ToString() + "/" + GameManager.instance.Account.MaxStamina.ToString();
 
             UID.text ="UID:" +GameManager.instance.Account.uid;
-            //Exp.text = GameManager.instance.Account.Exp.ToString() + "/" + GameManager.instance.Account.Max_Exp.ToString();
 
         }
 

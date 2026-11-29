@@ -83,38 +83,9 @@ namespace menu
                 }
                 CreateObjectByDictionary();
             }
-        
-        //bool unlockstage(string selectstage,int stagemininumber)
-        //{
-        //    StageData d;
-        
-        //    if (dictionary.TryGetValue(s, out d))
-        //    {
-        //      foreach(StageMission mission in d.stagemission)
-        //        {
-        //            if (mission.Clear)
-        //            {
-        //                tmp = true;
-        //                break;
-        //            }
-        //        }
-        //        if (d.stagelock)
-        //        {
-                   
+
         //            StartCoroutine(GameManager.instance.saveAccountcorutine(() =>
-        //            {
-        //                GameManager.instance.Account.get_Stage(d.ID).stagelock = false;
-              
-        //            }));
-        //            return true;
-        //        }
-        //        else
-        //            return false;
-        //    }
-        //    else
-        //        return false;
-           
-        //}
+
         public void getStageinfo(string s,int n)
         {
             if (GameManager.instance.Account.MaxStageClearData != "")
@@ -131,12 +102,8 @@ namespace menu
             dictionary = GameManager.instance.Account.get_StageList(selectstage);
             CreateObjectByDictionary();
         }
-        //protected override void OnEnable()
-        //{
         //    
 
-        //    base.OnEnable();
-        //}
         private void OnEnable()
         {
             foreach (KeyValuePair<string,StageData> d in GameManager.instance.Account.get_StageList())

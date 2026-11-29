@@ -10,7 +10,6 @@ namespace ServerCore
 	{
 		Socket _listenSocket;
 		Func<Session> _sessionFactory;
-		//Queue<SocketAsyncEventArgs> SocketQueue = new Queue<SocketAsyncEventArgs>();
 
 		public void Init(IPEndPoint endPoint, Func<Session> sessionFactory, int register = 10, int backlog = 100)
 		{
@@ -36,20 +35,6 @@ namespace ServerCore
 			if (pending == false)
 				OnAcceptCompleted(null, args);
 		}
-		//int Limit=10;
-		//public void PlustSocket()
-		//{
-		//	for (int n = 0; n < Limit; n++)
-		//	{
-		//		if (SocketQueue.Count == 0)
-		//			break;
-		//		var args = SocketQueue.Dequeue();
-		//		Session session = _sessionFactory.Invoke();
-		//		session.Start(args.AcceptSocket);
-		//		session.OnConnected(args.AcceptSocket.RemoteEndPoint);
-  //              RegisterAccept(args);
-  //          }
-  //      }
 		void OnAcceptCompleted(object sender, SocketAsyncEventArgs args)
 		{
 

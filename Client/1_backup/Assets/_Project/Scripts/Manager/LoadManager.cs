@@ -265,7 +265,6 @@ public partial class LoadManager : MonoBehaviour
         {
             Destroy(this.gameObject);
         }
-        //bundleDirectory = Directory.GetCurrentDirectory() + "\\Assets\\StreamingAssets\\Assetbundle";
         bundleDirectory = Application.streamingAssetsPath+"/Assetbundle";
     }
 
@@ -355,7 +354,6 @@ public partial class LoadManager : MonoBehaviour
        AsyncOperation async = SceneManager.LoadSceneAsync(s);
         async.allowSceneActivation = false;
 
-        //float loadingMinTImer = 0;
         while (true)
         {
             yield return null;
@@ -547,7 +545,6 @@ public partial class LoadManager : MonoBehaviour
         StartCoroutine(ReloadingGamesceneAsync(info,characters, Players, playerdatas, Terrain));
     }
     string StageSceneName = "StageTest";
-    //string StageSceneName = "Stage";
     IEnumerator ReloadingGamesceneAsync(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdatas, GameObject Terrain)
     {
         yield return StartCoroutine(loadingsceneAsync(StageSceneName));

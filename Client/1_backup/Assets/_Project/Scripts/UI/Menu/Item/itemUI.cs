@@ -54,29 +54,9 @@ namespace menu
                 }
             }
         }
-        //public void CreateItemlist()
-        //{
-
-        //    if (CreateIcon != null && CreateIcon.Count > 0)
-        //    {
-        //        foreach (GameObject s in CreateIcon)
-        //        {
-        //            s.SetActive(false);
-        //        }
-        //    }
-        //    if (LayoutList != null && LayoutList.Count > 0)
-        //    {
-        //        foreach (GameObject s in LayoutList)
-        //        {
-        //            s.SetActive(false);
-        //        }
-        //    }
-
-        //}
 
         void Awake()
         {
-            //Desc.SetActive(false);
             SelectItem = null;
         }
         private void OnEnable()
@@ -101,7 +81,6 @@ namespace menu
                 DescriptionText.text ="";
                 NameText.text = "";
                 AmountText.text = "";
-                //Desc.SetActive(false);
 
             }
         }

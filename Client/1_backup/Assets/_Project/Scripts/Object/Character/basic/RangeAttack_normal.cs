@@ -25,7 +25,6 @@ public class RangeAttack_normal : attack_basic
             return;
         if (bullet_create == null)
         {
-           // bullet_create = Instantiate(bullet, this.transform).GetComponent<range_bullet>();
         }
         bullet_create.set_bullet(Target, Damage);
             bullet_create.transform.position = bullet_create_transform.position;

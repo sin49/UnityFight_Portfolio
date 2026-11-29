@@ -55,7 +55,6 @@ namespace menu
             {
   
                 characterSelectUI.removePlayer(data);
-                //selectedFalse();
             }
             
         }

@@ -6,7 +6,6 @@ public class attack_basic : iAct
 {
   
    protected GameCharacter _target;
-    //chr=본인 ,_target=대상
     protected List<GameCharacter> _Target_list = new List<GameCharacter>();
 
     public bool actionchecker()

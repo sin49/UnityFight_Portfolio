@@ -31,18 +31,6 @@ public class DoubleButtonSliderHandler : DoubleButtonHandlerUI
         });
     }
 
-    //protected override void PlusButtonInput()
-    //{
-    //    base.PlusButtonInput();
-
-    //}
-    //protected override void MinusButtonInput()
-    //{
-    //    base.MinusButtonInput();
-      
-    //    slider.value = count;
-      
-    //}
     protected override void Awake()
     {
         base.Awake();

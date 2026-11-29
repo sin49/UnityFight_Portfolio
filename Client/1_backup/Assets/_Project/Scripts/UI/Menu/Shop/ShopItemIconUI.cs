@@ -23,10 +23,6 @@ namespace menu
             this.index = index;
             d = item as item;
             ItemButton.onClick.AddListener(()=>t.ActivePurchaseUI(this,this.index));
-           
-            //ItemDescButton.onClick.AddListener(() => {
-            //GameManager.instance.ActiveItemDescription(this.item as item);
-            //});
 
         }
       public void UpdateItemDatas(ShopItem item)

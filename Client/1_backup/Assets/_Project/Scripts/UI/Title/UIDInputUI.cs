@@ -77,7 +77,6 @@ public class UIDInputUI : MonoBehaviour
             yield break;
         }
         yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(uid));
-        //yield return StartCoroutine(GameManager.instance.ConnectAccountCorutine(uid));
         LoadingUI.SetActive(false);
         bool checker = !GameManager.instance.OnError && GameManager.instance.Account != null;
 

@@ -307,15 +307,6 @@ public class PlayerCharacterEditor: Editor
                             EditorGUILayout.LabelField("\n");
                         }
 
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("AtkPercent"), new GUIContent("공격력배율(%)"));
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ATKUpgPer"), new GUIContent("레벨 별 상승 배율(%)"));
-                        //skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("스킬 레벨"), skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue, 1, 10);
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("target_team"), new GUIContent("목표 팀"));
-
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("priority"), new GUIContent("우선순위 정렬기준"));
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("PrioritySort"), new GUIContent("우선순위 목표기준"));
-                        //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("TargetMemberNumber"), new GUIContent("목표 대상 수"));
-
                     }
                 EditorGUILayout.EndFoldoutHeaderGroup();
             }
@@ -365,15 +356,6 @@ public class PlayerCharacterEditor: Editor
                         }
                         EditorGUILayout.LabelField("\n");
                     }
-
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("AtkPercent"), new GUIContent("공격력배율(%)"));
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("ATKUpgPer"), new GUIContent("레벨 비례 최대 상승 배율(%)"));
-                    //LB.FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("스킬 레벨"), LB.FindPropertyRelative("skillLV").intValue, 1, 10);
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("target_team"), new GUIContent("목표 팀"));
-
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("priority"), new GUIContent("우선순위 정렬기준"));
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("PrioritySort"), new GUIContent("우선순위 목표기준"));
-                    //EditorGUILayout.PropertyField(LB.FindPropertyRelative("TargetMemberNumber"), new GUIContent("목표 대상 수"));
 
                 }
                 EditorGUILayout.EndFoldoutHeaderGroup();
@@ -476,7 +458,6 @@ public class PlayerCharacterEditor: Editor
 
     }
       
-        // base.OnInspectorGUI();
         serializedObject.ApplyModifiedProperties();
     }
     bool normal_folder;

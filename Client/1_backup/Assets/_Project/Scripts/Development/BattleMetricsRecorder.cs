@@ -1,5 +1,4 @@
 // Measurement tool written by AI (Claude) for before/after comparison.
-// The class always compiles so calls like BattleMetricsRecorder.CountAction() never break a release build;
 // it only creates itself (and records) in the Editor and Development Builds.
 using System;
 using System.Collections.Generic;
@@ -35,7 +34,6 @@ public class BattleMetricsRecorder : MonoBehaviour
     readonly List<float> batchAvgFrameMs = new List<float>();
 
     // 선택: 행동 1회당 할당을 보려면 행동이 실제로 실행되는 곳에서 한 줄 호출.
-    // 예) GameCharacter.Act()의 a.Invoke(...) 바로 다음 줄: BattleMetricsRecorder.CountAction();
     // 빌드에서 호출이 사라지도록 Conditional 처리.
     static int actionCount;
     [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]

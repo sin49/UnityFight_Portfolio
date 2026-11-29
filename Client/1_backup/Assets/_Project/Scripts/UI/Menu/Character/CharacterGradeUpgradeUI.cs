@@ -4,7 +4,6 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using menu;
-//public int[] PieceNeedToUpgradeGrade = new int[5] { 20, 50, 100, 180, 250 };
 
 public static class PieceNeedToUpgradeGrade
 {

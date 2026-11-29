@@ -12,11 +12,6 @@ namespace menu
 
         public Button ItemImageButton;
 
-        //public void ButtonInput()
-        //{
-        //    GameManager.instance.ActiveItemPopUp(i.data, this.transform);
-        //}
-
         int Expgain;
 
         bool onclick;

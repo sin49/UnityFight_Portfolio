@@ -41,11 +41,6 @@ public class CharacterData
         Console.WriteLine($" IDLen{UIDLen} ID{id}");
         Array.Copy(Encoding.Unicode.GetBytes(this.id), 0, segment.Array, segment.Offset + count, UIDLen);
         count += UIDLen;
-        //ushort nameLen = (ushort)Encoding.Unicode.GetByteCount(this.Name);
-        //Array.Copy(BitConverter.GetBytes(nameLen), 0, segment.Array, segment.Offset + count, sizeof(ushort));
-        //count += sizeof(ushort);
-        //Array.Copy(Encoding.Unicode.GetBytes(this.Name), 0, segment.Array, segment.Offset + count, nameLen);
-        //count += nameLen;
 
         Array.Copy(BitConverter.GetBytes(this.LV), 0, segment.Array, segment.Offset + count, sizeof(int));
         count += sizeof(int);
@@ -65,12 +60,6 @@ public class CharacterData
 
         this.id = CharacterContentMapping.Canonicalize(Encoding.Unicode.GetString(segment.Array, segment.Offset + count, IDLen));
         count += IDLen;
-
-        //ushort nameLen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
-        //count += sizeof(ushort);
-
-        //this.Name = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, nameLen);
-        //count += nameLen;
 
         this.LV = BitConverter.ToInt32(segment.Array, segment.Offset + count);
         count += sizeof(int);

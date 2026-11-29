@@ -57,15 +57,7 @@ namespace menu {
 
                 UI.set_Data(items[n], this,n);
             }
-            //foreach (ShopItem i in items)
-            //{
-            //    ShopItemIconUI UI = CreateListIcon(ScrollViewContent.transform).GetComponent<ShopItemIconUI>();
 
-            //    if (observer != null)
-            //        AddObserver(UI);
-
-            //    UI.set_Data(i, this);
-            //}
         }
         
         private void Awake()

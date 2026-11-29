@@ -16,15 +16,6 @@ public class range_bullet : MonoBehaviour
     Rigidbody rgd;
     float magni;
     Vector3 vector;
-    /*Vector3 calculate_vector_by_time()
-    {
-        vector = target_chr.position - transform.position;
-        magni = vector.magnitude;
-        target_velocity = vector.normalized;
-        target_velocity = target_velocity * (magni / (time - timer));
-
-        return target_velocity;
-    }*/
     Vector3 calculate_vector()
     {
         vector = target_chr.transform.position - transform.position;
@@ -43,7 +34,6 @@ public class range_bullet : MonoBehaviour
             rgd.linearVelocity = calculate_vector();
         else
             gameObject.SetActive(false);
-        //timer += Time.deltaTime;
         if (magni <= 0.5f&&magni>0)
         {
             get_damage();

@@ -80,11 +80,6 @@ namespace menu
                     string replaceValue = (ActionPower != null && n < ActionPower.Count) ? ActionPower[n].ToString() : "0";
                     s = s.Substring(0, i) + "<color=#FFFF64>" + replaceValue + "</color>" + s.Substring(i + ("figure" + n).Length);
                     n++;
-                //    i = s.IndexOf("figure" + n);
-                //if (i != -1)
-                //{
-                //    s = s.Substring(0, i) + "<color=#FFFF64>" + ActionPower[n]+ "</color>" + s.Substring(i + ("figure" + n).Length);
-                //    n++;
                 }
 
             } while (i != -1);

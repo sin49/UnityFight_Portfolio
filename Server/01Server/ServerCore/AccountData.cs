@@ -109,7 +109,6 @@ namespace ServerCore
                 var a = new PlayerData();
                 count = a.Read(segment, count);
                 Characterlist.Add(a);
-                //_CharacterList.Add(a);
 
             }
 

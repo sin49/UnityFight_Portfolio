@@ -27,38 +27,19 @@ public class AccountTempletEditor : Editor
 
         serializedObject.Update();
 
-            //EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("AccountText"), new GUIContent("계정"));
-
-            //if (EditorGUI.EndChangeCheck())
-
-            //{
-            //    editor.account = JsonUtility.FromJson<UserAccountData>(editor.AccountText.text);
-
-            //    account = serializedObject.FindProperty("account");
-            //    serializedObject.FindProperty("FileName").stringValue = editor.AccountText.name;
-            //}
 
         if (editor.AccountText != null)
         {
-            //var a = JsonConvert.DeserializeObject<UserAccountDataEditorMember>(editor.AccountText.text);
-            //if (a != null)
-            //{
                 editor.account = CharacterContentMapping.NormalizeData(JsonConvert.DeserializeObject<UserAccountDataNetworkMember>(editor.AccountText.text));
     
                 account = serializedObject.FindProperty("account");
                 serializedObject.FindProperty("FileName").stringValue = editor.AccountText.name;
-            //}
-            //else
-            //{
-            //    Debug.Log("jsonloaderror?");
-            //}
         }
 
         if (account != null)
         {
     
-            //EditorGUILayout.LabelField("버전: " + account.FindPropertyRelative("LauncherVersion").stringValue);
             EditorGUILayout.LabelField("uid: " + account.FindPropertyRelative("_uid").stringValue);
             EditorGUILayout.PropertyField(account.FindPropertyRelative("username"), new GUIContent("이름"));
             EditorGUILayout.PropertyField(account.FindPropertyRelative("_accountlv"), new GUIContent("계정레벨"));

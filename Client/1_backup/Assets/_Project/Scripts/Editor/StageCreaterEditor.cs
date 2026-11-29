@@ -47,7 +47,6 @@ using DataExecute;
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
-        //base.OnInspectorGUI();
         EditorGUILayout.PropertyField(data.FindPropertyRelative("ID"), new GUIContent("ID"));
         if (GUILayout.Button("맵정보 불려오기"))
         {
@@ -75,7 +74,6 @@ using DataExecute;
             {
                 EditorGUILayout.LabelField("맵정보 불려오기 실패");
             }
-            //DataJson= null;
         }
         if (GUILayout.Button("초기화"))
         {

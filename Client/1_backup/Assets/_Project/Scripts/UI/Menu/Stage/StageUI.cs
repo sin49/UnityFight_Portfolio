@@ -7,7 +7,6 @@ namespace menu
     {
         public StageBannerUI MainStageUI;
 
-        //public GameObject stageSelectUI;
         public GameObject MainStageSelectedUI;
         public GameObject CharacterSelectUI;
         public stageinfoUI infoui;

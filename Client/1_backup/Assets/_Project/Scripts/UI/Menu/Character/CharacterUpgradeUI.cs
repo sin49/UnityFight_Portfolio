@@ -44,8 +44,6 @@ namespace menu
         public GameObject StatusPanel;
         public TextMeshProUGUI unlockGradetext;
         public TextMeshProUGUI DescText;
-        //public TextMeshProUGUI PieceText;
-        //public Image PieceImage;
         public Button unlockButton;
 
         public void SkillUpgradeButtonInput()
@@ -122,19 +120,7 @@ namespace menu
                     s += "☆";
                 unlockGradetext.text = s;
                 item piece = GameManager.instance.Account.get_item(CharacterContentMapping.Get(info.id).LegacyFragmentItemId);
-                //if (piece != null)
-                //{
-                //    if (piece.data.itemSprite != null)
-                //        PieceImage.sprite = piece.data.itemSprite;
-                //    PieceText.text = piece.Amount + "/" + PieceNeedToUpgradeGrade.returnNeedPiece(info.BaseGrade).ToString();
 
-                //}
-                //else
-                //{
-                //    if (LoadManager.instance.getitem("I" + info.id).itemSprite!=null)
-                //        PieceImage.sprite = LoadManager.instance.getitem("I" + info.id).itemSprite;
-                //    PieceText.text = 0 + "/" + PieceNeedToUpgradeGrade.returnNeedPiece(info.BaseGrade).ToString();
-                //}
                 DescPanel.SetActive( true);
                 StatusPanel.SetActive(false);
                 LVUpgPanel.SetActive(false);
@@ -210,7 +196,6 @@ namespace menu
                     for (int i = 2; i > info.skills.Length; i--)
                     {
                         characterskilliconlist[i].gameObject.SetActive(false);
-                        //characterskillupgradeiconlist[i].gameObject.SetActive(false);
                     }
                 }
                 if (UpgradeOperator)

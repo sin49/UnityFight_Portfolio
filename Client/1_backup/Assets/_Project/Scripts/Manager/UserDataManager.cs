@@ -225,35 +225,9 @@ namespace DataExecute
             string filepath = Streaming_Directory + "\\User.json";
             createFile(filepath, s);
         }
-        //public bool UpdateAccount(UserAccountData account)
-        //{
 
-        //    UserAccountData templet = GetUserAccountTemplet();
-            
-        //    Debug.Log("계정 업데이트");
-           
-        //    foreach (var d in templet.get_CharacterDictionary())
-        //    {
-        //        if (!account.get_CharacterDictionary().ContainsKey(d.Key))
-        //        {
-        //            account.set_Character(d.Value);
-        //        }
-        //        else
-        //        {
         //            //if (d.Value.name!=)
-        //        }
                
-        //    }
-        //    foreach (var d in templet.get_StageList())
-        //    {
-        //        if (!account.get_StageList().ContainsKey(d.Key))
-        //        {
-        //            account.set_Stage(d.Value);
-        //        }
-        //    }
-        //    createAccount(account);
-        //    return true;
-        //}
         #endregion
                      
          #region ChracterinformationCreatejson
@@ -503,285 +477,56 @@ namespace DataExecute
 
         //Q 왜 남김?
         //A 공부의 흔적을 남기기 위해
-        //public UserAccountData GetUserData()
-        //{
-        //    XmlDocument xml = new XmlDocument();
-        //    string itemDirectory = this_Directory + "\\ItemData.json";
-        //    string StageDiretory = this_Directory + "\\StageData.json";
-        //    string CharacterDirectory = this_Directory + "\\CharacterData.json";
-        //    if (!new DirectoryInfo(this_Directory + "\\UserData.xml").Exists)
-        //    {
-        //        xml = CreateUserData(xml, FileName);
-        //        if (!File.Exists(itemDirectory))
-        //            createItem(itemDirectory, Items);
-        //        if (File.Exists(CharacterDirectory))
-        //            createCharacter(CharacterDirectory, characters);
-        //        if (File.Exists(StageDiretory))
-        //            createStageData(StageDiretory, stages);
-        //    }
-
-        //    createItem(itemDirectory, Items);
-        //    var account = LoadUserData(xml, this_Directory + "\\UserData.xml");
 
         //    try
-        //    {
-        //        foreach (CharacterData data in ReadCharacterjson(CharacterDirectory).list)
-        //        {
-        //            account._CharacterList.Add(data);
-        //        }
-        //    }
         //    catch
-        //    {
-        //        DeleteFile(CharacterDirectory);
-        //        createCharacter(CharacterDirectory, characters);
-        //        foreach (CharacterData data in ReadCharacterjson(CharacterDirectory).list)
-        //        {
-        //            account._CharacterList.Add(data);
-        //        }
-        //    }
         //    try
-        //    {
-        //        foreach (ItemData data in ReadItemjson(itemDirectory).list)
-        //        {
-        //            account._Itemlist.Add(data);
 
-        //        }
-        //    }
         //    catch
-        //    {
-        //        DeleteFile(itemDirectory);
-        //        createItem(itemDirectory, Items);
-        //        foreach (ItemData data in ReadItemjson(itemDirectory).list)
-        //        {
-        //            account._Itemlist.Add(data);
-        //        }
-        //    }
         //    try
-        //    {
-        //        foreach (StageData data in ReadStagejson(StageDiretory).list)
-        //        {
-        //            account._StageList.Add(data);
-        //        }
-        //    }
         //    catch
-        //    {
-        //        DeleteFile(StageDiretory);
-        //        createStageData(StageDiretory, stages);
-        //        foreach (StageData data in ReadStagejson(StageDiretory).list)
-        //        {
-        //            account._StageList.Add(data);
-        //        }
-        //    }
 
-        //    return account;
-        //}
         //#region XML
         //#region PlayerDataXml
 
         //XmlDocument CreateUserData(XmlDocument xml, string FileName)
-        //{
-        //    if (!new DirectoryInfo(this_Directory).Exists)
-        //        Directory.CreateDirectory(this_Directory);
 
-        //    //File.Create(Directory.GetCurrentDirectory() + "\\StreamingAssets");
         //    PlayerData p_data = new PlayerData
-        //    {
-        //        Id = ((int)UnityEngine.Random.Range(1, 100)).ToString(),
-        //        Playername = "Test",
-        //        PlayerLV = 1.ToString(),
-        //        LastestConnect = DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss")
-        //    };
-
-        //    xml = CreateXmlData("UserData", p_data);
-        //    xml.Save(this_Directory + "\\UserData.xml");
-        //    return xml;
-        //}
 
         //XmlDocument CreateXmlData(string xmlname, PlayerData PlayerTable)
-        //{
-        //    XmlDocument xml = new XmlDocument();
-        //    xml.AppendChild(xml.CreateXmlDeclaration("1.0", "utf-8", "yes"));
-        //    XmlElement Version = xml.CreateElement("BuildVersion");
-        //    Version.InnerText = VersionBundleManager.instance.Version;
-        //    xml.AppendChild(Version);
-        //    XmlElement UserData = xml.CreateElement(xmlname);
 
-        //    UserData.AppendChild(CreatePlayerData(xml, PlayerTable));
-
-        //    // xml.AppendChild(UserData);
-
-        //    return xml;
-        //}
         //#region createElement
         //XmlNode CreatePlayerData(XmlDocument xml, PlayerData Data)
-        //{
-        //    XmlNode PlayerData = xml.CreateElement("PlayerData");
-
-        //    XmlNode ID = xml.CreateElement("ID");
-        //    ID.InnerText = Data.Id;
-        //    PlayerData.AppendChild(ID);
-        //    XmlNode name = xml.CreateElement("Playername");
-        //    name.InnerText = Data.Playername;
-        //    PlayerData.AppendChild(name);
-        //    XmlNode LV = xml.CreateElement("PlayerLv");
-        //    LV.InnerText = Data.PlayerLV;
-        //    PlayerData.AppendChild(LV);
-
-        //    XmlNode connect = xml.CreateElement("LastestConnect");
-        //    connect.InnerText = Data.LastestConnect;
-        //    PlayerData.AppendChild(connect);
-
-        //    return PlayerData;
-        //}
 
         //#endregion
 
         //#region DeleteXml
-        //void DeleteXmlData(string Path)
-        //{
-        //    File.Delete("Path");
-        //}
-        //void DeleteXmlData(XmlDocument node)
-        //{
-        //    XmlNode Node = node.SelectSingleNode("UserData");
-        //    node.RemoveAll();
-        //}
         //#endregion
         //#region replaceXml
         //XmlDocument ReplaceXmlData(XmlDocument xml)
-        //{
 
-        //    return xml;
-        //}
-        //void ReplacePlayerData(XmlDocument xml, PlayerData t)
-        //{
-        //    XmlNode PlayerNode = xml.SelectSingleNode("/UserData/PlayerData");
-
-        //    ReplaceXmlNode(xml, PlayerNode, "Playername", t.Playername);
-        //    ReplaceXmlNode(xml, PlayerNode, "PlayerLv", t.PlayerLV);
-        //    ReplaceXmlNode(xml, PlayerNode, "LastestConnect", t.LastestConnect);
-
-        //    ;
-
-        //}
-
-        //void ReplaceXmlNode(XmlDocument xml, XmlNode node, string Target, string input)
-        //{
-        //    XmlNode Serach;
-        //    Serach = node.SelectSingleNode(Target);
-        //    if (Serach == null)
-        //    {
-        //        XmlElement element = xml.CreateElement(Target);
-        //        element.InnerText = input;
-        //        node.AppendChild(element);
-        //    }
-        //    else
-        //    {
-        //        Serach.InnerText = input;
-        //    }
-        //}
         //#endregion
 
         //#region Load
         //UserAccountData LoadUserData(XmlDocument xml, String Path)
-        //{
-        //    UserAccountData account = new UserAccountData();
-        //    xml.Load(Path);
-        //    //CheckBuildVersion(xml);
-        //    LoadPlayerData(xml, account);
-
-        //    return account;
-        //}
-        //void CheckBuildVersion(XmlDocument xml)
-        //{
-        //    XmlNode node = xml.SelectSingleNode("/UserData/BuildVersion");
-        //    if (VersionBundleManager.instance.Version == node.InnerText)
-        //        return;
-        //    if (node == null)
-        //    {
-        //        XmlNode Version = xml.CreateElement("BuildVersion");
-        //        Version.InnerText = VersionBundleManager.instance.Version;
-        //        xml.AppendChild(Version);
-
-        //    }
-        //    else if (VersionBundleManager.instance.Version != node.InnerText)
-        //    {
-        //        node.InnerText = VersionBundleManager.instance.Version;
-        //        DeleteFile(this_Directory + "\\ItemData.json");
-        //        DeleteFile(this_Directory + "\\CharacterData.json");
-        //        DeleteFile(this_Directory + "\\StageData.json");
-        //    }
-        //    var a = VersionBundleManager.instance.BundlePackage();
-        //    createItem(this_Directory + "\\ItemData.json", a.items);
-        //    createCharacter(this_Directory + "\\CharacterData.json", a.Character);
-        //    createStageData(this_Directory + "\\StageData.json", a.Stage);
-        //}
-        //void LoadPlayerData(XmlDocument xml, UserAccountData account)
-        //{
-        //    XmlNodeList node_list = xml.SelectNodes("/UserData/PlayerData");
-        //    foreach (XmlNode node in node_list)
-        //    {
-        //        account.uid = node["ID"].InnerText;
-        //        account.username = node["Playername"].InnerText;
-        //        account.accountlv = XmlConvert.ToInt32(node["PlayerLv"].InnerText);
-        //    }
-        //}
 
         //#endregion
         //#endregion
         //#endregion
         //#region Characterjson
-        //void createCharacter(string FilePath, CharacterDataList list = null)
-        //{
-
-        //    if (list == null)
-        //        list = new CharacterDataList();
-        //    createFile(FilePath, ObjectTojson(list));
-
-        //}
 
         //CharacterDataList ReadCharacterjson(string FilePath)
-        //{
 
-        //    CharacterDataList tmp = JsonToObject<CharacterDataList>(ReadFile(FilePath));
-        //    return tmp;
-        //}
         //#endregion
         //#region Itemjson
-        //void createItem(string FilePath, ItemDataList list = null)
-        //{
-
-        //    if (list == null)
-        //        list = new ItemDataList();
-
-        //    createFile(FilePath, ObjectTojson(list));
-
-        //}
 
         //ItemDataList ReadItemjson(string FilePath)
-        //{
 
-        //    ItemDataList tmp = JsonToObject<ItemDataList>(ReadFile(FilePath));
-
-        //    return tmp;
-        //}
         //#endregion
         //#region Stagejson
-        //void createStageData(string FilePath, StageDataList list = null)
-        //{
-
-        //    if (list == null)
-        //        list = new StageDataList();
-        //    createFile(FilePath, ObjectTojson(list));
-
-        //}
 
         //StageDataList ReadStagejson(string FilePath)
-        //{
 
-        //    StageDataList tmp = JsonToObject<StageDataList>(ReadFile(FilePath));
-        //    return tmp;
-        //}
         //#endregion
         #endregion
     }

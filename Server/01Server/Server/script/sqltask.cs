@@ -186,9 +186,6 @@ namespace Server.script
         #endregion
     }
 
-    //public class SqlTask
-    //{
-
     //    //비동기 task (테스트 필요)
     //    //실험 결과 가능
     //    //1번 설정과 2번 설정 중 뭐가 더 나은지는 잘 모르겠음
@@ -219,64 +216,6 @@ namespace Server.script
     //    /// <param name="conn"></param>
     //    /// <param name="completed"></param>
     //    /// <returns></returns>
-    //    public static async Task LoadDBsql(string _UId, MySqlConnection conn, Action<UserAccountData> completed)
-    //    {
-
-    //        conn.Open();
-    //        string s = string.Format("SELECT accountjson AS accountdata FROM accountinfojson where uid=\"{0}\";", _UId);
-    //        MySqlDataAdapter adapter = new MySqlDataAdapter(s, conn);
-    //        DataSet ds = new DataSet();
-
-    //        await Task.Run(() => { adapter.Fill(ds); });
-
-    //        conn.Clone();
-    //        string accountjson = "";
-    //        foreach (DataRow r in ds.Tables[0].Rows)
-    //        {
-    //            accountjson = (string)r["accountdata"];
-    //        }
-    //        var account = JsonConvert.DeserializeObject<UserAccountData>(accountjson);
-    //        completed.Invoke(account);
-    //    }
-    //    static async Task DeleteDBsql(string _UId, MySqlConnection conn, Action completed)
-    //    {
-    //        conn.Open();
-    //        string s = string.Format("DELETE FROM accountinfojson WHERE iod = \"{0}\";", _UId);
-    //        MySqlCommand cmd = new MySqlCommand(s, conn);
-    //        await cmd.ExecuteNonQueryAsync();
-    //        conn.Clone();
-    //        Console.WriteLine(_UId + "Delete Complete");
-    //        completed.Invoke();
-    //    }
-
-    //    public static async Task UpdateDBUIDAsync(UserAccountData data, MySqlConnection conn, Action completed)//insert- on dulicate key update 문
-    //    {
-    //        conn.Open();
-    //        string json = JsonConvert.SerializeObject(data);
-    //        string s = string.Format("INSERT into Accountinfojson(uid,accountjson) VALUES(\"{0}\",'{1}')" +
-    //            "\r\nON DUPLICATE KEY UPDATE accountjson='{1}';", data._uid, json);
-    //        MySqlCommand mySqlCommand = new MySqlCommand(s, conn);
-    //        await mySqlCommand.ExecuteNonQueryAsync();
-    //        conn.Clone();
-    //        completed.Invoke();
-    //    }
-    //    public static async Task UpdateDBUID2(UserAccountData data, MySqlConnection conn, Action completed)//update문
-    //    {
-    //        conn.Open();
-    //        string json = JsonConvert.SerializeObject(data);
-    //        string s = string.Format("UPDATE accountinfojson SET accountjson ='{1}' WHERE uid=\"{0}\";", data._uid, json);
-    //        MySqlCommand mySqlCommand = new MySqlCommand(s, conn);
-    //        await mySqlCommand.ExecuteNonQueryAsync();
-    //        conn.Clone();
-    //        completed.Invoke();
-    //    }
-    //    public static async Task insertDBsql(MySqlConnection conn, UserAccountData jsondata, Action<UserAccountData> CompleteAction)
-    //    {
-    //        string uid = "";
-
-    //        conn.Open();
-
-    //        string s = string.Format("DROP PROCEDURE if EXISTS testwhileloop;" +
 
     //            "\r\nCREATE PROCEDURE testwhileloop()" +
     //            "\r\nBEGIN\r\n" +
@@ -287,24 +226,5 @@ namespace Server.script
     //            "\r\nSET i =(SELECT COUNT(*) AS count FROM accountinfojson WHERE uid=randomstring);" +
     //            "\r\nEND while;" +
     //            "SELECT randomstring AS uid;\r\nEND;" +
-    //            "\r\nCALL testwhileloop();");
-    //        MySqlDataAdapter adapter = new MySqlDataAdapter(s, conn);
 
-    //        DataSet dataSet = new DataSet();
-
-    //        adapter.Fill(dataSet);
-
-    //        foreach (DataRow r in dataSet.Tables[0].Rows)
-    //        {
-    //            uid = (string)r["uid"];
-    //        }
-    //        jsondata._uid = uid;
-    //        string json = JsonConvert.SerializeObject(jsondata);
-    //        s = string.Format("INSERT into Accountinfojson(uid,accountjson) VALUES(\"{0}\",'{1}');", jsondata._uid, json);
-    //        MySqlCommand cmd = new MySqlCommand(s, conn);
-    //        await cmd.ExecuteNonQueryAsync();
-    //        conn.Clone();
-    //        CompleteAction.Invoke(jsondata);
-    //    }
-    //}
 }

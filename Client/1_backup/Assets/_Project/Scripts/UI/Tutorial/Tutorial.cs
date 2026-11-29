@@ -43,9 +43,6 @@ public class Tutorial : ScriptMessageBox
     public override void MessageBoxOutPutCompleteCheck()
     {
         base.MessageBoxOutPutCompleteCheck();
-        //index++;
-        //Debug.Log("index가 올랐습니다:" + index);
-        //textscript = TextScriptReader.SliceTextScript(MessageScript, index.ToString());
     }
     void ActiveUIFence(int n)
     {
@@ -72,7 +69,6 @@ public class Tutorial : ScriptMessageBox
     {
 
         //Main에서 부터 게임 플레이까지
-        //StartCoroutine(OutputMessageBox(textscript));
         while (index <= ScriptNumber)
         {
          
@@ -122,9 +118,7 @@ public class Tutorial : ScriptMessageBox
                         UpdateMessageBox();
                     }
                     break;
-                //case 8:
 
-                //    break;
                 case 9://시작 버튼
                     activeYeloowframe(4);
                     ActiveUIFence(4);
@@ -207,13 +201,11 @@ public class Tutorial : ScriptMessageBox
                     break;
                 case 18://특수기 사용
 
-                    //Time.timeScale = 1;
                     Time.timeScale = 1;
                     yield return new WaitForSeconds(0.1f);
 
                     yield return new WaitUntil(() => Stage._stage.PlayerCreated[0].LB_gauge
                     == Stage._stage.PlayerCreated[0].LB_gauge_max);
-                    //UpdateMessageBox();
                     activeYeloowframe(8);
                     ActiveUIFence(7);
                     Messagebox.transform.parent.gameObject.SetActive(true);
