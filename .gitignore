@@ -24,3 +24,8 @@
 # test harness build output
 tests/**/bin/
 tests/**/obj/
+
+# .NET build output (server projects, Unity-generated obj)
+Server/**/bin/
+Server/**/obj/
+Client/1_backup/obj/
