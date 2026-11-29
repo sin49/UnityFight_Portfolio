@@ -41,7 +41,8 @@ public class Character_Animation
     public void stop_move_animation() { ani.SetBool("OnMove", false); }
     public void active_Salute()
     {
-        ani.Play("Salute");
+        if (ani.HasState(0, Animator.StringToHash("Salute")))   // E00(적)에는 Salute 상태가 없음
+            ani.Play("Salute");
     }
     public void active_Damaged_animation()
     {
@@ -68,7 +69,7 @@ public class Character_Animation
     
         ani_buffer.animation_length = t;
    
-        ani.Play("idle",0,0);
+        PlayState("idle", 0);
     }
     //멈췄던 에니메이션을 다시 재생한다.
     public void resume_animation()
@@ -107,14 +108,32 @@ public class Character_Animation
     }
     public void active_action_animation(Character_action s)
     {
-        try
+        PlayState(s.action_name, 0);
+    }
+
+    // 행동/코드에서 쓰는 이름 → 애니메이터 상태 이름 (대소문자 무시)
+    static readonly Dictionary<string, string> stateNames = new Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+    {
+        { "idle",   "BatttleIdle" },
+        { "LB",     "Special" },
+        { "normal", "normal" },
+        { "Skill1", "skill1" },
+    };
+    // 상태가 없는 애니메이터(예: E00에는 skill1이 없음)는 normal로 대신 재생, 그것도 없으면 재생하지 않음
+    const string fallbackState = "normal";
+
+    void PlayState(string name, float normalizedTime)
+    {
+        if (string.IsNullOrEmpty(name))
+            return;
+        string state = stateNames.TryGetValue(name, out var mapped) ? mapped : name;
+        if (!ani.HasState(0, Animator.StringToHash(state)))
         {
-            ani.Play(s.action_name.ToLower(), 0, 0);
+            if (!ani.HasState(0, Animator.StringToHash(fallbackState)))
+                return;
+            state = fallbackState;
         }
-        catch
-        {
-            Debug.Log($"Can't play animation:{s.action_name}");
-        }
+        ani.Play(state, 0, normalizedTime);
     }
 }
 // 모델 위치·각도 고정은 GameCharacter.LateUpdate에서 처리 (modelOffset)

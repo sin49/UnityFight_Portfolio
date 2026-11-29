@@ -6,6 +6,52 @@
 
 ---
 
+## 11/30 갱신 (아래 내용보다 우선)
+
+STEP 0은 끝났어요 (태그 `submission-original`, 기준선 측정 `docs/measure/`). 11/29에 PvP 초안과 코드 정리가 들어오면서 바뀐 점은 아래와 같아요.
+
+| 바뀐 곳 | 내용 | 이유 |
+|---|---|---|
+| STEP 4 `BattleSetup` | `Stage` (StageInformation)를 직접 들고 있지 않고, **웨이브 목록과 지형 이름**을 가짐 (아래 코드) | PvP가 가짜 `StageInformation` 없이 바로 전투를 시작할 수 있음. A 경로가 필요 없어짐 |
+| STEP 4 `CharacterSpawner` | 웨이브의 적을 **전부** 생성 | 지금 `Stage.create_enemy_List`는 `break` 때문에 한 웨이브에 적이 한 종류만 나옴 (버그) |
+| STEP 4 재시도 | `session.Begin(마지막 setup)`을 그대로 다시 호출 | 지형 이름이 setup 안에 있어서 "다시 하기" 지형 버그가 같이 해결됨 |
+| STEP 4 시간 초과 | `BattleFlow`는 `TimeOver`만 알림. 이걸 패배로 볼지는 구독하는 쪽이 정함 | 스테이지: 패배 화면. PvP: 공격 실패로 서버에 보고 |
+| STEP 1 연결 | `WindupStarted` → `animation.active_action_animation(a)` | 11/29에 `Character_Animation`에 행동 이름 → 상태 이름 표(`PlayState`)를 넣었음. 그대로 사용 |
+| STEP 1 연결 | `Executed`에서 `AudioPlayer.PlayHitClip` 호출 | 지금 `AudioPlayer`는 값을 넣는 곳이 없어 항상 null. 생성할 때 `TryGetComponent(out AudioPlayer)` |
+| 파일 이름 | `01Packet.cs` → `Packet/*Packets.cs`, `dataclass.cs` → `CacheData/CharacterData/ItemData/StageData.cs` | 11/29 파일 분리 |
+
+```csharp
+// Battle/Runtime/BattleSetup.cs (STEP 4의 2번을 이걸로 대체)
+public sealed class BattleUnit { public GameObject Prefab; public CharacterInformation Info; public CharacterData Data; public RuntimeAnimatorController Animator; }
+public sealed class BattleWave { public List<int> Enemies = new(); }   // EnemyTypes 인덱스. 같은 값이 여러 번 = 여러 마리
+public sealed class BattleSetup
+{
+    public List<BattleUnit> Players = new();
+    public List<BattleUnit> EnemyTypes = new();
+    public List<BattleWave> Waves = new();      // BattleFlow(waveCount: Waves.Count, ...)
+    public string TerrainName;                   // 재시도 때 같은 지형
+    public float TimeLimit = 180f;
+}
+```
+
+setup을 만드는 곳은 두 군데예요. `BattleSession`은 이 둘을 구분하지 않아요.
+- **스테이지**: `StageInformation.spawn`을 `round`별로 모아 `Waves`를 만듦 (`round == r`인 항목을 전부 넣고 `number`만큼 반복). `TerrainName = info.TerrainDataName`
+- **PvP**: 상대 방어 덱(캐릭터 최대 5개) → `EnemyTypes`, 웨이브 1개(`Enemies = 0..덱 크기-1`). 지형은 고정 (`"Main0"`)
+
+**PvP에서 확인할 것** (Unity에서만 알 수 있음)
+- 아군 캐릭터 프리팹을 적 팀으로 생성했을 때 바라보는 방향, 체력바, 아이콘이 맞는지
+- 상대 덱 캐릭터의 프리팹과 애니메이터가 로딩돼 있는지 (`LoadManager`는 내 캐릭터 기준으로 불러옴)
+
+**최적화 포인트** (측정으로 전/후를 비교할 곳)
+| 어디 | 지금 | 바꾼 뒤 |
+|---|---|---|
+| 타깃 검색 (STEP 2) | 행동마다 새 리스트 만들고 정렬, 로그 문자열 조립 | 버퍼 재사용, `sqrMagnitude`, 로그는 `BATTLE_LOG`일 때만 |
+| 행동 진행 (STEP 1) | 행동마다 코루틴과 `WaitUntil` 할당 | `Tick`으로 처리해서 할당 없음 |
+| HUD (STEP 4) | 매 프레임 텍스트 갱신 | 정수 초가 바뀔 때만 갱신 |
+| 애니메이션 | 없는 상태를 재생하면 경고 로그 | 11/29에 수정함 (로그 비용 제거) |
+
+---
+
 ## 0. 왜 이렇게 나누나 (면접에서 할 설명)
 
 | 지금 문제 | 원인 | 재설계 후 |
