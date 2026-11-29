@@ -13,7 +13,6 @@ using Server.script;
 
 class PacketHandler
     {
-   
 
     #region handler
 
@@ -21,8 +20,6 @@ class PacketHandler
     {
         C_ApplicationVersionCheck d = packet as C_ApplicationVersionCheck;
 
-  
-  
         string directory = Directory.GetCurrentDirectory();
         int n = directory.IndexOf("\\Server\\");
         directory = directory.Substring(0, n);
@@ -74,8 +71,7 @@ class PacketHandler
             {
                 tmp = s.Substring(index1 );
             }
-          
-          
+
                 douwnloadindex1 = s2.IndexOf(":", Downloadstartindex1)+1;
                 Downloadstartindex2 = douwnloadindex1 + 1;
                downloadindex2 = s2.IndexOf("[byte", Downloadstartindex2);
@@ -107,8 +103,6 @@ class PacketHandler
 
             pkt.FileByte = FIleByte;
 
-
-
         }
         if (pkt.URL.Count != 0)
         {
@@ -135,7 +129,6 @@ class PacketHandler
         {
             a._uid = LocalTask.createuid();
 
-
          LocalTask.   saveaccount(a);
             Console.WriteLine($"Name:{a.username} UID:{a._uid}의 계정이 생성되었습니다");
 
@@ -155,13 +148,7 @@ class PacketHandler
             s.ServerMessage = "account create Complete";
             session.Send(s.Write());
         }
-       
-            
 
-            
-        
-        
-        
     }
     public static void C_SaveShopHandler(PacketSession session, IPacket packet)
     {
@@ -175,9 +162,6 @@ class PacketHandler
             
             ShopDBManager.SaveShopCacheFile((Shopid)d.shopid, c, d.UID);
          LocalTask.   saveaccount(d.account);
-         
-  
-
 
         }
         else if (ServerSetting.Instance.DBSaveSetting == DBsavesetting.Mysql)
@@ -185,9 +169,6 @@ class PacketHandler
            SqlTask. updateDailyshopplayerdb(d.UID, c, ServerSetting.Instance.sqlSetting.conn);
             SqlTask.UpdateDBUID2(d.account, ServerSetting.Instance.sqlSetting.conn);
 
-           
-
-         
         }
 
         pkt.message = "ShopList Save Compete";
@@ -201,8 +182,6 @@ class PacketHandler
         {
 
            a = ShopDBManager.LoadShopCacheFile((Shopid)d.shopid, d.UID);
-
-
 
         }
         else if (ServerSetting.Instance.DBSaveSetting == DBsavesetting.Mysql)
@@ -246,10 +225,7 @@ class PacketHandler
                 Console.WriteLine(d.UID + "의 상점 데이터 발견 됨");
             }
 
-
-
         }
-
 
         S_LoadShopList pkt = new S_LoadShopList();
         pkt.shopid = d.shopid;
@@ -257,7 +233,6 @@ class PacketHandler
         pkt.rerollcount = a.rerollCount;
         pkt.message = "ShopList Load Complete";
         session.Send(pkt.Write());
-
 
     }
     public static void C_ConnectRequestHandler(PacketSession session, IPacket packet)
@@ -339,106 +314,7 @@ class PacketHandler
             s.message = "account Save Complete";
             session.Send(s.Write());
         }
-     
-            
 
-    }
-    #endregion
-    
-    
-   
-
-
-}
-
-public class LocalTask
-{
-    static int sliceSpcialChacharacter(char c)
-    {
-        if ((c > 47 && c < 58) || (c > 64 && c < 91) || c > 96)
-            return c;
-        else
-            return 0;
-    }
-    static string setuid()
-    {
-        string uid = "";
-        Random r = new Random();
-        int random1 = r.Next(10, 13);
-        for (int i = 0; i < random1; i++)
-        {
-            int random2 = 48;
-            while (true)
-            {
-                random2 = r.Next(48, 123);
-                if (sliceSpcialChacharacter((char)random2) != 0)
-                    break;
-            }
-            uid += (char)random2;
-        }
-        return uid;
-    }
-    public static string createuid()
-    {
-        // Existing UID input expects 12 characters. Preserve old accounts as-is.
-        string uid;
-        do { uid = Guid.NewGuid().ToString("N").Substring(0, 12); }
-        while (File.Exists(Path.Combine(getDBDirectory, uid + ".json")));
-        return uid;
-    }
-    #region account
-    static string getDBDirectory
-    {
-        get { return ServerPaths.AccountDirectory; }
-    }
-    public static void saveaccount(UserAccountData account)
-    {
-        string FilePath = getDBDirectory + $"\\{account._uid}.json";
-
-        string json = JsonConvert.SerializeObject(account, Formatting.Indented);
-
-        System.IO.File.WriteAllText(FilePath, json);
-        Console.WriteLine($"{FilePath}의 경로로 {account._uid}.json 저장");
-    }
-    public static UserAccountData LoadAccount(string UID)
-    {
-        try
-        {
-            UserAccountData data;
-
-
-            string FilePath = getDBDirectory + $"\\{UID}.json";
-            if (!File.Exists(FilePath))
-            {
-                Console.WriteLine($"계정을 찿을 수 없음");
-                return null;
-            }
-            using (StreamReader r = new StreamReader(FilePath))
-            {
-                string json = r.ReadToEnd();
-                data = JsonConvert.DeserializeObject<UserAccountData>(json);
-            }
-
-            return data;
-
-        }
-        catch
-        {
-            Console.WriteLine($"계정 불려오기 실패");
-            return null;
-        }
-    }
-    public static UserAccountData LoadAccountTemplet()
-    {
-        string FilePath = getDBDirectory + "\\DataTemplet\\AccountTemplet.json";
-        UserAccountData data;
-        using (StreamReader r = new StreamReader(FilePath))
-        {
-            string json = r.ReadToEnd();
-            data = JsonConvert.DeserializeObject<UserAccountData>(json);
-        }
-
-        return data;
     }
     #endregion
 
