@@ -93,7 +93,7 @@ namespace ServerCore
         {
             Clear = BitConverter.ToBoolean(segment.Array, segment.Offset + count);
             count += sizeof(bool);
-            mission = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
+            mission = BitConverter.ToInt32(segment.Array, segment.Offset + count);   // 쓰기(int, 4바이트)·클라이언트 읽기와 같은 폭
             count += sizeof(int);
             return count;
         }
