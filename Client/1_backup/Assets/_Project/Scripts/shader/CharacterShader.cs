@@ -10,10 +10,6 @@ public class CharacterShader : ColorShaderManager
     Color hitted_emission_color;
     Color healed_emission_color;
 
-
-
-
-
     public CharacterShader(GameObject obj, bool ischild=false , int childnumber = 0) : base(obj,ischild,childnumber)
     {
         hitted_emission_color = new Vector4(1, 0, 0, 1);
@@ -71,6 +67,5 @@ public class CharacterShader : ColorShaderManager
         else
             return false;
     }
-
 
 }

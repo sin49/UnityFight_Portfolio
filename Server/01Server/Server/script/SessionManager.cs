@@ -18,10 +18,7 @@ using System.Threading.Tasks;
 			lock (_lock)
 			{
 
-
 				ClientSession session = new ClientSession();
-
-
 
 			Console.WriteLine($"Connected : {++_sessioncount}");
 
@@ -29,7 +26,6 @@ using System.Threading.Tasks;
 			}
 		}
 
-	
 		public void Remove(ClientSession session)
 		{
 		lock (_lock)

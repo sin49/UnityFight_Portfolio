@@ -36,7 +36,6 @@ namespace Server.script
 
             _sessions.Add(session);
 
-
             //S_PlayerList players = new S_PlayerList();
 
             //session.Send(players.Write());

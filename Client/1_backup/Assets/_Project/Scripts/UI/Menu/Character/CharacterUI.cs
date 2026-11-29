@@ -4,7 +4,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 namespace menu
@@ -64,7 +63,6 @@ namespace menu
                             }
                             list3 = sortinfo;
 
-
                             CreateList(list, list3);
 
                         });
@@ -97,7 +95,6 @@ namespace menu
                             }
                             list3 = sortinfo;
 
-
                       CreateList(list, list3);
 
                         });
@@ -105,7 +102,6 @@ namespace menu
                         break;
 
                 }
-
 
             }
             else
@@ -145,7 +141,6 @@ namespace menu
                             }
                             list3 = sortinfo;
 
-
                             CreateList(list, list3);
 
                         });
@@ -178,15 +173,10 @@ namespace menu
                             }
                             list3 = sortinfo;
 
-
-
-
-
                             CreateList(list, list3);
                            
                         });
                         LoadManager.instance.DataLoadExecute();
-
 
                         break;
 
@@ -200,13 +190,10 @@ namespace menu
     public class CharacterUI : CharacterSortListUIHandler
     {
 
-       
         //public GameObject characterList;
         public GameObject characterListContent;
         public Transform CharacterUnlockList;
         //public Transform CharacterlockList;
-        
-  
 
         public List<GameObject> AwakeDeActiveUIs = new List<GameObject>();
 
@@ -219,7 +206,6 @@ namespace menu
             b.set_data(d);
            
         }
-      
 
         private void Awake()
         {
@@ -288,9 +274,7 @@ namespace menu
 
             ScrollViewContent.GetComponent<VerticalLayoutGroup>().spacing = 500 + 250 * (unlockreated - 1);
         }
-   
-     
-       
+
         //int secondListCount;
         //Transform SecondLayOut;
         //protected virtual GameObject CreateSecondListIcon(Transform LayOutTransform)
@@ -310,6 +294,5 @@ namespace menu
         //}
 
     }
-  
-    
+
 }

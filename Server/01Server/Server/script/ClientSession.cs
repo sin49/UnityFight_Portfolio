@@ -10,8 +10,6 @@ using ServerCore;
     class ClientSession : PacketSession
     {
 
-
-
     public override void OnDisconnected(EndPoint endPoint)
         {
         SessionManager.Instance.Remove(this);

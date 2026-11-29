@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
-
 [Serializable]
 public class UserAccountData
 {
@@ -22,9 +21,7 @@ public class UserAccountData
         Stagelist = new Dictionary<string, StageData>();
         itemlist = new Dictionary<string, item>();
     }
-   
 
-  
     [SerializeField]
     string _uid;
     public string uid { get { return _uid; } set { _uid = value; } }
@@ -51,7 +48,6 @@ public class UserAccountData
             if (Max_Exp < 600)
                 Max_Exp += 10 * (accountlv - 1);
 
-
         }
         if (LVUP)
         {
@@ -68,16 +64,10 @@ public class UserAccountData
     public string StarChracter;
     public GameObject StarCharacterModel { get; set; }
 
-
     #region itemlist
 
-  
     [SerializeField]
     Dictionary<string, item> itemlist=new Dictionary<string, item>();
-
-
-
-
 
     public void SetMoney(int n)
     {
@@ -110,7 +100,6 @@ public class UserAccountData
         //}
     }
 
-    
     public Dictionary<string, item> get_itemList()
     {
      
@@ -119,7 +108,6 @@ public class UserAccountData
 
     public item get_item(string id)
     {
-       
 
         id = id.Substring(0, 1).ToUpper() + id.Substring(1);
         item d = null;
@@ -210,7 +198,6 @@ public class UserAccountData
     public void set_Character(PlayerData d)
     {
         d.id = CharacterContentMapping.Canonicalize(d.id);
-     
 
         if (Characterlist.ContainsKey(d.id))
         {
@@ -222,16 +209,10 @@ public class UserAccountData
             Characterlist.Add(d.id, d);
             Debug.Log("캐릭터 넣음");
         }
-    
-           
-    
+
     }
     #endregion
     #region stagelist
-
-
-
-
 
     [SerializeField]
     Dictionary<string, StageData> Stagelist = new Dictionary<string, StageData>();
@@ -248,8 +229,6 @@ public class UserAccountData
     public Dictionary<string, StageData> get_StageList(string s)
     {
 
-      
-  
         var kvps=new Dictionary<string, StageData>();
 
         foreach(KeyValuePair<string,StageData> kvp in Stagelist)
@@ -264,15 +243,12 @@ public class UserAccountData
             }
         }
 
-
         return kvps;
     }
     public StageData get_Stage(string s)
     {
- 
- 
-        StageData d = null;
 
+        StageData d = null;
 
         if (Stagelist.TryGetValue(s, out d))
         {
@@ -303,7 +279,6 @@ public class UserAccountData
         }
     }
     #endregion
-
 
     [SerializeField]
     public bool TutorialClear1;

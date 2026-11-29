@@ -39,8 +39,6 @@ public class CharacterGameStatusUI : character_status_ui
         //else
         //    iconUI.btn.interactable = false;
 
-
-
     }
     public void enable_icon_ui(GameCharacter chr)
     {

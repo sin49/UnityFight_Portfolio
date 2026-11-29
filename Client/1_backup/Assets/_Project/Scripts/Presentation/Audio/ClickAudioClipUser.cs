@@ -5,9 +5,7 @@ using UnityEngine.UI;
 
 public class ClickAudioClipUser : AudioClipUser
 {
-   
 
-    
     public override void PlayClickSound()
     {
         if(instance != null)

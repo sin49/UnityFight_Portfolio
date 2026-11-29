@@ -8,11 +8,7 @@ namespace menu
     public class itemUI : ScrollListHandlerUI
     {
 
-
         Dictionary<string, itemListIconUI> createIconList;
-
-
-
 
         public item SelectItem;
         public TextMeshProUGUI NameText;
@@ -23,8 +19,7 @@ namespace menu
         private void OnDisable()
         {
             SelectItem=null;
-          
-            
+
         }
         void Deleteitemicon(item d)
         {
@@ -62,9 +57,6 @@ namespace menu
         //public void CreateItemlist()
         //{
 
-
-         
-
         //    if (CreateIcon != null && CreateIcon.Count > 0)
         //    {
         //        foreach (GameObject s in CreateIcon)
@@ -79,10 +71,6 @@ namespace menu
         //            s.SetActive(false);
         //        }
         //    }
-           
-                   
-               
-            
 
         //}
 

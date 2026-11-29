@@ -8,7 +8,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
-
 public class TitleScreen : MonoBehaviour
 {
     public GameObject TitleParticleSystem;
@@ -28,10 +27,7 @@ public class TitleScreen : MonoBehaviour
     //public Button StandAloneButton;
     //public Button OnlineButton;
 
-
     ConnectionCache cache;
-
-
 
     public void UpdateTitle()//초기화
     {
@@ -75,15 +71,13 @@ public class TitleScreen : MonoBehaviour
    
     private void Awake()
     {
-       
-       
+
         Ver.text = "Ver: " + Application.version;
         TitleButton_UID.onClick.AddListener(UIDTitleButtonInput);
         BackGroundAudioPlayer.instance.PlayTitleBG();
       
         UpdateTitle();
     }
-
 
     IEnumerator ConnectAccount(string UID)//계정 연결중 코루틴
     {
@@ -103,7 +97,6 @@ public class TitleScreen : MonoBehaviour
                 accountChecker.gameObject.SetActive(false);
                 GameManager.instance.ActiveError("서버와의 연결이 원활하지 않습니다.");
             }
-        
 
     }
     IEnumerator CreateAccount()//uid가 없으면 계정 생성
@@ -130,7 +123,6 @@ public class TitleScreen : MonoBehaviour
                
                 accountChecker.gameObject.SetActive(false);
 
-              
                     Debug.Log(GameManager.instance.Account.uid + "계졍 생성됨");
 
                     StartCoroutine(LoadGame());
@@ -149,11 +141,8 @@ public class TitleScreen : MonoBehaviour
       
             yield break;
         }
-        
 
     }
-
-
 
     public void StartButtonInput()//시작버튼 눌렸을 때
     {
@@ -188,8 +177,6 @@ public class TitleScreen : MonoBehaviour
         if (GameManager.instance.OnServerConnect)
         {
 
-
-       
             StartCoroutine(CheckAsset());
         }
         else
@@ -230,8 +217,6 @@ public class TitleScreen : MonoBehaviour
     }
     IEnumerator LoadGame()
     {
-
-
 
         yield return null;
 

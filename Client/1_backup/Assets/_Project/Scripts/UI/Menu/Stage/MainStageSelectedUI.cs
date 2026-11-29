@@ -34,8 +34,6 @@ namespace menu
                 {
                     string key = s + stagenumber + "-" + n;
 
-       
-
                     if (dictionary.TryGetValue(key, out d))
                     {
 
@@ -136,7 +134,6 @@ namespace menu
         //protected override void OnEnable()
         //{
         //    
-
 
         //    base.OnEnable();
         //}

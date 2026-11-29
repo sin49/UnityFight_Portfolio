@@ -46,7 +46,6 @@ class PacketManager
         count += 2;
         Func<PacketSession, ArraySegment<byte>, IPacket> func = null;
 
-
         Console.WriteLine("받은 id" + id);
         if (_makeFunc.TryGetValue(id, out func))
         {

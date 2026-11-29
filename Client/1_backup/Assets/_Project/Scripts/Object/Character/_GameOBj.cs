@@ -22,7 +22,6 @@ public class _GameOBj : MonoBehaviour,GameObj
     //    return Physics.SphereCast(feet + Vector3.up * 0.05f, cap.radius * 0.9f, Vector3.down, out _, 0.15f, groundMask);
     //}
 
-
     protected bool checker()
     {
             if (!object_activasion)
@@ -117,8 +116,7 @@ foreach(Action<float> act in CantHandle_handler)
     #region 물리
     protected Rigidbody rgd;
     protected float speed=1;
-  
-   
+
     public virtual void forced(Vector3 vec, float forced_time)
     {
         rgd.linearVelocity = Vector3.zero;

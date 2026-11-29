@@ -55,14 +55,11 @@ namespace menu
             StartCoroutine(GameManager.instance.SaveShopList(GameManager.instance.CurrentShopList,
                Amount, () =>
                 {
-                   
 
                         GameManager.instance.Account.set_item(new item() { itemid = i.Needitemid, Amount = -(Price * count) });
 
                         GameManager.instance.Account.set_item(new item() { itemid = i.itemid, data = LoadManager.instance.getitem(i.itemid), Amount = count });
 
-
-               
                 }, () =>
                 {
                     chooseitem.UpdateItemDatas(i);
@@ -75,19 +72,13 @@ namespace menu
                     GameManager.instance.DeactiveInvisibleBG();
                     Debug.Log("구매 왼료");
                 }));
-                
-           
 
             //StartCoroutine(GameManager.instance.saveAccountcorutine(() =>
             //{
 
-
-
             //    GameManager.instance.Account.set_item(new item() { itemid = i.Needitemid, Amount = -(Price * count) });
 
             //    GameManager.instance.Account.set_item(new item() { itemid = i.itemid, data = LoadManager.instance.getitem(i.itemid), Amount = count });
-
-             
 
             //    shop.notifyObserver(GameManager.instance.Account.get_item(i.Needitemid));
             //   //리스트 갱신
@@ -132,10 +123,6 @@ namespace menu
             }
             MinusButton.interactable = false;
 
-
-
-
-
         }
         protected override void Update()
         {
@@ -143,7 +130,6 @@ namespace menu
             PriceText.text = (Amount - (Price * count)).ToString();
             CountText.text = "X" + count;
             CurrentAmount.text = Amount.ToString();
-
 
         }
         protected override void OnEnable()

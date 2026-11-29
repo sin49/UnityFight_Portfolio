@@ -3,7 +3,6 @@ public enum Team { Player, Enemy };
 
 public enum Position { front,mid,back};
 
-
 public  enum ActionType { Attack,Support,disturb}
 
 public  enum ActionDescription {Deal,Heal,Buff,Debuff }

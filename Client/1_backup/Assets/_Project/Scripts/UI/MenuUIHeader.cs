@@ -49,7 +49,6 @@ public class MenuUIHeader : MonoBehaviour
 
         //    Menu.instance.ActiveUI(Menu.instance.MainUI.gameObject);
 
-
         //});
         StageButton.onClick.AddListener(() =>
         {
@@ -66,7 +65,6 @@ public class MenuUIHeader : MonoBehaviour
         ItemButton.onClick.AddListener(() =>
         {
 
-
             Menu.instance.ActiveUI(Menu.instance.ItemUI.gameObject);
 
         });
@@ -79,7 +77,6 @@ public class MenuUIHeader : MonoBehaviour
                        Menu.instance.ActiveUI(Menu.instance.ShopUI.gameObject);
                        Menu.instance.ShopUI.setBasicShopItems(Shopid.Daily);
                    }));
-
 
         });
     }

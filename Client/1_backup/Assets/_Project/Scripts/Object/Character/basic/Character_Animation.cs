@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-
-
 public class Character_Animation
 {
     public Character_Animation(GameCharacter gc,RuntimeAnimatorController animator)
@@ -57,7 +55,6 @@ public class Character_Animation
         ani.SetBool("Die", true);
         ani.Play("Die");
 
-       
     }
     //에니메이션 속도 조절
     public void set_animation_speed(float s)
@@ -67,8 +64,7 @@ public class Character_Animation
     //현재 에니메이션을 멈춘다
     public void stop_current_animation()
     {
-      
-       
+
         float t = ani.GetCurrentAnimatorStateInfo(0).normalizedTime;
     
         ani_buffer.animation_length = t;

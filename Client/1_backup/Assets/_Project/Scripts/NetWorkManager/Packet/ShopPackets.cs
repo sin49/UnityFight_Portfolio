@@ -16,7 +16,6 @@ public class C_RequestShopList : IPacket
     public ushort Read(ArraySegment<byte> segment, ushort count = 4)
     {
 
-
         ushort UIDLen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
         this.UID = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, UIDLen);
@@ -30,8 +29,6 @@ public class C_RequestShopList : IPacket
     {
         ArraySegment<byte> segment = SendBufferHelper.Open(4096);
         ushort count = 2;
-
-
 
         Array.Copy(BitConverter.GetBytes(Protocol), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
@@ -169,8 +166,7 @@ public class C_SaveShopPacket : IPacket
         segment = tuple1.Item1;
         count = tuple1.Item2;
         Array.Copy(BitConverter.GetBytes(count), 0, segment.Array, segment.Offset, sizeof(ushort));
-      
-        
+
         return SendBufferHelper.Close(count);
     }
 

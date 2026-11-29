@@ -13,7 +13,6 @@ namespace menu
         public Image NeedItemIcon;
         public int index;
 
-        
         public TextMeshProUGUI NameText;
         public void set_Data(ShopItem item, ShopUI t,int index) {
           this.item  = item;

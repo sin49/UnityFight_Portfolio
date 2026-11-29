@@ -54,7 +54,6 @@ public class ATKBoost : Buff
     }
 }
 
-
 public class DamageCut : Buff
 {
 

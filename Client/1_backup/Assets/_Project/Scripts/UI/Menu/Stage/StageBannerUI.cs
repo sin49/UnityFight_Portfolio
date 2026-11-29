@@ -10,8 +10,5 @@ public class StageBannerUI : MonoBehaviour
     public Image StageBanner;
     public TextMeshProUGUI StageNameText;
     public Button StageButton;
-    
-    
-   
-   
+
 }

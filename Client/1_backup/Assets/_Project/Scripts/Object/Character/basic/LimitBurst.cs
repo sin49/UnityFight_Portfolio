@@ -16,7 +16,6 @@ public class LimitBurst : attack_basic
     public virtual void on_LB_situaltion()
     {
 
-      
     }
 
     public virtual void off_LB_situaltion()

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using Unity.VisualScripting;
 
 namespace menu
 {
@@ -56,7 +55,6 @@ namespace menu
         protected override void Updatedata()
         {
             base.Updatedata();
-            
 
                 NamePanel.SetActive(true);
             if (data != null)
@@ -90,7 +88,6 @@ namespace menu
         protected virtual void OnEnable()
         {
 
-           
             if(data==null)
             {
                 LVText.gameObject.SetActive(false);

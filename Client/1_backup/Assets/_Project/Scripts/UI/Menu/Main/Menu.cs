@@ -21,7 +21,6 @@ namespace menu
         public static Menu instance;
         public MenuUIHeader header;
 
-        
         GameObject currentUI { get; set; }
       public Stack< GameObject> LastestUI { get; set; }
 
@@ -42,16 +41,12 @@ namespace menu
                 BackButton.gameObject.SetActive(false);
             }
             currentUI = UI;
-  
-       
+
             currentUI.SetActive(true);
-    
 
         }
         public void updatestack()
         {
-
-
 
             if (currentUI != null)
             {
@@ -89,8 +84,6 @@ namespace menu
         public readonly float backbuttonbuffer = 0.1f;
         public float _backbuttonbuffer { get; set; }
 
-
-   
         private void Awake()
         {
             instance = this;

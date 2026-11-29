@@ -16,7 +16,6 @@ public class CharacterIconUI : MonoBehaviour
         btn.onClick.AddListener(buttoninput);
     }
 
-  
     protected virtual void Updatedata()
     {
   if(data != null)

@@ -15,7 +15,6 @@ public class C_ConnectRequest : IPacket//연결 패킷 uid만
     public ushort Read(ArraySegment<byte> segment, ushort count = 4)
     {
 
-
         ushort UIDLen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
         this.UID = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, UIDLen);
@@ -28,8 +27,6 @@ public class C_ConnectRequest : IPacket//연결 패킷 uid만
     {
         ArraySegment<byte> segment = SendBufferHelper.Open(4096);
         ushort count = 2;
-
-
 
         Array.Copy(BitConverter.GetBytes(Protocol), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
@@ -57,7 +54,6 @@ public class S_LoadAccount : IPacket
 
     public string ServerMessage;
 
-
     public ushort Protocol { get { return (ushort)PacketID.S_LoadAccount; } }
 
     public ushort Read(ArraySegment<byte> segment, ushort count = 4)
@@ -78,12 +74,9 @@ public class S_LoadAccount : IPacket
     public ArraySegment<byte> Write()
     {
 
-
-
         Console.WriteLine("전송 준비");
         ArraySegment<byte> segment = SendBufferHelper.Open(4096);
         ushort count = 2;
-
 
         Array.Copy(BitConverter.GetBytes(Protocol), 0, segment.Array, segment.Offset + count, sizeof(ushort));
 
@@ -91,7 +84,6 @@ public class S_LoadAccount : IPacket
         ushort Messagelen = (ushort)(ushort)Encoding.Unicode.GetByteCount(this.ServerMessage);
         Array.Copy(BitConverter.GetBytes(Messagelen), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
-
 
         Array.Copy(Encoding.Unicode.GetBytes(ServerMessage), 0, segment.Array, segment.Offset + count, Messagelen);
 
@@ -130,7 +122,6 @@ public class C_SaveAccountData : IPacket
         Console.WriteLine("전송 준비");
         ArraySegment<byte> segment = SendBufferHelper.Open(4096);
         ushort count = 2;
-
 
         Array.Copy(BitConverter.GetBytes(Protocol), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);

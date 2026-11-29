@@ -9,8 +9,7 @@ public class spawn_point : MonoBehaviour
     float spawn_distance_meter_x=3;
     //float spawn_distance_meter_y=0.5f;
     public int index;
-  
-   
+
     public virtual void spawn(GameCharacter c)
     {
         if(c.gameObject.activeSelf)

@@ -52,8 +52,7 @@ public class ItemIconUI : MonoBehaviour
                 GameManager.instance.ActiveItemDescription(d);
             }
         }
-       
-     
+
     }
     public virtual void UpdateItemInfo()
     {

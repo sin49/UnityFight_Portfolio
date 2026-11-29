@@ -15,8 +15,7 @@ public class Character_Audio_Player : Audio_Player
     
      IEnumerator PlayHit(Character_action action)
     {
-       
-     
+
         yield return new WaitForSeconds(action.init_time);
         m_AudioSource.volume = 0.75f;
         Play(HitClip);

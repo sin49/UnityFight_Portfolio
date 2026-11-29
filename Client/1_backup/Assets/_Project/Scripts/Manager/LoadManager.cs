@@ -13,7 +13,6 @@ public partial class LoadManager : MonoBehaviour
 {
    //캐릭터 스프라이트도 아이템이랑 비슷하게 미리 로드하는 식으로
 
-
     public bool onload;
     Queue<IEnumerator> LoadingQueue;
     Dictionary<string, Sprite> CharacterSpriteDictionary = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
@@ -71,8 +70,6 @@ public partial class LoadManager : MonoBehaviour
     {
         onload = true;
         GameManager.instance.ActiveLoadingImg();
-     
-
 
         while (LoadingQueue.Count != 0)
         {
@@ -80,9 +77,6 @@ public partial class LoadManager : MonoBehaviour
             yield return StartCoroutine(corutine);
 
         }
-     
-
-
 
         onload = false;
         GameManager.instance.DeactiveLoadingImg();
@@ -261,11 +255,6 @@ public partial class LoadManager : MonoBehaviour
     }
     #endregion
 
-
-
-
-
-
     public static LoadManager instance;
     private void Awake()
     {
@@ -356,8 +345,6 @@ public partial class LoadManager : MonoBehaviour
 
         //#3
 
-
-      
     }
   
     IEnumerator loadingsceneAsync(string s)
@@ -367,22 +354,17 @@ public partial class LoadManager : MonoBehaviour
         yield return StartCoroutine(processQueueAsync());
        AsyncOperation async = SceneManager.LoadSceneAsync(s);
         async.allowSceneActivation = false;
-   
-
 
         //float loadingMinTImer = 0;
         while (true)
         {
             yield return null;
 
-
-
             Loadingprogress =processingcount+ async.progress;
 
                 if (async.progress>=0.65f)
                 {
 
-                   
                 async.allowSceneActivation = true;
                 processingcount = 0;
                 Loadingprogress = 0;
@@ -390,7 +372,6 @@ public partial class LoadManager : MonoBehaviour
                 yield break;
                 }
 
-         
         }
     }
 
@@ -403,13 +384,10 @@ public partial class LoadManager : MonoBehaviour
         StartCoroutine(loadingGamesceneAsync(stagedata,info, players));
     }
 
- 
     IEnumerator loadingGamesceneAsync_T(StageData stagedata,StageInformation info, PlayerData[] players)
     {
-       
 
         List<string> CharacterID = new List<string>();
-
 
         int playernumber = 0;
         foreach (PlayerData data in players)
@@ -476,15 +454,12 @@ public partial class LoadManager : MonoBehaviour
         ; yield return new WaitUntil(() => Stage._stage != null);
         Stage._stage.setStage(info, loadedcharacter, players, playernumber);
 
-
     }
 
     IEnumerator loadingGamesceneAsync(StageData stagedata, StageInformation info, PlayerData[] players)
     {
 
-
         List<string> CharacterID = new List<string>();
-
 
         int playernumber = 0;
         foreach (PlayerData data in players)
@@ -553,10 +528,7 @@ public partial class LoadManager : MonoBehaviour
         ; yield return new WaitUntil(() => Stage._stage != null);
         Stage._stage.setStage(info, loadedcharacter, players, playernumber,Terrain);
 
-
     }
-
-
 
     public void LoadTitle()
     {
@@ -582,7 +554,6 @@ public partial class LoadManager : MonoBehaviour
 
         yield return new WaitUntil(() => Stage._stage != null);
 
-
         Stage._stage.ResetStage(info,characters, Players, playerdatas, Terrain);
         Debug.Log("리로딩 완료");
     }
@@ -607,8 +578,6 @@ public partial class LoadManager : MonoBehaviour
             int n = int.Parse(selectstage.Substring(4, 1));
             Menu.instance.StageUI.MainStageSelectedUI.GetComponent<MainStageSelectedUI>().getStageinfo("Main", n);
         }
-
-
 
         if (Menu.instance.LastestUI.Count == 0)
         {

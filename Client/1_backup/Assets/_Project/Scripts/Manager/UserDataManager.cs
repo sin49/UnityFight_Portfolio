@@ -10,10 +10,6 @@ namespace DataExecute
 {
     public class UserDataManager
     {
-        
-       
-  
-  
 
         string Streaming_Directory;
         string DB_Directory;
@@ -23,8 +19,6 @@ namespace DataExecute
             DB_Directory= Directory.GetCurrentDirectory() + "\\Assets\\_Project\\Data\\Json";
         }
 
-      
-      
         #region JSON
         string ObjectTojson(object obj)
         {
@@ -179,8 +173,7 @@ namespace DataExecute
             };
             createFile(filepath, ObjectTojson(d));
         }
-    
-    
+
         public void UpdateUserAccountTemplet(PlayerData Cdata, string version)
         {
             string filepath = DB_Directory + "\\AccountTemplet.json";
@@ -189,8 +182,6 @@ namespace DataExecute
                 d.Characterlist = new System.Collections.Generic.List<PlayerData>();
             if (!d.Characterlist.Contains(Cdata))
                 d.Characterlist.Add(Cdata);
-
-
 
             createFile(filepath, ObjectTojson(d));
          
@@ -203,8 +194,6 @@ namespace DataExecute
                 d.Stagelist = new System.Collections.Generic.List<StageData>();
           if(!d.Stagelist.Contains(Sdata))
                 d.Stagelist.Add(Sdata);
-        
-           
 
             createFile(filepath, ObjectTojson(d));
         }
@@ -474,7 +463,6 @@ namespace DataExecute
         public void CreateSetting(SettingData s)
         {
 
-
             WritePrivateProfileString("Sound", "BackGround", s.BGMVolume.ToString(), Streaming_Directory + "\\config.ini") ;
             WritePrivateProfileString("Sound", "SoundEffect", s.SEVolume.ToString(), Streaming_Directory + "\\config.ini");
         }
@@ -507,7 +495,6 @@ namespace DataExecute
         #endregion
         #endregion
 
-
         #region 미사용
         //xml,json 공부를 위해 계정의 데이터를 유저 데이터 맵 데이터, 캐릭터 데이터로 나눠서 코딩하다가
         //파일 하나로 관리하는게 낫겠다는 판단으로
@@ -535,7 +522,6 @@ namespace DataExecute
 
         //    createItem(itemDirectory, Items);
         //    var account = LoadUserData(xml, this_Directory + "\\UserData.xml");
-
 
         //    try
         //    {
@@ -611,8 +597,6 @@ namespace DataExecute
         //    return xml;
         //}
 
-
-
         //XmlDocument CreateXmlData(string xmlname, PlayerData PlayerTable)
         //{
         //    XmlDocument xml = new XmlDocument();
@@ -650,7 +634,6 @@ namespace DataExecute
         //    return PlayerData;
         //}
 
-
         //#endregion
 
         //#region DeleteXml
@@ -680,9 +663,7 @@ namespace DataExecute
 
         //    ;
 
-
         //}
-
 
         //void ReplaceXmlNode(XmlDocument xml, XmlNode node, string Target, string input)
         //{
@@ -746,7 +727,6 @@ namespace DataExecute
         //    }
         //}
 
-
         //#endregion
         //#endregion
         //#endregion
@@ -762,7 +742,6 @@ namespace DataExecute
 
         //CharacterDataList ReadCharacterjson(string FilePath)
         //{
-
 
         //    CharacterDataList tmp = JsonToObject<CharacterDataList>(ReadFile(FilePath));
         //    return tmp;
@@ -782,7 +761,6 @@ namespace DataExecute
         //ItemDataList ReadItemjson(string FilePath)
         //{
 
-
         //    ItemDataList tmp = JsonToObject<ItemDataList>(ReadFile(FilePath));
 
         //    return tmp;
@@ -801,14 +779,11 @@ namespace DataExecute
         //StageDataList ReadStagejson(string FilePath)
         //{
 
-
         //    StageDataList tmp = JsonToObject<StageDataList>(ReadFile(FilePath));
         //    return tmp;
         //}
         //#endregion
         #endregion
     }
-
-
 
 }

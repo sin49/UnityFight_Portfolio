@@ -7,8 +7,7 @@ using UnityEngine.Audio;
 
 public class Audio_Player : MonoBehaviour
 {
-    
-  
+
     protected AudioSource m_AudioSource;
     protected float current_Audio_Length;
     public AudioMixerGroup m_mixer;

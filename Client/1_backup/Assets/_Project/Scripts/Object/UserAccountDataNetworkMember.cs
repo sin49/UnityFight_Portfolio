@@ -4,18 +4,15 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-
 [Serializable]
 public class UserAccountDataNetworkMember
 {
-   
 
     public string _uid;
 
     public string username;
 
     public int _accountlv;
-
 
     public int _Max_Exp = 10;
 
@@ -28,8 +25,6 @@ public class UserAccountDataNetworkMember
     public string StarChracter;
 
     public List< item> Itemlist;
-    
-
 
     public List<PlayerData> Characterlist;
 
@@ -37,7 +32,6 @@ public class UserAccountDataNetworkMember
     public bool TutorialClear2;
 
     public List<StageData> Stagelist;
-
 
     public int _MaxStamina;
 
@@ -51,16 +45,11 @@ public class UserAccountDataNetworkMember
         Itemlist = new List<item>();
         Stagelist = new List<StageData>();
 
-
-
-
         ushort UIDLen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
 
-
         this._uid = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, UIDLen);
         count += UIDLen;
-
 
         ushort Namelen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
@@ -78,7 +67,6 @@ public class UserAccountDataNetworkMember
         this._MaxStamina = BitConverter.ToInt32(segment.Array, segment.Offset + count);
         count += sizeof(int);
 
-
         this._Stamina = BitConverter.ToInt32(segment.Array, segment.Offset + count);
         count += sizeof(int);
 
@@ -92,13 +80,11 @@ public class UserAccountDataNetworkMember
             = CharacterContentMapping.Canonicalize(Encoding.Unicode.GetString(segment.Array, segment.Offset + count, Starchr));
         count += Starchr;
 
-
         ushort Scleardata = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
 
         this.MaxStageClearData = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, Scleardata);
         count += Scleardata;
-
 
         ushort Lconnect = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
@@ -121,9 +107,7 @@ public class UserAccountDataNetworkMember
             Characterlist.Add( a);
             //_CharacterList.Add(a);
 
-
         }
-
 
         ushort IDataListLen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
@@ -146,17 +130,12 @@ public class UserAccountDataNetworkMember
 
         }
 
-
         return count;
     }
-
 
     public Tuple<ArraySegment<byte>, ushort> Write(ArraySegment<byte> segment, ushort count)
     {
         CharacterContentMapping.NormalizeData(this);
-
-
-
 
         ushort UIDLen = (ushort)Encoding.Unicode.GetByteCount(this._uid);
         Array.Copy(BitConverter.GetBytes(UIDLen), 0, segment.Array, segment.Offset + count, sizeof(ushort));
@@ -187,17 +166,14 @@ public class UserAccountDataNetworkMember
         Array.Copy(BitConverter.GetBytes(this._Stamina), 0, segment.Array, segment.Offset + count, sizeof(int));
         count += sizeof(int);
 
-
         Array.Copy(BitConverter.GetBytes(this._StaminaTimer), 0, segment.Array, segment.Offset + count, sizeof(float));
         count += sizeof(float);
-
 
         ushort Starchr = (ushort)Encoding.Unicode.GetByteCount(StarChracter);
         Array.Copy(BitConverter.GetBytes(Starchr), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
         Array.Copy(Encoding.Unicode.GetBytes(StarChracter), 0, segment.Array, segment.Offset + count, Starchr);
         count += Starchr;
-
 
         ushort Scleardata = (ushort)Encoding.Unicode.GetByteCount(MaxStageClearData);
         Array.Copy(BitConverter.GetBytes(Scleardata), 0, segment.Array, segment.Offset + count, sizeof(ushort));
@@ -216,9 +192,6 @@ public class UserAccountDataNetworkMember
         Array.Copy(BitConverter.GetBytes(TutorialClear2), 0, segment.Array, segment.Offset + count, sizeof(bool));
         count += sizeof(bool);
 
-
-
-
         ushort CDataListLen = (ushort)Characterlist.Count;
         Array.Copy(BitConverter.GetBytes(CDataListLen), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
@@ -228,7 +201,6 @@ public class UserAccountDataNetworkMember
             segment = a.Item1;
             count = a.Item2;
         }
-
 
         ushort IDataListLen = (ushort)Itemlist.Count;
         Array.Copy(BitConverter.GetBytes(IDataListLen), 0, segment.Array, segment.Offset + count, sizeof(ushort));

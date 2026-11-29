@@ -5,7 +5,6 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -57,7 +56,6 @@ public static class FIleIOManager
     #region setting
     public static  void CreateSetting(SettingData s)
     {
-
 
         WritePrivateProfileString("Sound", "BackGround", s.BGMVolume.ToString(), Streaming_Directory + "\\config.ini");
         WritePrivateProfileString("Sound", "SoundEffect", s.SEVolume.ToString(), Streaming_Directory + "\\config.ini");
@@ -205,7 +203,6 @@ public static class FIleIOManager
     {
         string filepath = Streaming_Directory/*+ "\\ConnectCache.Enctypt"*/;
 
-
         changefileexception(filepath, "ConnectCache", "Enctypt", "txt");
 
         string path = filepath + $"\\ConnectCache.txt";
@@ -286,7 +283,6 @@ public static class FIleIOManager
 
             cache.Name = System.Net.Dns.GetHostName();
             cache.IP = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName()).ToString();
-
 
             cache.LaunchingVersion = Application.version;
             cache.UID = data.uid;

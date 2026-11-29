@@ -23,7 +23,6 @@ namespace menu {
             
         }
 
-
         private void OnDisable()
         {
             GameManager.instance.CurrentShopList.Clear();
@@ -71,12 +70,9 @@ namespace menu {
         
         private void Awake()
         {
-            
 
-          
             Observer = new List<ItemObserver>();
 
-       
             ItemPurchaseUI.shop = this;
 
         }
@@ -101,5 +97,4 @@ namespace menu {
         }
     }
 }
-
 

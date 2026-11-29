@@ -36,9 +36,6 @@ public class Character_action
         else if (ActionPowers.Count!=0) {
             return;
         }
-        
-       
-
 
         foreach (ActionClass ac in ActionDesc)
         {
@@ -48,29 +45,17 @@ public class Character_action
                 Actiondurations.Add(ac.getEffectPower(skillLV));
         }
 
-
-       
     }
-
-
 
     public int skillLV;
     
     public int SkillUpgrradefee { get {return 1000 + 1000 * (2 * skillLV); } }
 
-
-
     public float init_time;//실행 전 대기 시간
     public string action_name;
 
-
-
     public Team target_team;//player==우리팀,enemy==상대방
     public string action;
-   
-
-
-
 
     public void UpgradeSkill()
     {
@@ -154,8 +139,7 @@ public class Character_action
         }
        
     }//실행
- 
-   
+
 }
 [Serializable]
 public class ActionClass

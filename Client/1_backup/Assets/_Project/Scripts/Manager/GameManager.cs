@@ -214,10 +214,6 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-
-
-
-
     public static GameManager instance;
     private void Awake()
     {
@@ -232,8 +228,6 @@ public class GameManager : MonoBehaviour
         //GamePlayCache= FIleIOManager.LoadGameplayCache();
         GamePlayCache = new GamePlayCache() { BasciGamePlayTutorialComplete1 = true ,BasciGamePlayTutorialComplete2=true,CharacterSortOption1=0,CharacterSortOption2=0};
         error.gameObject.SetActive(false);
-      
-
 
         Account = null;
 
@@ -332,7 +326,6 @@ public class GameManager : MonoBehaviour
             yield break;
         }
 
-
         OnError = false;
         ActiveLoadingImg();
         yield return new WaitForSeconds(0.2f);
@@ -348,9 +341,6 @@ public class GameManager : MonoBehaviour
       //  instance.Account.initializelist();
 
         DeactiveLoadingImg();
-
-
-
 
     }
     public IEnumerator ConnectAccountCorutine(string uid)//계정 연결 시도
@@ -396,7 +386,6 @@ public class GameManager : MonoBehaviour
         Account.MaxStamina = 999;
         Account.Stamina = 999;
         Account.SetMoney(999999);
-   
 
         // 4. 로컬 캐시 갱신 후 화면 전환
         FIleIOManager.MakeConnectionCache(Account);
@@ -460,15 +449,12 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
-     
-       
-       
+
         return new Tuple<float, int>(timer, stamina);
        
     }
 
     #endregion
-
 
     #endregion
     private void FixedUpdate()

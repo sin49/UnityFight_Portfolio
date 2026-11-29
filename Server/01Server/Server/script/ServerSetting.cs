@@ -63,7 +63,6 @@ namespace Server.script
             }
         }
 
-
         //1번 설정
         sqlSetting _sqlSetting;
         public sqlSetting sqlSetting

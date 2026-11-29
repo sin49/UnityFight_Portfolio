@@ -84,7 +84,6 @@ namespace menu
                     UpdateInfo();
                     this.gameObject.SetActive(true);
 
-
                 });
                 LoadManager.instance.DataLoadExecute();
             }

@@ -65,7 +65,6 @@ public class CharacterGradeUpgradeUI : MonoBehaviour
 
     public Button UpgButton;
 
-
     public void ActiveGradeUpgUI(CharacterUpgradeUI upgui)
     {
 
@@ -83,7 +82,6 @@ public class CharacterGradeUpgradeUI : MonoBehaviour
         PData = d;
         Cinfo = info;
         iconUI.setItem("I05");
-           
 
         UpdateCurrentData();
     }

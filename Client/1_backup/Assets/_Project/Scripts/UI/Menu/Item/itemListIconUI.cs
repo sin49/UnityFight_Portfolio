@@ -7,7 +7,6 @@ namespace menu
 {
     public class itemListIconUI : ItemIconUI
     {
-       
 
         public virtual void set_Data(item d, Transform t)
         {
@@ -21,7 +20,6 @@ namespace menu
             });
       
         }
-        
-      
+
     }
 }

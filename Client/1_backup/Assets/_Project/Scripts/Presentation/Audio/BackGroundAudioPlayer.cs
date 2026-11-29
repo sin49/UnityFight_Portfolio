@@ -28,7 +28,6 @@ public class BackGroundAudioPlayer : Audio_Player
     public float stageBackGroundVolume;
     public AudioClip stageBGAudioClip;
 
-
     public static BackGroundAudioPlayer instance;
     protected override void Awake()
     {
@@ -46,8 +45,7 @@ public class BackGroundAudioPlayer : Audio_Player
         base.Play(clip,Loop_Time,LoopLength,true);
 
     }
- 
-   
+
     public void PlayTitleBG()
     {
         Play(TitleBGAudioClip,TitleLoop_Time,TitleBackGroundVolume,TitleLoopLength);

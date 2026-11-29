@@ -10,8 +10,6 @@ namespace menu
         item i;
         LVUpgradePanel upgradepanel;
 
-
-
         public Button ItemImageButton;
 
         //public void ButtonInput()
@@ -20,7 +18,6 @@ namespace menu
         //}
 
         int Expgain;
-      
 
         bool onclick;
 

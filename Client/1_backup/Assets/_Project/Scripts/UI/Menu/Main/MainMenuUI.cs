@@ -8,9 +8,6 @@ namespace menu
     public class MainMenuUI : MonoBehaviour
     {
 
-
-
-
         public Transform Character_Standing;
         public float CharacterRotateSpeed = 0;
         public void MakeStarCharacterModeling(GameObject Character)
@@ -31,9 +28,6 @@ namespace menu
 
         //}
 
-
-
-
         public TextMeshProUGUI AccountNameText;
         public TextMeshProUGUI PlvText;
         public TextMeshProUGUI Stamina;
@@ -44,16 +38,11 @@ namespace menu
         public Image ExpSlider;
         public TextMeshProUGUI Exp;
 
-      
         private void Awake()
         {
 
-
-
-            
             if (GameManager.instance.Account.StarCharacterModel != null)
                 MakeStarCharacterModeling(GameManager.instance.Account.StarCharacterModel) ;
-          
 
         }
         private void Start()
@@ -64,7 +53,6 @@ namespace menu
         {
             StaminaSlider.fillAmount = GameManager.instance.Account.Stamina / GameManager.instance.Account.MaxStamina;
 
-
             ExpSlider.fillAmount = GameManager.instance.Account.Exp / GameManager.instance.Account.Max_Exp;
 
             AccountNameText.text = GameManager.instance.Account.username;
@@ -73,7 +61,6 @@ namespace menu
 
             UID.text ="UID:" +GameManager.instance.Account.uid;
             //Exp.text = GameManager.instance.Account.Exp.ToString() + "/" + GameManager.instance.Account.Max_Exp.ToString();
-
 
         }
 

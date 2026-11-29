@@ -16,7 +16,6 @@ public class UIAudioPlayer : Audio_Player
     public float Click2AudioClipLength ;
     public float Click2Volume;
 
-
     public static UIAudioPlayer instance;
     protected override void Awake()
     {

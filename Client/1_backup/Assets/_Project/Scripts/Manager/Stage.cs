@@ -4,14 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-
 public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 {
-
-
-
-
-
 
     public GameObject PullingChrObjList;
     public Stack<GameCharacter> PullingChrList = new Stack<GameCharacter>();
@@ -63,8 +57,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         WinCanvas.transform.parent.gameObject.SetActive(false);
         LoseCanvas.SetActive(false);
     }
-
-
 
     #region UI
     //icon
@@ -130,7 +122,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         return obj.GetComponent<Damage_font>();
     }
     #endregion
-
 
     #region 스테이지 진행
     public float left_time;
@@ -211,7 +202,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         this.Enemies = charcters;
         this.info = info;
 
-
         initializeStage();
         StartCoroutine(StageStarter());
     }
@@ -222,8 +212,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         current_round_number = 1;
         Pause_Canvas.gameObject.SetActive(true);
         initailizeField();
-        
-        
+
         set_CenterPoint_viewport();
 
     }
@@ -416,17 +405,8 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
                 }
             }
 
-
-
-
             WinCanvas.transform.parent.gameObject.SetActive(true);
         }));
-
-
-     
-            
-
-       
 
     }
     #endregion
@@ -434,14 +414,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     #region 이펙트 관리
 
     #endregion
-
-
-
-
-
-
-
-
 
     #region 캐릭터 생성
 
@@ -452,15 +424,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
  
      List<GameObject> Players;
 
-
     public List<GameCharacter> EnemyCreated = new List<GameCharacter>();
 
     public List<GameCharacter> PlayerCreated = new List<GameCharacter>();
 
-
     bool create_player()
     {
-        
 
         for (int n = 0; n < Players.Count; n++)
         {
@@ -560,8 +529,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             //current_Field.gameObject.SetActive(false);
             //current_Field = null;
             current_Field = Instantiate( Terrain);
-            
-          
+
             current_Field.gameObject.SetActive(true);
         }
              
@@ -604,18 +572,9 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             Field_pulling.Add(NewField);
             return NewField;
         }
-    
 
         #endregion
 
-
-
-     
-
-
-
-    
-   
     #region 옵저빙
     public void update_information(int a, GameCharacter character)
     {
@@ -633,7 +592,6 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
                 break;
             case Team.Enemy:
                 EnemyCreated.Remove(character);
-             
 
                 break;
         }
@@ -714,6 +672,5 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         }
     }
     #endregion
-
 
 }

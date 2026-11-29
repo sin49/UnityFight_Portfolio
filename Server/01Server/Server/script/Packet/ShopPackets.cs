@@ -30,8 +30,6 @@ public class C_RequestShopList : IPacket
         ArraySegment<byte> segment = SendBufferHelper.Open(4096);
       ushort count = 2;
 
-
-
         Array.Copy(BitConverter.GetBytes(Protocol), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
 

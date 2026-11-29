@@ -40,8 +40,7 @@ public class GameClearCharacterIcon : CharacterIconUI
         ExpSlider.value = PastExp;
         portrait.sprite = data.charactersprite;
     }
-  
-   
+
    public IEnumerator ExpUpdate()
     {
         Debug.Log("Expupdate...");
@@ -56,7 +55,6 @@ public class GameClearCharacterIcon : CharacterIconUI
             Speed = 1;
         while (true)
         {
-           
 
             PastExp+= Time.deltaTime * Speed;
            

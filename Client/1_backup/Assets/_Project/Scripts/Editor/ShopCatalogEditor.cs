@@ -122,7 +122,6 @@ public class ShopCatalogEditor:Editor
 
                         EditorGUILayout.PropertyField(itemproperty.FindPropertyRelative("price"), new GUIContent("가격"));
 
-
                         EditorGUILayout.LabelField("\n");
                 }
                 EditorGUILayout.LabelField("\n");

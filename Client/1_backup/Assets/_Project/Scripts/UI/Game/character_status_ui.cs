@@ -20,5 +20,4 @@ public class character_status_ui : MonoBehaviour, Character_observer
         }
     }
 
-   
 }

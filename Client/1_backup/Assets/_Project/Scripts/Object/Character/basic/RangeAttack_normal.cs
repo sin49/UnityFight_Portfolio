@@ -19,8 +19,6 @@ public class RangeAttack_normal : attack_basic
         base.attack_by_type(ATK, obj_list);
     }
 
-  
-
     void create_bullet(GameCharacter Target,int Damage)
     {
         if (bullet == null)

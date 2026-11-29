@@ -158,17 +158,12 @@ namespace menu
 
                     characterskilliconlist[i + 1].gameObject.SetActive(true);
 
-
                 }
                 for (int i = 2; i > info.skills.Length; i--)
                 {
                     characterskilliconlist[i].gameObject.SetActive(false);
                     characterskilliconlist[i].skill = null;
                 }
-               
-
-
-
 
             }
             else
@@ -210,7 +205,6 @@ namespace menu
                         characterskilliconlist[i + 1].set_skill(info.skills[i], this);
                         characterskillupgradeiconlist[i + 1].set_skill(info.skills[i]);
                         characterskilliconlist[i + 1].gameObject.SetActive(true);
-
 
                     }
                     for (int i = 2; i > info.skills.Length; i--)

@@ -5,8 +5,6 @@ using UnityEngine.UI;
 using UnityEngine.Audio;
 using TMPro;
 using DataExecute;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine.SceneManagement;
 
 public class SettingData{
@@ -48,8 +46,7 @@ public class SettingUI : MonoBehaviour
             }
             GameManager.instance._settingdata.BGMVolume = (int)f;
                 GameManager.instance.ReWriteSetting("Sound", "BackGround", ((int)f).ToString());
-            
-           
+
         });
 
         SEAudioSlider.SetSliderVauleChangeInput((f) => {
@@ -65,8 +62,6 @@ public class SettingUI : MonoBehaviour
             GameManager.instance.ReWriteSetting("Sound", "SoundEffect", ((int)f).ToString());
         });
     }
-
-   
 
     private void Awake()
     {

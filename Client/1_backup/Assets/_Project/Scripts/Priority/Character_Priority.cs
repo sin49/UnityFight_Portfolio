@@ -12,7 +12,6 @@ namespace PrioritySystem
         public List<GameCharacter> Target = new List<GameCharacter>();
         protected List<Priority_Member> gc = new List<Priority_Member>();
 
-       
         public List<GameCharacter> get_Characters(Priority p, PrioritySort m, int MemberNumber, GameCharacter obj, Team t,AttackType type,float attacksize)
         {
             if (p == Priority.self)
@@ -60,7 +59,6 @@ namespace PrioritySystem
             if (gc.Count == 0)
                 return null;
             gc.Sort();
-           
 
             return gc[0].Character;
 
@@ -91,8 +89,6 @@ namespace PrioritySystem
         {
             if (type == AttackType.single)
                 return tmp;
-
-
 
             List<GameCharacter> value=new List<GameCharacter>();
 

@@ -35,7 +35,6 @@ public class DoubleButtonHandlerUI : MonoBehaviour
         {
             MinusButton.interactable = false;
         }
-       
 
     }
     protected virtual void Awake()

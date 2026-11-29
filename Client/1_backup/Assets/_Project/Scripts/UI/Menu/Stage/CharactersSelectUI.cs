@@ -5,20 +5,17 @@ using TMPro;
 using DataExecute;
 using UnityEngine.UI;
 using System.Linq;
-using Unity.VisualScripting;
 using NUnit.Framework;
 
 namespace menu
 {
     public class CharactersSelectUI : CharacterSortListUIHandler
     {
-        
 
         public CharacterSelectIconUI characterListIcon;
 
         StageData selectStage;
         StageInformation info;
-
 
         public void ActiveSelectUI(StageData d,StageInformation info)
         {
@@ -34,8 +31,6 @@ namespace menu
         public TextMeshProUGUI staginfoText;
 
         public SelectedCharacterIconUI[] SelectedPlayerUI = new SelectedCharacterIconUI[5];
-  
-
 
       public  CharacterSelectIconUI[] selectedplayerbuttons = new CharacterSelectIconUI[5];
         public void selectPlayer(PlayerData d, CharacterSelectIconUI ui)
@@ -44,7 +39,6 @@ namespace menu
             if (SelectedPlayerUI[4].Data!=null)
                 return;
 
-           
             CharacterSelectIconUI buttontrasform= ui;
             for (int i = 0; i < 5; i++)
             {
@@ -91,7 +85,6 @@ namespace menu
 
         }
 
-        
         private void Awake()
         {
   
@@ -132,8 +125,7 @@ namespace menu
                 }
             }
         }
-     
-      
+
        public Button StartButton;
         
         void StartButtonInput()
@@ -151,9 +143,6 @@ namespace menu
             LoadManager.instance.loadgame(selectStage,info, (PlayerData[])list.Clone());
             
         }
-     
-       
 
-        
     }
 }

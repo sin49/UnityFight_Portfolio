@@ -61,8 +61,7 @@ namespace menu
             StageSelectContent.GetComponent<RectTransform>().sizeDelta = new Vector2(StageSelectContent.GetComponent<RectTransform>().sizeDelta.x, 1600 + (300 * (StageSelectContent.transform.childCount - 5))
                 );
         }
-      
-    
+
         public void getProgressText()
         {
             int sum = 0;

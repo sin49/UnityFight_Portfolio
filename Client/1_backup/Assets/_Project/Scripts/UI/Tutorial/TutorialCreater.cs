@@ -39,10 +39,7 @@ public class TutorialCreater : MonoBehaviour
     //            Instantiate(Tutorial.gameObject);
     //        }
     //    }
-         
-         
-    //}
-    
 
-   
+    //}
+
 }

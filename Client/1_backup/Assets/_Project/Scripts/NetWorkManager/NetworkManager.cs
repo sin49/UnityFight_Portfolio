@@ -84,10 +84,8 @@ namespace network
 
     }
 
-
     public class UnityNetWorkHandler
     {
-
 
         NetworkManager network;
         public UnityNetWorkHandler(NetworkManager n)
@@ -115,7 +113,6 @@ namespace network
 
             c.BundleVersionList = bundleList;
 
-
             float timer = 0;
             network.Send(c.Write());
 
@@ -124,8 +121,7 @@ namespace network
                 if (GameManager.instance.ServerMessage == "Application Version Check Complete"||
                     GameManager.instance.ServerMessage == "Asset Download Need")
                 {
-                  
-                   
+
                     yield break;
                 }
                 else
@@ -142,7 +138,6 @@ namespace network
                 }
             }
         }
-
 
         public void DisConnectServer()
         {

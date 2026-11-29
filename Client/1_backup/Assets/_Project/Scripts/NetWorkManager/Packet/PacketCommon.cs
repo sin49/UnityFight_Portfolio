@@ -78,7 +78,6 @@ public class S_ErrorPacket : IPacket
     public ushort Read(ArraySegment<byte> segment, ushort count = 4)
     {
 
-
         ushort ErrorLen = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);
         this.Error = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, ErrorLen);
@@ -90,8 +89,6 @@ public class S_ErrorPacket : IPacket
     {
         ArraySegment<byte> segment = SendBufferHelper.Open(4096);
         ushort count = 2;
-
-
 
         Array.Copy(BitConverter.GetBytes(Protocol), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);

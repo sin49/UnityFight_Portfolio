@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-
-
 [Serializable]
 public class ShopItem : item
 {
@@ -43,7 +41,6 @@ public class ShopItem : item
         count += sizeof(ushort);
         this.itemid = Encoding.Unicode.GetString(segment.Array, segment.Offset + count, IDLen);
         count += IDLen;
-
 
         Amount = BitConverter.ToUInt16(segment.Array, segment.Offset + count);
         count += sizeof(ushort);

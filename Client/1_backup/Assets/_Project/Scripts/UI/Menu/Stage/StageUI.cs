@@ -12,9 +12,6 @@ namespace menu
         public GameObject CharacterSelectUI;
         public stageinfoUI infoui;
 
-      
-
- 
         public void StageSelectButtoninput(StageData d)
         {
 
@@ -46,11 +43,7 @@ namespace menu
         {
             Menu.instance.ActiveUI(UI);
 
-           
-
         }
-        
 
-      
     }
 }

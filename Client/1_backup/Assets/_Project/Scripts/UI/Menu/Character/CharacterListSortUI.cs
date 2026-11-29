@@ -8,7 +8,6 @@ using UnityEngine.UI;
 namespace menu
 {
 
-
     public class CharacterListSortUI : MonoBehaviour
     {
         [Header("정렬 기준")]
@@ -22,25 +21,9 @@ namespace menu
         public Button OkButton;
         public Button CancelButton;
 
-
         charactersortoption1 sortoption1;
         charactersortoption2 sortoption2;
         CharacterSortListUIHandler parentsui;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-       
 
         public void ActiveCharacterListSortUI(CharacterSortListUIHandler ui)
         {

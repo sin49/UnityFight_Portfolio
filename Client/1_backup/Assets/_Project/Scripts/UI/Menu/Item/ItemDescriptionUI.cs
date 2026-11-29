@@ -26,5 +26,4 @@ public class ItemDescriptionUI : MonoBehaviour
         }
     }
 
-  
 }

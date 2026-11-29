@@ -186,8 +186,6 @@ namespace Server.script
         #endregion
     }
 
-
-
     //public class SqlTask
     //{
 
@@ -295,9 +293,6 @@ namespace Server.script
     //        DataSet dataSet = new DataSet();
 
     //        adapter.Fill(dataSet);
-
-
-
 
     //        foreach (DataRow r in dataSet.Tables[0].Rows)
     //        {

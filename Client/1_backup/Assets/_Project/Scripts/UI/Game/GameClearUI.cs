@@ -47,7 +47,6 @@ public class GameClearUI : MonoBehaviour
     IEnumerator ClearEffectCorutine()
     {
         int tmp = 0;
-   
 
         for (int n = 0; n < itemiconUI.Count; n++)
         {

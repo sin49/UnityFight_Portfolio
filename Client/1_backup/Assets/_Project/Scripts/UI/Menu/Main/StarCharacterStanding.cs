@@ -28,7 +28,6 @@ public class StarCharacterStanding : MonoBehaviour
         if (starcharacter.GetComponent<GameCharacter>() != null)
             Destroy(starcharacter.GetComponent<GameCharacter>());
 
-      
         starcharacter.transform.position = ChracterStanding.transform.position;
     }
     private void FixedUpdate()

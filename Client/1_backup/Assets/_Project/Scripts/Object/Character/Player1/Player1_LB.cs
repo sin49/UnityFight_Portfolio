@@ -27,6 +27,5 @@ public class Player1_LB : LimitBurst
     }
 }
 
-
 //일시정지 버튼 때문에 뭔가 하기가 좀 힘듬....
 //내생각에는 LB에는 TIme.timescale사용하면 안됨(걍 행동 고정시키기가 맞음)

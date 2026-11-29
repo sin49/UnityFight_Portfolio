@@ -10,8 +10,7 @@ namespace menu
         public  GameObject selectedshadow;
 
        bool selected;
-      
-       
+
         public override void setData(PlayerData d, Transform t)
         {
             data = d;

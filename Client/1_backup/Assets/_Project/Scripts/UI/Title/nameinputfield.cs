@@ -76,6 +76,4 @@ public class nameinputfield : MonoBehaviour
         GameManager.instance.Account.username = inputField.text;
     }
 
-
-   
 }

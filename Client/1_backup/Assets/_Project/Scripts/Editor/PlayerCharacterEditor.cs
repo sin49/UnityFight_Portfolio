@@ -71,7 +71,6 @@ public class PlayerCharacterEditor: Editor
             c.information.LB.ActionDesc = new List<ActionClass>();
         Characterlock = false;
 
-
     }
     void MakeSkillClassOnGUI(SerializedProperty property)
     {
@@ -113,7 +112,6 @@ public class PlayerCharacterEditor: Editor
         EditorGUILayout.PropertyField(property.FindPropertyRelative("PrioritySort"), new GUIContent("우선순위 목표기준"));
         EditorGUILayout.PropertyField(property.FindPropertyRelative("TargetMemberNumber"), new GUIContent("목표 대상 수"));
 
-      
     }
     public override void OnInspectorGUI()
     {
@@ -201,12 +199,8 @@ public class PlayerCharacterEditor: Editor
 
         EditorGUILayout.LabelField("\n");
 
-
         EditorGUILayout.LabelField("행동", bold);
         EditorGUILayout.LabelField("\n");
-       
-
-
 
             EditorGUILayout.PropertyField(normal.FindPropertyRelative("action"), new GUIContent("함수를 입력(기본 값(attack_basic))"));
 
@@ -239,9 +233,6 @@ public class PlayerCharacterEditor: Editor
                         c.information.normalattack.ActionDesc.Add(new ActionClass());
                     }
 
-                    
-
-
                     for(int n = 0; n < List.arraySize; n++)
                     {
                         EditorGUILayout.LabelField("\n");
@@ -256,7 +247,6 @@ public class PlayerCharacterEditor: Editor
             }
             EditorGUILayout.EndFoldoutHeaderGroup();
             }
-
 
         EditorGUILayout.LabelField("\n");
         EditorGUI.BeginChangeCheck();
@@ -304,9 +294,6 @@ public class PlayerCharacterEditor: Editor
                         {
                             c.information.skills[i].ActionDesc.Add(new ActionClass());
                         }
-                       
-
-
 
                         for (int n = 0; n < List.arraySize; n++)
                         {
@@ -324,7 +311,6 @@ public class PlayerCharacterEditor: Editor
                         //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ATKUpgPer"), new GUIContent("레벨 별 상승 배율(%)"));
                         //skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue = EditorGUILayout.IntSlider(new GUIContent("스킬 레벨"), skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillLV").intValue, 1, 10);
                         //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("target_team"), new GUIContent("목표 팀"));
-
 
                         //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("priority"), new GUIContent("우선순위 정렬기준"));
                         //EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("PrioritySort"), new GUIContent("우선순위 목표기준"));
@@ -367,9 +353,6 @@ public class PlayerCharacterEditor: Editor
                     {
                         c.information.LB.ActionDesc.Add(new ActionClass());
                     }
-
-
-
 
                     for (int n = 0; n < List.arraySize; n++)
                     {
@@ -490,9 +473,7 @@ public class PlayerCharacterEditor: Editor
             }
             string s = PlayerSettings.bundleVersion;
             u.UpdateUserAccountTemplet(d,s);
-           
 
-            
     }
       
         // base.OnInspectorGUI();

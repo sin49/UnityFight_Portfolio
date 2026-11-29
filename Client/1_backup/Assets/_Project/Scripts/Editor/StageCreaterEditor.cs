@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEditor;
 using DataExecute;
 
-
 [CustomEditor(typeof(StageCreater)), CanEditMultipleObjects]
     public class StageCreaterEditor : Editor
     {
@@ -84,8 +83,7 @@ using DataExecute;
             stage.data.spawn = new List<spawnInformation>();
             stage.data.SpawnCharacterList = new List<CharacterData>();
             stage.data.rewardlist = new List<StageReward>();
-        
-            
+
         }
         EditorGUILayout.LabelField("\n");
 
@@ -113,7 +111,6 @@ using DataExecute;
                 var data = CList.GetArrayElementAtIndex(i);
                 EditorGUILayout.LabelField(i + 1 + "번 적");
 
-              
                 EditorGUILayout.PropertyField(data.FindPropertyRelative("id"), new GUIContent("ID"));
                 data.FindPropertyRelative("id").stringValue = CharacterContentMapping.Canonicalize(data.FindPropertyRelative("id").stringValue);
                 CharacterInformation obj = null;
@@ -151,7 +148,6 @@ using DataExecute;
 
                 EditorGUILayout.LabelField("\n");
 
-
             }
 
             EditorGUILayout.LabelField("\n");
@@ -173,11 +169,9 @@ using DataExecute;
                 var spawndata = spawn.GetArrayElementAtIndex(i);
                 EditorGUILayout.LabelField(i + 1 + "번 생성 정보");
 
- 
                 EditorGUILayout.LabelField( stage.data.SpawnCharacterList[spawndata.FindPropertyRelative("index").intValue].id);
                 EditorGUILayout.PropertyField(spawndata.FindPropertyRelative("number"), new GUIContent("생성 수"));
                 spawndata.FindPropertyRelative("round").intValue=EditorGUILayout.IntSlider("등장 라운드",spawndata.FindPropertyRelative("round").intValue, 1, stage.data.waveNumber);
-
 
                 if (GUILayout.Button("삭제"))
                 {
@@ -244,9 +238,6 @@ using DataExecute;
 
         EditorGUILayout.PropertyField(Terrain, new GUIContent("사용할 테라인 프리팹"));
         EditorGUILayout.LabelField("\n");
-     
-
-
 
         if (GUILayout.Button("맵 데이터 생성"))
             {

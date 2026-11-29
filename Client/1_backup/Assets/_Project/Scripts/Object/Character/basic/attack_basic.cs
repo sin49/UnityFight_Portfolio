@@ -20,12 +20,10 @@ public class attack_basic : iAct
 
             attack_by_type(DMG,_Target_list);
 
-       
     }
     public virtual void Active(int ATK,int LV, ActionClass actionClass,List<GameCharacter> target)
     {
         _Target_list = target;
-
 
         switch (actionClass.ActionDesc)
         {
@@ -56,12 +54,6 @@ public class attack_basic : iAct
                 }
                 break;
         }
-        
-        
-
-
-
-
 
     }
     void DebuffTarget(GameCharacter target, DebuffType t, int figure, float EffectPower)
@@ -81,7 +73,6 @@ public class attack_basic : iAct
             case DebuffType.DamageSuppement:
                 target.GetStatus(new DamageSuppement(target, figure, EffectPower));
                 break;
-            
 
         }
     }
@@ -104,11 +95,9 @@ public class attack_basic : iAct
         }
     }
 
-
     virtual protected void attack_by_type(int ATK, List<GameCharacter>  obj = null)
     {
         _Target_list.Clear();
     }
 
-   
 }

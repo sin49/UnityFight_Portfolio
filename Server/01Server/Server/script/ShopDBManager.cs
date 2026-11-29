@@ -65,8 +65,6 @@ namespace Server.script
             return FilePath;
         }
 
-
-
         static string CreateShopFolder(Shopid n)
         {
             switch (n)
@@ -88,7 +86,6 @@ namespace Server.script
             File.WriteAllText(FilePath, json);
             return cache;
 
-
         }
         public static ShopListCache LoadShopCacheFile(Shopid n, string uid)
         {
@@ -98,10 +95,6 @@ namespace Server.script
 
             if (File.Exists(FilePath))
             {
-
-
-
-
 
                 using (StreamReader r = new StreamReader(FilePath))
                 {
@@ -123,7 +116,6 @@ namespace Server.script
                 return data;
             }
         }
-
 
         static List<ShopItem> LoadShopList(Shopid id)
         {

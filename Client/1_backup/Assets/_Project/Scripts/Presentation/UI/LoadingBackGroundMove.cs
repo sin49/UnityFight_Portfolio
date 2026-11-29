@@ -7,10 +7,8 @@ public class LoadingBackGroundMove : MonoBehaviour
     //방향?
     public float Speed;
 
-
     void Update()
     {
-        
 
         this.transform.Translate(new Vector3(0,Speed* Time.deltaTime, 0));
 

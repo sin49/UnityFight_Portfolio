@@ -14,7 +14,6 @@ public class Tutorial : ScriptMessageBox
 
     int ScriptNumber;
 
-
     private void Awake()
     {
        
@@ -34,7 +33,6 @@ public class Tutorial : ScriptMessageBox
         ScriptNumber = int.Parse(TextScriptReader.SliceTextScript(MessageScript, "Text Length"));
         MessageBoxOutPutComplete = true;
 
-
         ActiveUIFence(0);
     
         StartCoroutine(Tutorial1());
@@ -42,7 +40,6 @@ public class Tutorial : ScriptMessageBox
 
     public RectTransform yellowframe;
 
-    
     public override void MessageBoxOutPutCompleteCheck()
     {
         base.MessageBoxOutPutCompleteCheck();
@@ -98,7 +95,6 @@ public class Tutorial : ScriptMessageBox
                     yield return new WaitUntil(()=>Menu.instance.StageUI.transform.parent.gameObject.activeSelf);
                    
                         UpdateMessageBox();
-             
 
                     break;
                 case 3://main 클릭
@@ -106,8 +102,6 @@ public class Tutorial : ScriptMessageBox
                     ActiveUIFence(2);
                     yield return new WaitUntil(
                         () => Menu.instance.StageUI.MainStageSelectedUI.activeSelf);
-                   
-              
 
                         UpdateMessageBox();
 
@@ -117,10 +111,8 @@ public class Tutorial : ScriptMessageBox
                     ActiveUIFence(3);
                     yield return new WaitUntil(
                         () => Menu.instance.StageUI.infoui.gameObject.activeSelf);
-                
 
                         UpdateMessageBox();
-                    
 
                     break;
                     case 6:
@@ -139,7 +131,6 @@ public class Tutorial : ScriptMessageBox
                     yield return new WaitUntil(
                         () => Menu.instance.StageUI.CharacterSelectUI.activeSelf);
                     selectui = Menu.instance.StageUI.CharacterSelectUI.GetComponent<CharactersSelectUI>();
-                 
 
                         UpdateMessageBox();
 
@@ -152,7 +143,6 @@ public class Tutorial : ScriptMessageBox
                     
                         UpdateMessageBox();
 
-                    
                     break;
                 case 13://시작 버튼
                     activeYeloowframe(6);
@@ -165,8 +155,6 @@ public class Tutorial : ScriptMessageBox
                     yield return new WaitUntil(
                         () => SceneManager.GetActiveScene().name == "Stage");
                     Messagebox.transform.parent.gameObject.SetActive(true);
-
-                  
 
                         UpdateMessageBox();
 
@@ -248,7 +236,6 @@ public class Tutorial : ScriptMessageBox
                         UpdateMessageBox();
                     }
 
-                    
                     break;
                 case 21://스테이지 완료
                     activeYeloowframe(9);
@@ -267,7 +254,6 @@ public class Tutorial : ScriptMessageBox
                     yellowframe.transform.gameObject.SetActive(true);
                     UpdateMessageBox();
 
-                    
                     break;
                 case 22://캐릭터 버튼
                     activeYeloowframe(10);
@@ -276,7 +262,6 @@ public class Tutorial : ScriptMessageBox
                    
                         UpdateMessageBox();
 
-                    
                     break;
 
                 case 23://캐릭터 리스트 첫번째 아이템
@@ -287,7 +272,6 @@ public class Tutorial : ScriptMessageBox
                    
                         UpdateMessageBox();
 
-                    
                     break;
                 case 25://레벨 버튼
                     activeYeloowframe(12);
@@ -305,7 +289,6 @@ public class Tutorial : ScriptMessageBox
                    
                         UpdateMessageBox();
 
-                    
                     break;
                   
                 case 28://메인 버튼
@@ -315,7 +298,6 @@ public class Tutorial : ScriptMessageBox
                    
                         UpdateMessageBox();
 
-                    
                     break;
                 case 29:
                     if (Input.GetMouseButton(0) && !LoadManager.instance.onload/*|| Input.touchCount > 0*/)

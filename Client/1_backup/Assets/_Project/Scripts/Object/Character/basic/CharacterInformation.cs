@@ -22,10 +22,7 @@ public class CharacterInformation
     public int distancenumber;
     public int BaseGrade;
 
-
     public Position position;
-
-
 
     public Character_action normalattack;
 

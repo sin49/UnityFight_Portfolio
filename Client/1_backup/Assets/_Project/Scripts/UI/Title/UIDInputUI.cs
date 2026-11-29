@@ -4,8 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-
-
 public class UIDInputUI : MonoBehaviour
 {
     //UI1
@@ -86,7 +84,6 @@ public class UIDInputUI : MonoBehaviour
         if (checker)
         {
 
-      
             accounttext.text = $"이름:{GameManager.instance.Account.username}\n" +
                 $"LV:{GameManager.instance.Account.accountlv}";
             accountuid = GameManager.instance.Account.uid;

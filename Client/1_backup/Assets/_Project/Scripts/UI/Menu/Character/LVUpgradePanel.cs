@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using Unity.VisualScripting;
 
 namespace menu
 {
@@ -241,9 +240,7 @@ namespace menu
 
                 }
 
-
                 UpdateNextLevelData();
-
 
             }
             if (UpgradeExp > 0)
@@ -265,9 +262,7 @@ namespace menu
             BackButton.onClick.AddListener(BackButtonInput);
             UpgButton.onClick.AddListener(UpgradeButtonInput);
 
-
             //ExpsliderMaxValueList = new List<int>();
-
 
             if (GameManager.instance.Account.get_item("I02") == null)
             {
@@ -298,8 +293,6 @@ namespace menu
             {
                 ExpItems[2].setItem(GameManager.instance.Account.get_item("I04"), 10000, this);
             }
-
-
 
         }
     }

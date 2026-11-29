@@ -4,8 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-
-
 namespace menu
 {
     public class SkillUpgradeUI : MonoBehaviour
@@ -105,7 +103,6 @@ namespace menu
             } while (i != -1);
 
            Skilldescription.text = s;
-           
 
         }
         void updateText()

@@ -3,13 +3,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using Unity.VisualScripting;
 using UnityEngine;
 
-
-
 public class GameCharacter : _GameOBj, Character {
-
 
     protected override void Awake()
     {
@@ -23,13 +19,11 @@ public class GameCharacter : _GameOBj, Character {
 
         if (!checker())
             return;
-  
 
         execute_frame_handler();
 
         //if (is_LB_can_use_anywhere&&Auto_LB)
         //    use_LB();
-
 
             set_target();
         if (chasing_target != null)
@@ -134,7 +128,6 @@ public class GameCharacter : _GameOBj, Character {
         if (grade == 0)
             grade = 1;
 
-
         //Initialized();
     }
     public void GetEffect(ParticleSystem Hitparticle, ParticleSystem Dieparticle)
@@ -143,11 +136,7 @@ public class GameCharacter : _GameOBj, Character {
         DieEffect = Dieparticle;
     }
 
-
     #endregion
-
-
-
 
     #endregion
     #region 초기화
@@ -217,7 +206,6 @@ public class GameCharacter : _GameOBj, Character {
         execute_handler(CancelAction_handler);
         if (is_pulling)
             Stage._stage.AddPullingChrList(this);
-        
 
         rgd.linearVelocity = Vector3.zero;
        
@@ -376,8 +364,6 @@ public class GameCharacter : _GameOBj, Character {
         }
     }
 
- 
-  
     IEnumerator Act(Character_action a)
     {
         on_action = true;
@@ -579,8 +565,6 @@ public class GameCharacter : _GameOBj, Character {
     #region 타게팅 & 이동
     GameCharacter chasing_target;
 
-
-
     float target_distance { get {return 
                 chasing_target == null ? 9999 : (chasing_target.transform.position - transform.position).magnitude; } }
     public bool is_target_on_distance;
@@ -643,13 +627,9 @@ public class GameCharacter : _GameOBj, Character {
                 }
             }
 
-
         }
-       
 
-       
     }
-
 
     void chase_target()
     {
@@ -670,8 +650,6 @@ public class GameCharacter : _GameOBj, Character {
             transform.rotation = Quaternion.identity;
         else
             transform.rotation = new Quaternion(0, 180, 0,0);
-
-       
 
         rgd.linearVelocity = transform.forward * 10 * speed;
 
@@ -723,7 +701,6 @@ public class GameCharacter : _GameOBj, Character {
         C_ani.active_Move_animation();
         transform.rotation = Quaternion.LookRotation(dir);
     }
-
 
     #endregion
     #region 사운드

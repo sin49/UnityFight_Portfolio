@@ -8,7 +8,6 @@ public class accountEditorScript : MonoBehaviour
     
     public TextAsset AccountText;
 
-
     public TextAsset CharacterInfo;
     public string FIlePath;
     public string FileName;

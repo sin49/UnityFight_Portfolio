@@ -19,7 +19,6 @@ public class ErrorMessage : MonoBehaviour
     }
     public void ErrorButtoninput()
     {
-       
 
         GameManager.instance.OnError = false;
         this.gameObject.SetActive(false);

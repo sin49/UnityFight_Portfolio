@@ -7,7 +7,6 @@ using System.IO;
 using System;
 using Newtonsoft.Json;
 
-
 [CustomEditor(typeof(accountEditorScript))]
 public class AccountTempletEditor : Editor
 {
@@ -20,7 +19,6 @@ public class AccountTempletEditor : Editor
         m = new UserDataManager();
         editor = target as accountEditorScript;
         editor.AccountText = null;
-        
 
     }
 
@@ -28,8 +26,6 @@ public class AccountTempletEditor : Editor
     {
 
         serializedObject.Update();
-      
-       
 
             //EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("AccountText"), new GUIContent("계정"));
@@ -58,7 +54,6 @@ public class AccountTempletEditor : Editor
             //    Debug.Log("jsonloaderror?");
             //}
         }
-    
 
         if (account != null)
         {
@@ -73,7 +68,6 @@ public class AccountTempletEditor : Editor
             EditorGUILayout.PropertyField(account.FindPropertyRelative("_Exp"), new GUIContent("경험치"));
             EditorGUILayout.PropertyField(account.FindPropertyRelative("StarChracter"), new GUIContent("대표 캐릭터"));
             EditorGUILayout.LabelField("최근 접속 날짜: " + account.FindPropertyRelative("LastestConnect").stringValue);
-
 
             EditorGUILayout.LabelField("\n");
 
@@ -144,12 +138,10 @@ public class AccountTempletEditor : Editor
                         d.skillLV[n] = 1;
                     }
                     editor.account.Characterlist.Add(d);
-            
-                    
+
                 }
                 editor.CharacterInfo = null;
             }
-
 
             for (int n = 0; n < chrlist.arraySize; n++)
             {
@@ -199,7 +191,6 @@ public class AccountTempletEditor : Editor
                 EditorGUILayout.LabelField("ID: " + item.FindPropertyRelative("ID").stringValue);
                 EditorGUILayout.LabelField("이름: " + item.FindPropertyRelative("name").stringValue);
 
-
                 EditorGUILayout.PropertyField(item.FindPropertyRelative("stagelock"), new GUIContent("잠금상태"));
                 if (GUILayout.Button("스테이지 삭제"))
                 {
@@ -210,7 +201,6 @@ public class AccountTempletEditor : Editor
                 EditorGUILayout.LabelField("\n");
             }
             EditorGUILayout.LabelField("\n");
-
 
             EditorGUILayout.PropertyField(serializedObject.FindProperty("FIlePath"), new GUIContent("저장 경로"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("FileName"), new GUIContent("파일 이름"));
