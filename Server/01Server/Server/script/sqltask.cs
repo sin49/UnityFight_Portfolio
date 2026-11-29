@@ -29,120 +29,119 @@ namespace Server.script
                 finally { conn.Close(); }
             }
         }
+        // 아래 함수들은 2026-11-29 AI 정리: 문자열 이어붙이기 → 매개변수, Open~Close 전체를 _lock 안으로
+        // (계정 함수와 같은 방식. 공유 연결 구조 자체(D1)는 docs/db-review-and-tasks.md 참고)
         public static void DeleteDBsql(string _UId, MySqlConnection conn)
         {
-            if (conn.State != ConnectionState.Open)
-                conn.Open();
-            string s = string.Format("DELETE FROM accountinfojson WHERE iod = \"{0}\";", _UId);
-            MySqlCommand cmd = new MySqlCommand(s, conn);
             lock (_lock)
             {
-                cmd.ExecuteNonQuery();
+                if (conn.State != ConnectionState.Open) conn.Open();
+                try
+                {
+                    using var command = new MySqlCommand("DELETE FROM accountinfojson WHERE uid=@uid;", conn);
+                    command.Parameters.AddWithValue("@uid", _UId);
+                    command.ExecuteNonQuery();
+                }
+                finally { conn.Close(); }
             }
-            conn.Close();
             Console.WriteLine(_UId + "Delete Complete");
-
         }
 
         public static void UpdateDBUID(UserAccountData data, MySqlConnection conn)//insert- on dulicate key update 문
         {
-            if (conn.State != ConnectionState.Open)
-                conn.Open();
-            string json = JsonConvert.SerializeObject(data);
-            string s = string.Format("INSERT into Accountinfojson(uid,accountjson) VALUES(\"{0}\",'{1}')" +
-                "\r\nON DUPLICATE KEY UPDATE accountjson='{1}';", data._uid, json);
-            MySqlCommand mySqlCommand = new MySqlCommand(s, conn);
             lock (_lock)
             {
-                mySqlCommand.ExecuteNonQuery();
+                if (conn.State != ConnectionState.Open) conn.Open();
+                try
+                {
+                    using var command = new MySqlCommand(
+                        "INSERT INTO accountinfojson(uid,accountjson) VALUES(@uid,@json) ON DUPLICATE KEY UPDATE accountjson=@json;", conn);
+                    command.Parameters.AddWithValue("@uid", data._uid);
+                    command.Parameters.AddWithValue("@json", JsonConvert.SerializeObject(data));
+                    command.ExecuteNonQuery();
+                }
+                finally { conn.Close(); }
             }
-            conn.Close();
         }
 
         public static List<ShopItemListforsql> getshopdb(MySqlConnection conn)
         {
-            conn.Open();
-            string s = string.Format("SELECT * FROM dailyshopdb;");
-            MySqlDataAdapter adapter = new MySqlDataAdapter(s, conn);
-
-            DataSet dataSet = new DataSet();
+            var list = new List<ShopItemListforsql>();
             lock (_lock)
             {
-                adapter.Fill(dataSet);
-            }
-            conn.Close();
-            List<ShopItemListforsql> list = new List<ShopItemListforsql>();
-
-            foreach (DataRow r in dataSet.Tables[0].Rows)
-            {
-                ShopItemListforsql obj = new ShopItemListforsql()
+                if (conn.State != ConnectionState.Open) conn.Open();
+                try
                 {
-                    Item = new ShopItem() { Itemid = (string)r["itemid"], NeedItemid = (string)r["needitemID"], Amount = (int)r["Amount"], price = (int)r["price"] },
-                    weight = (SByte)r["weight"]
-                };
-                list.Add(obj);
+                    using var command = new MySqlCommand("SELECT itemid, needitemID, Amount, price, weight FROM dailyshopdb;", conn);
+                    using var reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        list.Add(new ShopItemListforsql()
+                        {
+                            Item = new ShopItem() { Itemid = reader.GetString("itemid"), NeedItemid = reader.GetString("needitemID"), Amount = reader.GetInt32("Amount"), price = reader.GetInt32("price") },
+                            weight = reader.GetSByte("weight")
+                        });
+                    }
+                }
+                finally { conn.Close(); }
             }
-
             return list;
         }
         public static void insertDailyshopplayerdb(string uid, ShopListCache shoplist, MySqlConnection conn)
         {
-            conn.Open();
-
-            var json = JsonConvert.SerializeObject(shoplist);
-            string s = string.Format("INSERT into accountdailyshopdb(UID,ShopListjson) VALUES(\"{0}\",'{1}');", uid, json);
-            MySqlCommand mySqlCommand = new MySqlCommand(s, conn);
             lock (_lock)
             {
-                mySqlCommand.ExecuteNonQuery();
+                if (conn.State != ConnectionState.Open) conn.Open();
+                try
+                {
+                    using var command = new MySqlCommand("INSERT INTO accountdailyshopdb(UID,ShopListjson) VALUES(@uid,@json);", conn);
+                    command.Parameters.AddWithValue("@uid", uid);
+                    command.Parameters.AddWithValue("@json", JsonConvert.SerializeObject(shoplist));
+                    command.ExecuteNonQuery();
+                }
+                finally { conn.Close(); }
             }
-            conn.Close();
-
         }
         public static ShopListCache LoadDailyshopplayerdb(string uid, MySqlConnection conn)
         {
-            conn.Open();
-
-            string s = string.Format("SELECT ShopListjson AS shoplist FROM accountdailyshopdb WHERE uid=\"{0}\";", uid);
-            MySqlDataAdapter myDataAdapter = new MySqlDataAdapter(s, conn);
-            DataSet dataSet = new DataSet();
+            object value;
             lock (_lock)
             {
-                myDataAdapter.Fill(dataSet);
+                if (conn.State != ConnectionState.Open) conn.Open();
+                try
+                {
+                    using var command = new MySqlCommand("SELECT ShopListjson FROM accountdailyshopdb WHERE UID=@uid;", conn);
+                    command.Parameters.AddWithValue("@uid", uid);
+                    value = command.ExecuteScalar();
+                }
+                finally { conn.Close(); }
             }
-            conn.Close();
-
-
-            string shopjson = "";
-            foreach (DataRow r in dataSet.Tables[0].Rows)
-            {
-
-                shopjson = (string)r["shoplist"];
-            }
+            if (value == null || value == DBNull.Value)
+                return null;
             try
             {
-                return JsonConvert.DeserializeObject<ShopListCache>(shopjson);
+                return JsonConvert.DeserializeObject<ShopListCache>((string)value);
             }
-            catch
+            catch (JsonException)
             {
                 return null;
             }
-
-
         }
         public static void updateDailyshopplayerdb(string uid, ShopListCache shoplist, MySqlConnection conn)
         {
-            conn.Open();
-
-            var json = JsonConvert.SerializeObject(shoplist);
-            string s = string.Format("UPDATE accountdailyshopdb SET ShopListjson='{1}; WHERE UID=\"{0}\";", uid, json);
-            MySqlCommand mySqlCommand = new MySqlCommand(s, conn);
             lock (_lock)
             {
-                mySqlCommand.ExecuteNonQuery();
+                if (conn.State != ConnectionState.Open) conn.Open();
+                try
+                {
+                    // 기존 쿼리는 SET ShopListjson='{1}; 로 따옴표가 닫히지 않아 항상 실패했음
+                    using var command = new MySqlCommand("UPDATE accountdailyshopdb SET ShopListjson=@json WHERE UID=@uid;", conn);
+                    command.Parameters.AddWithValue("@uid", uid);
+                    command.Parameters.AddWithValue("@json", JsonConvert.SerializeObject(shoplist));
+                    command.ExecuteNonQuery();
+                }
+                finally { conn.Close(); }
             }
-            conn.Close();
-            //s = string.Format("INSERT into Accountinfojson(uid,accountjson) VALUES(\"{0}\",'{1}');", jsondata._uid, json);
         }
         public static void UpdateDBUID2(UserAccountData data, MySqlConnection conn)//update문
         {
