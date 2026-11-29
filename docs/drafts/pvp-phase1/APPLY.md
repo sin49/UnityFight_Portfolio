@@ -46,7 +46,7 @@ NetworkManager.network.Send(PvpClientHandler.SaveDefense(uid, deck).Write());   
 NetworkManager.network.Send(PvpClientHandler.RequestOpponent(uid).Write());            // 상대 찾기
 NetworkManager.network.Send(PvpClientHandler.ReportResult(uid, oppUid, win).Write()); // 결과 보고
 ```
-(`network` 접근 방식은 기존 `NetworkManager`의 Send 사용처를 따를 것)
+(실제로는 `GameManager`가 가진 `UnityNetWorkHandler`에 보내기 메서드를 추가하는 방식 — `UNITY-A-PATH.md` "보내기는 어디서?" 참고)
 응답은 `PvpClientHandler`의 이벤트로 옴. 클라이언트는 `PacketQueue` → `NetworkManager.Update`(메인 스레드)에서 처리하므로 이벤트에서 UI를 바로 바꿔도 됨.
 `OpponentFound`의 `Deck`(`List<PlayerData>`) → 재설계 STEP 4의 `BattleSetup.EnemyTypes`로.
 
