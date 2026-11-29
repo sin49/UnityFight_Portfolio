@@ -1,0 +1,36 @@
+// [초안] 클라이언트 PvP 응답 처리. 화면(UI)은 이벤트만 구독한다. 2026-11-29 Claude 초안.
+// 클라이언트는 ServerSession이 받은 패킷을 PacketQueue에 넣고 NetworkManager.Update(메인 스레드)에서 처리함
+// → 아래 이벤트도 메인 스레드에서 불리므로 UI·씬을 바로 만져도 됨
+using System;
+using System.Collections.Generic;
+using ServerCore;
+
+public static class PvpClientHandler
+{
+    public static event Action<bool, string> DefenseSaved;                           // (성공, 메시지)
+    public static event Action<S_PvpOpponent> OpponentFound;                         // 상대 덱 → BattleSetup의 적 팀
+    public static event Action<int, int> RecordUpdated;                              // (승, 패)
+
+    public static void S_PvpDefenseSavedHandler(PacketSession session, IPacket packet)
+    {
+        var p = (S_PvpDefenseSaved)packet;
+        DefenseSaved?.Invoke(p.Success, p.Message);
+    }
+
+    public static void S_PvpOpponentHandler(PacketSession session, IPacket packet)
+    {
+        OpponentFound?.Invoke((S_PvpOpponent)packet);
+    }
+
+    public static void S_PvpRecordHandler(PacketSession session, IPacket packet)
+    {
+        var p = (S_PvpRecord)packet;
+        RecordUpdated?.Invoke(p.Win, p.Lose);
+    }
+
+    // 보내기 도우미 (NetworkManager의 기존 Send 경로 사용)
+    public static C_SavePvpDefense SaveDefense(string uid, List<PlayerData> deck) => new C_SavePvpDefense { UID = uid, Deck = deck };
+    public static C_RequestPvpOpponent RequestOpponent(string uid) => new C_RequestPvpOpponent { UID = uid };
+    public static C_ReportPvpResult ReportResult(string uid, string opponentUid, bool win) =>
+        new C_ReportPvpResult { UID = uid, OpponentUID = opponentUid, Win = win };
+}
