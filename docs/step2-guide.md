@@ -169,7 +169,7 @@ public TargetSelector Targets { get; private set; }
 - `EnemyCreated.Remove(character);` (576줄) 옆에 `Roster.Remove(character, Team.Enemy);`
 
 ## 7단계: 타깃을 찾는 두 곳 바꾸기
-### 7-1. `GameCharacter.set_target()` (548줄)
+### 7-1. `GameCharacter.set_target()` (539줄)
 ```csharp
 Team opponent = T == Team.Player ? Team.Enemy : Team.Player;
 chasing_target = Stage._stage.Targets.FindNearest(opponent, transform.position) as GameCharacter;
@@ -233,12 +233,14 @@ public static class BattleLog
 }
 ```
 - `Conditional`은 `BATTLE_LOG`가 정의되지 않으면 **호출 줄 자체를 컴파일에서 지워요.** 인자로 넘긴 `$"..."` 문자열 조립도 같이 사라져요.
-- `Invoke`의 `string n = ...; foreach ... n += ...; Debug.Log(n);` 블록은 반복문이라 `Conditional`로 못 지워요. 블록 전체를 `#if BATTLE_LOG` ... `#endif`로 감싸세요.
-- `Debug.Log("액션 실행 중" + i);` → `BattleLog.Info("액션 실행 중" + i);`
+- (12/1) 11/30 밤 정리에서 게임 코드의 `Debug.Log`는 전부 `DevLog.Log`(에디터·Development Build에서만 찍힘)로 바뀌었어요. 전투 로그는 에디터에서도 끄려는 거라 `BattleLog`는 그대로 필요해요.
+- `Invoke`의 `string n = ...; foreach ... n += ...; DevLog.Log(n);` 블록(127줄)은 반복문이라 `Conditional`로 못 지워요. 블록 전체를 `#if BATTLE_LOG` ... `#endif`로 감싸세요.
+- `DevLog.Log("액션 실행 중" + i);` (132줄) → `BattleLog.Info("액션 실행 중" + i);`
+- `Character_Priority.cs` 27줄의 우선순위 로그는 9단계에서 파일째 지워져요.
 - 로그를 보고 싶을 때: Unity `Project Settings > Player > Scripting Define Symbols`에 `BATTLE_LOG` 추가
 
 ## 9단계: 정리와 확인
-1. `Priority/Character_Priority.cs` 삭제. Unity 안에서 지우면 `.meta`도 같이 지워져요. `Priority/Priority_Member/` 폴더는 **남겨 두세요.** `Legacy/Unused/Character/Distance_priority.cs`가 아직 써서, 지우면 컴파일이 깨져요 (둘 다 지우는 건 괜찮아요)
+1. `Priority/` 폴더 전체 삭제 (`Character_Priority.cs`, `Priority_Member/`, 빈 `LIstSort/`). Unity 안에서 지우면 `.meta`도 같이 지워져요. (12/1) `Priority_Member`를 쓰던 `Legacy/Unused/.../Distance_priority.cs`는 11/30 밤에 지워져서, 이제 `Priority_Member`를 쓰는 곳은 `Character_Priority.cs`뿐이에요
 2. Unity 컴파일 오류 0
 3. Play 확인
    - [ ] 캐릭터가 가장 가까운 적을 쫓아가는지
