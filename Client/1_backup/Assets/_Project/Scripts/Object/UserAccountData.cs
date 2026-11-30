@@ -10,13 +10,8 @@ public class UserAccountData
 {
     public void initializelist()
     {
-        Characterlist = new Dictionary<string, PlayerData>
-        {
-            { "1", new PlayerData() }
-        };
-        Clist = new List<PlayerData> {{new PlayerData() } 
-        
-        };
+        Characterlist = new Dictionary<string, PlayerData>();
+        Clist = new List<PlayerData>();
         Stagelist = new Dictionary<string, StageData>();
         itemlist = new Dictionary<string, item>();
     }
@@ -70,20 +65,20 @@ public class UserAccountData
 
     public void SetMoney(int n)
     {
-        if (itemlist.ContainsKey("I01")) itemlist["I01"].Amount += n;
+        if (itemlist.ContainsKey(ItemId.Money)) itemlist[ItemId.Money].Amount += n;
         else
         {
-            itemlist.Add("I01", new item() { itemid = "I01", Amount = n });
+            itemlist.Add(ItemId.Money, new item() { itemid = ItemId.Money, Amount = n });
 
         }
     }
     public item GetMoney()
     {
-        item money; if (itemlist.TryGetValue("I01", out money)) return money;
+        item money; if (itemlist.TryGetValue(ItemId.Money, out money)) return money;
         else
         {
             SetMoney(0);
-            return itemlist["I01"];
+            return itemlist[ItemId.Money];
         }
     }
 
@@ -104,42 +99,50 @@ public class UserAccountData
     public item get_item(string id)
     {
 
-        id = id.Substring(0, 1).ToUpper() + id.Substring(1);
+        id = ItemId.Canonicalize(id);
         item d = null;
         itemlist.TryGetValue(id, out d);
         return d;
     }
     public void Delete_item(string id)
     {
-        itemlist.Remove(id);
+        itemlist.Remove(ItemId.Canonicalize(id));
     }
     public void Add_item(ItemData d)
     {
 
         if (itemlist == null)
             itemlist = new Dictionary<string, item>();
-        itemlist.Add(d.id,new item() { data = d, itemid = d.id, Amount = 1 });
+        string id = ItemId.Canonicalize(d.id);
+        itemlist.Add(id, new item() { data = d, itemid = id, Amount = 1 });
     }
-    public void set_item(item d)
+    public bool set_item(item d)   // 반영했으면 true, 거부했으면 false
     {
         if (itemlist == null)
             itemlist = new Dictionary<string, item>();
-        d.itemid = d.itemid.Substring(0, 1).ToUpper() + d.itemid.Substring(1);
+        d.itemid = ItemId.Canonicalize(d.itemid);
         if (LoadManager.instance.getitem(d.itemid) == null)
         {
             Debug.Log("비정상적인 데이터 입력을 발견, 입력을 종료합니다.");
-            return;
+            return false;
         }
     
-        if (itemlist.ContainsKey(d.itemid))
+        // 가진 것보다 많이 빼려고 하면 거부 (예전에는 음수 수량이 그대로 남았음)
+        int owned = itemlist.TryGetValue(d.itemid, out item have) ? have.Amount : 0;
+        if (owned + d.Amount < 0)
         {
-            itemlist[d.itemid].Amount += d.Amount;
-            if (itemlist[d.itemid].Amount == 0)
+            Debug.LogWarning($"아이템 부족: {d.itemid} 보유 {owned}, 변경 {d.Amount} → 거부");
+            return false;
+        }
+
+        if (have != null)
+        {
+            have.Amount += d.Amount;
+            if (have.Amount == 0)
                 itemlist.Remove(d.itemid);
         }
-        else
+        else if (d.Amount > 0)
         {
-    
             itemlist.Add(d.itemid, d);
         }
         // foreach 도중 Remove하면 InvalidOperationException → 지울 키를 먼저 모은 뒤 삭제
@@ -155,6 +158,7 @@ public class UserAccountData
             foreach (string key in invalid)
                 itemlist.Remove(key);
         }
+        return true;
     }
     #endregion
     #region characterlist
@@ -405,7 +409,8 @@ public class UserAccountData
         }
         foreach (item kvp in member.Itemlist)
         {
-            itemlist.Add(kvp.itemid,kvp);
+            kvp.itemid = ItemId.Canonicalize(kvp.itemid);
+            itemlist[kvp.itemid] = kvp;
         }
     }
     #endregion

@@ -60,3 +60,17 @@ flowchart LR
 - `ItemData.itemSprite`가 `{"instanceID":0}`으로 저장됨: 의미 없는 값 (스프라이트는 Addressables로 따로 불러옴). `[NonSerialized]`로 빼면 Inspector에서도 사라지므로 보류
 - `Character_action`에 안 쓰는 필드(`AtkPercent`, `ATKUpgPer`, 행동 단위 `priority`/`PrioritySort`/`TargetMemberNumber`)가 같이 저장됨. 실제 대상 규칙은 `ActionDesc[]` 안의 값
 - 파일 이름 대소문자가 섞임 (`p01`, `P02`, `p03`, `P04`). `CharacterContentMapping`이 흡수하고 있어서 동작은 정상. Addressables 주소와 연결돼 있어 이름 변경은 Unity에서 해야 안전
+
+## 11/30 본인 결정 후 처리
+| # | 결정 | 처리 |
+|---|---|---|
+| 템플릿 두 벌 | 클라 템플릿의 **캐릭터·스테이지 목록만** 서버 사본에 복사 | `UserDataManager.SyncServerTemplet`: 에디터에서 템플릿을 저장할 때마다 서버 사본의 두 목록을 갱신. uid·이름·스태미나는 서버 값 유지 (클라 템플릿은 싱글 모드용 999 스태미나). 지금 서버 사본에도 `Main0-0` 스테이지를 넣음 |
+| 아이템 수량 음수 | 거부 | `set_item`이 `bool`을 돌려줌. 부족하면 `false` + 경고. 상점 구매는 값을 치렀을 때만 물건 지급 |
+| 스테이지 병합 | 그대로 | 템플릿 스테이지를 유지하려는 의도 |
+| 가짜 캐릭터 `"1"` | 삭제 | `initializelist()`는 빈 목록만 만듦 |
+| 아이템 id | 정규화 | `Object/ItemId.cs`: `ItemId.Canonicalize`(공백 제거 + 대문자), `ItemId.Money = "I01"`. `UserAccountData`·`LoadManager`의 "첫 글자만 대문자" 처리를 모두 교체 |
+| JSON 줄바꿈 | 지금 정리 | 데이터 JSON 17개 재정렬 (토큰은 그대로, 공백만. 정리 전후를 공백 빼고 비교해 같음을 확인) |
+| `itemSprite` | 파일에서 뺌 | 기존 아이템 JSON 6개에서 삭제, `CreateItemData`도 저장할 때 뺌 |
+| 테스트 지급 | 메인 메뉴 `SetMoney(9999999)` 삭제 | 메인 메뉴를 열 때마다 999만 골드가 쌓이고 온라인이면 서버에 저장됐음. 싱글 모드 시작 지급(`GameManager` 999999)은 시연용이라 유지 |
+
+참고: 스테이지 템플릿 `Main0-0`의 미션 3개가 모두 `mission: 0`(클리어)라서, 미션 판정을 고쳐도 이 스테이지는 항상 별 3개예요. 다른 미션을 보이려면 스테이지 에디터에서 미션 종류를 바꾸세요. 또 템플릿 스테이지 목록에 `Main0-0`만 있어서, `StageClear`의 다음 스테이지 잠금 해제(`get_Stage("Main0-1")`)가 null을 받아 동작하지 않을 수 있어요. Unity에서 2번째 스테이지가 열리는지 확인 필요.

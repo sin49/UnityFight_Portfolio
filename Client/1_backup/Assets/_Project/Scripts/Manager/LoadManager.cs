@@ -38,7 +38,7 @@ public partial class LoadManager : MonoBehaviour
     public ItemData getitem(string s)
     {
 
-        s = s.Substring(0, 1).ToUpper() + s.Substring(1);
+        s = ItemId.Canonicalize(s);
       
         ItemData i;
         if (itemDictionary.TryGetValue(s, out i))
@@ -88,7 +88,7 @@ public partial class LoadManager : MonoBehaviour
         if (itemDictionary == null)
             itemDictionary = new Dictionary<string, ItemData>();
         ItemData data=null;
-        if(itemDictionary.TryGetValue(i.itemid,out data))
+        if(itemDictionary.TryGetValue(ItemId.Canonicalize(i.itemid), out data))
         {
             i.data = data;
         }
@@ -96,7 +96,7 @@ public partial class LoadManager : MonoBehaviour
         {
             PushitemLoadRequest(i.itemid, (data) =>
             {
-                itemDictionary.Add(i.itemid, data);
+                itemDictionary[ItemId.Canonicalize(i.itemid)] = data;
                 i.data = data;
             });
         }
@@ -108,7 +108,7 @@ public partial class LoadManager : MonoBehaviour
         ItemData data = null;
         foreach (item obj in i)
         {
-            if (itemDictionary.TryGetValue(obj.itemid, out data))
+            if (itemDictionary.TryGetValue(ItemId.Canonicalize(obj.itemid), out data))
             {
                 obj.data = data;
             }
@@ -116,7 +116,7 @@ public partial class LoadManager : MonoBehaviour
             {
                 PushitemLoadRequest(obj.itemid, (data) =>
                 {
-                    itemDictionary.Add(obj.itemid, data);
+                    itemDictionary[ItemId.Canonicalize(obj.itemid)] = data;
                     obj.data = data;
                 });
             }

@@ -5,7 +5,7 @@
 >
 > | 단 | 내용 | 시간 | 얻는 것 |
 > |---|---|---|---|
-> | **A (필수)** | `BattleFlow`(Core, 테스트 7개) → `Stage`의 `StagePlaying` 코루틴을 대체 | 1시간 | 시간 초과=승리 버그 수정, 승패 규칙 단위 테스트, HUD 매 프레임 갱신 제거 |
+> | **A (필수)** | `BattleFlow`(Core, 테스트 8개) → `Stage`의 `StagePlaying` 코루틴을 대체 | 1시간 | 시간 초과=승리 버그 수정, 승패 규칙 단위 테스트, HUD 매 프레임 갱신 제거 |
 > | **B (PvP용)** | `BattleSetup` → 전투 입구 3개(`setStage` 2개, `ResetStage`)를 `Begin(setup)` 하나로 | 1시간 | 웨이브당 적 한 종류 버그 수정, PvP가 같은 입구로 시작 |
 > | C (선택) | `Stage`에서 `CharacterSpawner`/`BattleHud` 떼어내기, 테스트 씬 | 1.5시간+ | 시간 남으면. 못 하면 면접에서 "다음 단계"로 설명 |
 >
@@ -29,7 +29,7 @@
 
 # A단: `BattleFlow`
 
-## A-1. `Battle/Core/BattleFlow.cs` 만들기 (테스트 7개)
+## A-1. `Battle/Core/BattleFlow.cs` 만들기 (테스트 8개)
 ```powershell
 dotnet run --project D:\GIthub\UnityFight_Portfolio\tests\BattleCore.Tests\BattleCore.Tests.csproj -- Flow
 ```
@@ -46,6 +46,7 @@ public sealed class BattleFlow
     public float TimeLeft { get; private set; }
     public BattleResult Result { get; private set; }
     public event Action<int> WaveRequested;        // 웨이브 n을 만들어 달라 (1부터)
+    public event Action<int> WaveCleared;          // 마지막이 아닌 웨이브 n을 다 잡음 (다음 웨이브 대기 시작, 한 번만)
     public event Action<int> SecondsLeftChanged;   // 화면에 보이는 정수 초가 바뀔 때만
     public event Action<BattleResult> Ended;       // 딱 한 번
     public void Start();
@@ -75,7 +76,7 @@ public sealed class BattleFlow
    - `return;` (기다리는 동안은 적 0명이어도 아래 검사를 안 함 → 웨이브가 두 번 요청되지 않음)
 6. `enemies == 0`이면:
    - `CurrentWave >= waveCount` → `Finish(Win);`
-   - 아니면 `waitingNextWave = true; intervalLeft = waveInterval;`
+   - 아니면 `waitingNextWave = true; intervalLeft = waveInterval; WaveCleared?.Invoke(CurrentWave);` (대기로 바뀌는 순간 한 번만 → 테스트 `Wave_cleared_fires_once_before_next_wave`)
 
 `Finish(BattleResult r)` (private): `Result = r; Ended?.Invoke(r);`
 
@@ -102,6 +103,7 @@ IEnumerator StageStarter()
     yield return create_player();
     flow = new BattleFlow(info.waveNumber, MaxLeftTime, WaveChangeWaitTIme);   // B단에서 setup 값으로 바뀜
     flow.WaveRequested += OnWaveRequested;
+    flow.WaveCleared += OnWaveCleared;
     flow.SecondsLeftChanged += s => SecondsLeftChanged?.Invoke(s);
     flow.Ended += OnBattleEnded;
     flow.Start();                       // → OnWaveRequested(1)이 바로 불려서 적 생성
@@ -124,16 +126,19 @@ void OnWaveRequested(int wave)
     create_enemy_List(wave);
     create_enemy();
     if (wave > 1)
-    {
-        notifyObserver();
-        RoundText.text = "Round " + wave + "/" + info.waveNumber;
-        RoundText.gameObject.SetActive(true);
         active_enemy();
-    }
+}
+
+void OnWaveCleared(int wave)          // 웨이브를 잡은 즉시 (예전과 같은 시점)
+{
+    current_round_number = wave + 1;
+    notifyObserver();
+    RoundText.text = "Round " + (wave + 1) + "/" + info.waveNumber;
+    RoundText.gameObject.SetActive(true);
 }
 ```
 - 기존 `SpawnEnemyByRound`는 `bool` 함수 두 개를 `yield return`한 것뿐이라 실제로는 바로 실행됐어요. 그래서 그냥 호출해도 같아요. `SpawnEnemyByRound`는 지우세요.
-- **동작 차이 하나**: 기존에는 웨이브를 잡자마자 "Round 2/3" 글자를 띄우고 3.5초 뒤에 적이 나왔어요. 지금은 3.5초 뒤 적이 나올 때 글자가 떠요. 원래처럼 하고 싶으면 `BattleFlow`에 `WaveCleared` 이벤트를 하나 더 만들면 돼요 (테스트 영향 없음).
+- "Round 2/3" 글자는 `WaveCleared`에서 띄워요. 기존처럼 웨이브를 잡자마자 글자가 뜨고, 3.5초 뒤 `WaveRequested`로 적이 나와요 (11/30 결정).
 
 매 프레임 (`Update` 추가):
 ```csharp
@@ -180,7 +185,7 @@ public class LeftTimeText : MonoBehaviour
 - `{1:00}`이 두 자리 맞춤이라 기존 `/10`, `%10` 계산이 필요 없어요.
 
 ## A-4. 확인
-- [ ] 테스트 `-- Flow` 7/7
+- [ ] 테스트 `-- Flow` 8/8
 - [ ] Play: 웨이브 넘어감, 승리 화면, 패배 화면 (디버그 메뉴 `allPlayerKill`/`allEnemyKill`로 빨리 확인 가능)
 - [ ] 시간 초과 → **패배 화면** (확인하려면 `MaxLeftTime`을 잠깐 10으로)
 - [ ] 남은 시간 표시가 1초마다 바뀌는지

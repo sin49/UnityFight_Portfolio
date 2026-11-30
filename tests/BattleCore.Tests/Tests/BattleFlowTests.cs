@@ -51,6 +51,27 @@ public static class BattleFlowTests
         Assert.Equal(1, e.Count, "ended once");
     }
 
+    [Test] public static void Wave_cleared_fires_once_before_next_wave()   // 11/30: "Round n" text at clear time
+    {
+        var f = new BattleFlow(3, 60f, 3.5f);
+        var cleared = new List<int>(); var requested = new List<int>(); var ended = new List<BattleResult>();
+        f.WaveCleared += cleared.Add; f.WaveRequested += requested.Add; f.Ended += ended.Add;
+        f.Start(); Run(f, 1f, 3, 4);
+        Run(f, 1f, 3, 0);
+        Assert.Equal("1", string.Join(",", cleared), "wave 1 cleared once, right away");
+        Assert.Equal("1", string.Join(",", requested), "wave 2 not yet requested");
+        Run(f, 2f, 3, 0);                       // still waiting (3s < 3.5s)
+        Assert.Equal("1", string.Join(",", cleared), "no repeat while waiting");
+        Run(f, 0.6f, 3, 2);                     // interval ends, wave 2 spawned (2 enemies)
+        Assert.Equal("1,2", string.Join(",", requested), "wave 2 requested after interval");
+        Run(f, 1f, 3, 0);                       // wave 2 cleared
+        Run(f, 4f, 3, 2);                       // wave 3 spawned
+        Run(f, 1f, 3, 0);                       // last wave cleared
+        Assert.Equal("1,2,3", string.Join(",", requested), "three waves requested");
+        Assert.Equal("1,2", string.Join(",", cleared), "last wave does not fire WaveCleared");
+        Assert.Equal("Win", string.Join(",", ended), "last wave -> Win");
+    }
+
     [Test] public static void Time_over_is_not_a_win()
     {
         var (f, _, e, _) = Make(time: 2f);

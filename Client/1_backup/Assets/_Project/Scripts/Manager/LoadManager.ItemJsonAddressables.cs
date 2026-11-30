@@ -129,7 +129,7 @@ public partial class LoadManager
                 yield break;
             }
             yield return StartCoroutine(LoadItemSpriteAddressableAsync(item.id, sprite => item.itemSprite = sprite));
-            itemDictionary.Add(item.id, item);
+            itemDictionary[ItemId.Canonicalize(item.id)] = item;
             Loadingprogress = processingcount;
         }
     }

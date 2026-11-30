@@ -55,9 +55,9 @@ namespace menu
                Amount, () =>
                 {
 
-                        GameManager.instance.Account.set_item(new item() { itemid = i.Needitemid, Amount = -(Price * count) });
-
-                        GameManager.instance.Account.set_item(new item() { itemid = i.itemid, data = LoadManager.instance.getitem(i.itemid), Amount = count });
+                        // 값을 치렀을 때만 물건을 줌 (재화가 부족하면 set_item이 거부하고 false)
+                        if (GameManager.instance.Account.set_item(new item() { itemid = i.Needitemid, Amount = -(Price * count) }))
+                            GameManager.instance.Account.set_item(new item() { itemid = i.itemid, data = LoadManager.instance.getitem(i.itemid), Amount = count });
 
                 }, () =>
                 {

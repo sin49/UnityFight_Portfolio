@@ -54,6 +54,8 @@ namespace DataExecute
         public void CreateItemData(ItemData d)
         {
             string s = DataTojson(d);
+            // 스프라이트는 Addressables로 따로 불러옴. JsonUtility는 {"instanceID":…}만 남기는데 다음 실행에선 의미 없는 값이라 파일에서 뺌
+            s = System.Text.RegularExpressions.Regex.Replace(s, @",\s*""itemSprite""\s*:\s*\{[^{}]*\}", "");
             string filepath = DB_Directory + "\\item\\" + d.id + ".json";
             if (!Directory.Exists(DB_Directory + "\\item"))
             {
@@ -180,7 +182,26 @@ namespace DataExecute
             else d.Characterlist.Add(Cdata);
 
             createFile(filepath, DataTojson(d));
-         
+            SyncServerTemplet(d);
+        }
+
+        // 서버는 새 계정을 만들 때 자기 사본(Server/01Server/DBprototype/DataTemplet/AccountTemplet.json)을 읽음.
+        // 에디터에서 캐릭터·스테이지를 추가하면 그 두 목록만 서버 사본에 옮김.
+        // uid·이름·스태미나 같은 계정 기본값은 서버 사본 것을 유지 (클라 템플릿은 싱글 모드용 값이 들어 있음).
+        void SyncServerTemplet(UserAccountDataNetworkMember clientTemplet)
+        {
+            string serverPath = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(),
+                "..", "..", "Server", "01Server", "DBprototype", "DataTemplet", "AccountTemplet.json"));
+            if (!File.Exists(serverPath))
+            {
+                Debug.LogWarning("서버 계정 템플릿을 찾지 못해 동기화하지 않음: " + serverPath);
+                return;
+            }
+            var server = JsonToObject<UserAccountDataNetworkMember>(ReadFile(serverPath));
+            server.Characterlist = clientTemplet.Characterlist;
+            server.Stagelist = clientTemplet.Stagelist;
+            createFile(serverPath, DataTojson(server));
+            Debug.Log("서버 계정 템플릿 동기화: " + serverPath);
         }
         public void UpdateUserAccountTemplet( StageData Sdata, string version)
         {
@@ -192,6 +213,7 @@ namespace DataExecute
                 d.Stagelist.Add(Sdata);
 
             createFile(filepath, DataTojson(d));
+            SyncServerTemplet(d);
         }
        
         public UserAccountDataNetworkMember GetAccount()

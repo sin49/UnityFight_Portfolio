@@ -36,10 +36,6 @@ namespace menu
                 MakeStarCharacterModeling(GameManager.instance.Account.StarCharacterModel) ;
 
         }
-        private void Start()
-        {
-            GameManager.instance.Account.SetMoney(9999999);
-        }
         private void FixedUpdate()
         {
             StaminaSlider.fillAmount = GameManager.instance.Account.Stamina / GameManager.instance.Account.MaxStamina;
