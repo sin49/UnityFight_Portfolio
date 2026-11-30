@@ -36,6 +36,13 @@ class PacketManager
         _handler.Add((ushort)PacketID.C_RequestShopList, PacketHandler.C_RequestShopListHandler);
         _makeFunc.Add((ushort)PacketID.C_SaveShop, MakePacket<C_SaveShopPacket>);
         _handler.Add((ushort)PacketID.C_SaveShop, PacketHandler.C_SaveShopHandler);
+        // PvP (2026-11-30, AI 작성 초안 적용: docs/drafts/pvp-phase1)
+        _makeFunc.Add(PvpPacketId.C_SavePvpDefense, MakePacket<C_SavePvpDefense>);
+        _handler.Add(PvpPacketId.C_SavePvpDefense, PvpPacketHandler.C_SavePvpDefenseHandler);
+        _makeFunc.Add(PvpPacketId.C_RequestPvpOpponent, MakePacket<C_RequestPvpOpponent>);
+        _handler.Add(PvpPacketId.C_RequestPvpOpponent, PvpPacketHandler.C_RequestPvpOpponentHandler);
+        _makeFunc.Add(PvpPacketId.C_ReportPvpResult, MakePacket<C_ReportPvpResult>);
+        _handler.Add(PvpPacketId.C_ReportPvpResult, PvpPacketHandler.C_ReportPvpResultHandler);
     }
     public void OnRecvPacket(PacketSession session, ArraySegment<byte> buffer, Action<PacketSession, IPacket> onRecvCallback = null)
     {
