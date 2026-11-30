@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public class GameCharacter : _GameOBj, Character {
+public class GameCharacter : _GameOBj, Character,ITargetable {
 
     protected override void Awake()
     {
@@ -515,6 +515,10 @@ public class GameCharacter : _GameOBj, Character {
     #endregion
     #region 타게팅 & 이동
     GameCharacter chasing_target;
+    public Vector3 Position => transform.position;
+    public bool IsAlive => object_activasion && current_hp > 0;
+    public int CurrentHp => current_hp;
+    public bool Focused => focused;
 
     float target_distance { get {return 
                 chasing_target == null ? 9999 : (chasing_target.transform.position - transform.position).magnitude; } }
@@ -538,6 +542,9 @@ public class GameCharacter : _GameOBj, Character {
    
     void set_target()
     {
+
+     
+
         if (chasing_target != null && (!chasing_target.object_activasion || chasing_target.current_hp <= 0
             ))
             chasing_target = null;
@@ -545,7 +552,9 @@ public class GameCharacter : _GameOBj, Character {
         {
         
             is_target_on_distance = false;
-            if ( (chasing_target = PrioritySystem.Character_Priority.instance.get_Character_by_distance_nearest(T==Team.Player? Team.Enemy:Team.Player,this.transform.position)))
+            Team opponent = T == Team.Player ? Team.Enemy : Team.Player;
+            chasing_target = Stage._stage.Targets.FindNearest(opponent, transform.position) as GameCharacter;
+            if (chasing_target != null)
             {
          
                 Func<bool> func = new Func<bool>(() =>

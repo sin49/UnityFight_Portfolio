@@ -95,12 +95,22 @@ public class Character_action : IBattleAction
     }
    
     iAct act { get; set; }
-   
+   List<GameCharacter>[] targetBuffer;
     public void Invoke(int DMG,GameCharacter c) {
+        
         if (action == null)
         {
             return;
         }
+        if (targetBuffer == null || targetBuffer.Length != ActionDesc.Count)
+        {
+            targetBuffer = new List<GameCharacter>[ActionDesc.Count];
+            for (int i = 0; i < targetBuffer.Length; i++) targetBuffer[i] = new List<GameCharacter>();
+        }
+        for (int i = 0; i < ActionDesc.Count; i++)
+            ActionDesc[i].Target(c, targetBuffer[i]);
+
+
         try
         {
             if (act == null)
@@ -108,28 +118,25 @@ public class Character_action : IBattleAction
                 act = Activator.CreateInstance(Type.GetType(action)) as iAct;
             }
 
-            List<GameCharacter>[] Targets=new List<GameCharacter>[ActionDesc.Count];
-            for(int i = 0; i < Targets.Length; i++)
-            {
-                Targets[i] = ActionDesc[i].Target(c);
-
-            }
+#if BATTLE_LOG
+            // 반복문으로 문자열을 만드는 블록은 [Conditional]로 못 지워서 #if로 감쌈
             string n;
             n = $"{action_name}이 {c.name} 측으로 실행 됨\n" +
                 $"액션 대상:";
-            foreach (List<GameCharacter> targetlist in Targets)
+            foreach (List<GameCharacter> targetlist in targetBuffer)
             {
                 foreach (GameCharacter target in targetlist)
                 {
                     n += target.name + " ";
                 }
             }
-            DevLog.Log(n);
+            BattleLog.Info(n);
+#endif
 
             for (int i = 0; i < ActionDesc.Count; i++)
             {
-                act.Active(DMG, skillLV, ActionDesc[i], Targets[i]);
-                DevLog.Log("액션 실행 중" + i);
+                act.Active(DMG, skillLV, ActionDesc[i], targetBuffer[i]);
+                BattleLog.Info("액션 실행 중" + i);
 
             }
         }
@@ -176,9 +183,30 @@ public class ActionClass
     {
         return (atk*Mathf.RoundToInt(figure + Mathf.Round(figureByMaxLV / 9) * (n - 1)))/100;
     }
-    public List<GameCharacter> Target(GameCharacter c)
+    static readonly List<ITargetable> selectBuffer = new List<ITargetable>();
+    public void Target(GameCharacter c,List<GameCharacter> results)
     {
-     return   PrioritySystem.Character_Priority.instance.get_Characters(
-                priority, PrioritySort, TargetMemberNumber, c, target_team,attacktype,attacksize);
+        results.Clear();
+        if(priority==Priority.self)
+        {
+            results.Add(c);
+                return;
+        }
+
+        Team team = target_team == Team.Player ? c.T : (c.T == Team.Player ?
+            Team.Enemy : Team.Player);
+        var targets = Stage._stage.Targets;
+
+        targets.Select(team, c.transform.position, priority,
+            PrioritySort, TargetMemberNumber, selectBuffer);
+        if (attacktype == AttackType.Circlerange)
+        {
+            int picked = selectBuffer.Count;
+            for (int i = 0; i < picked; i++)
+                targets.AddInRange(team, selectBuffer[i].Position, attacksize, selectBuffer);
+            selectBuffer.RemoveRange(0, picked);
+        }
+        for (int i = 0; i < selectBuffer.Count; i++)
+            results.Add((GameCharacter)selectBuffer[i]);
     }
 }

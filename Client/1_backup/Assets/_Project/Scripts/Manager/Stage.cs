@@ -7,6 +7,9 @@ using TMPro;
 public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 {
 
+    public readonly CharacterRoster roster = new CharacterRoster();
+    public TargetSelector Targets { get; set; }
+
     public GameObject PullingChrObjList;
     public Stack<GameCharacter> PullingChrList = new Stack<GameCharacter>();
     public void AddPullingChrList(GameCharacter character)
@@ -43,7 +46,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     private void Awake()
     {
         _stage = this;
-       
+       Targets = new TargetSelector(roster);
         BackGroundAudioPlayer.instance.PlaystageBG();
         WinCanvas.transform.parent.gameObject.SetActive(false);
         LoseCanvas.SetActive(false);
@@ -422,7 +425,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         for (int n = 0; n < Players.Count; n++)
         {
             GameCharacter chr =Instantiate(Players[n]).GetComponent<GameCharacter>();
-            PlayerCreated.Add(chr);
+            PlayerCreated.Add(chr); roster.Add(chr, Team.Player);
             Player_spawn_point.spawn(chr);
             chr.gameObject.layer = 6;
             chr.T = Team.Player;
@@ -474,7 +477,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             chr.gameObject.layer = 7;
          
             chr.set_pulling();
-            EnemyCreated.Add(chr);
+            EnemyCreated.Add(chr); roster.Add(chr, Team.Enemy);
             Enemy_spawn_point.spawn(chr);
 
             chr.AddObserver(this);
@@ -568,13 +571,14 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         {
             case Team.Player:
                 PlayerCreated.Remove(character);
+                roster.Remove(character, Team.Player);
 
                 PlayerDieCount++;
                
                 break;
             case Team.Enemy:
                 EnemyCreated.Remove(character);
-
+                roster.Remove(character, Team.Enemy);
                 break;
         }
         
