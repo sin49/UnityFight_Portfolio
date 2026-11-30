@@ -113,6 +113,35 @@ public class PlayerCharacterEditor: Editor
         EditorGUILayout.PropertyField(property.FindPropertyRelative("TargetMemberNumber"), new GUIContent("목표 대상 수"));
 
     }
+    // 일반 공격·스킬·필살기가 같이 쓰는 부분: 이름·설명·(타입)·시전 시간·기능 목록 추가/삭제
+    // (11/30: 같은 코드가 세 번 반복돼 있던 것을 하나로. 일반 공격만 "타입" 칸이 없음)
+    void DrawActionBody(SerializedProperty action, Character_action target, bool showType)
+    {
+        EditorGUILayout.PropertyField(action.FindPropertyRelative("skillname"), new GUIContent("이름"));
+        EditorGUILayout.LabelField("설명");
+        SerializedProperty desc = action.FindPropertyRelative("skilldescription");
+        desc.stringValue = EditorGUILayout.TextArea(desc.stringValue, GUILayout.MinHeight(80));
+        if (showType)
+            EditorGUILayout.PropertyField(action.FindPropertyRelative("ActionType"), new GUIContent("타입"));
+        EditorGUILayout.PropertyField(action.FindPropertyRelative("init_time"), new GUIContent("시전 시간"));
+
+        SerializedProperty list = action.FindPropertyRelative("ActionDesc");
+        if (GUILayout.Button("기능 추가"))
+            target.ActionDesc.Add(new ActionClass());
+        for (int n = 0; n < list.arraySize; n++)
+        {
+            EditorGUILayout.LabelField("\n");
+            EditorGUILayout.LabelField($"{n + 1} 번 기능");
+            MakeSkillClassOnGUI(list.GetArrayElementAtIndex(n));
+            if (GUILayout.Button("기능 삭제"))
+            {
+                target.ActionDesc.RemoveAt(n);
+                break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
+            }
+            EditorGUILayout.LabelField("\n");
+        }
+    }
+
     public override void OnInspectorGUI()
     {
       
@@ -222,30 +251,7 @@ public class PlayerCharacterEditor: Editor
             GUILayout.EndHorizontal();
             if (normal_folder)
             {
-                    EditorGUILayout.PropertyField(normal.FindPropertyRelative("skillname"), new GUIContent("이름"));
-                    EditorGUILayout.LabelField("설명");
-                    normal.FindPropertyRelative("skilldescription").stringValue=  EditorGUILayout.TextArea( normal.FindPropertyRelative("skilldescription").stringValue, GUILayout.MinHeight(80));
-
-                    EditorGUILayout.PropertyField(normal.FindPropertyRelative("init_time"), new GUIContent("시전 시간"));
-                    SerializedProperty List = normal.FindPropertyRelative("ActionDesc");
-            
-                if (GUILayout.Button("기능 추가"))
-                    {
-                        c.information.normalattack.ActionDesc.Add(new ActionClass());
-                    }
-
-                    for(int n = 0; n < List.arraySize; n++)
-                    {
-                        EditorGUILayout.LabelField("\n");
-                        EditorGUILayout.LabelField($"{n+1} 번 기능");
-                        MakeSkillClassOnGUI(List.GetArrayElementAtIndex(n));
-                    if (GUILayout.Button("기능 삭제"))
-                    {
-                        c.information.normalattack.ActionDesc.RemoveAt(n);
-                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
-                    }
-                    EditorGUILayout.LabelField("\n");
-                    }
+                    DrawActionBody(normal, c.information.normalattack, false);
             }
             EditorGUILayout.EndFoldoutHeaderGroup();
             }
@@ -284,31 +290,7 @@ public class PlayerCharacterEditor: Editor
                 GUILayout.EndHorizontal();
                 if (skill_folder[i])
                 {
-                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("skillname"), new GUIContent("이름"));
-                        EditorGUILayout.LabelField("설명");
-                        
-                        skill.GetArrayElementAtIndex(i).FindPropertyRelative("skilldescription").stringValue = EditorGUILayout.TextArea(skill.GetArrayElementAtIndex(i).FindPropertyRelative("skilldescription").stringValue, GUILayout.MinHeight(80));
-                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("ActionType"), new GUIContent("타입"));
-                        EditorGUILayout.PropertyField(skill.GetArrayElementAtIndex(i).FindPropertyRelative("init_time"), new GUIContent("시전 시간"));
-
-                        SerializedProperty List = skill.GetArrayElementAtIndex(i).FindPropertyRelative("ActionDesc");
-                        if (GUILayout.Button("기능 추가"))
-                        {
-                            c.information.skills[i].ActionDesc.Add(new ActionClass());
-                        }
-
-                        for (int n = 0; n < List.arraySize; n++)
-                        {
-                            EditorGUILayout.LabelField("\n");
-                            EditorGUILayout.LabelField($"{n + 1} 번 기능");
-                            MakeSkillClassOnGUI(List.GetArrayElementAtIndex(n));
-                            if (GUILayout.Button("기능 삭제"))
-                            {
-                                c.information.skills[i].ActionDesc.RemoveAt(n);
-                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
-                            }
-                            EditorGUILayout.LabelField("\n");
-                        }
+                        DrawActionBody(skill.GetArrayElementAtIndex(i), c.information.skills[i], true);
 
                     }
                 EditorGUILayout.EndFoldoutHeaderGroup();
@@ -337,29 +319,7 @@ public class PlayerCharacterEditor: Editor
                 GUILayout.EndHorizontal();
                 if (lbfolder)
                 {
-                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("skillname"), new GUIContent("이름"));
-                    EditorGUILayout.LabelField("설명");
-                    LB.FindPropertyRelative("skilldescription").stringValue= EditorGUILayout.TextArea(LB.FindPropertyRelative("skilldescription").stringValue, GUILayout.MinHeight(80));
-                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("ActionType"), new GUIContent("타입"));
-                    EditorGUILayout.PropertyField(LB.FindPropertyRelative("init_time"), new GUIContent("시전 시간"));
-                    SerializedProperty List = LB.FindPropertyRelative("ActionDesc");
-                    if (GUILayout.Button("기능 추가"))
-                    {
-                        c.information.LB.ActionDesc.Add(new ActionClass());
-                    }
-
-                    for (int n = 0; n < List.arraySize; n++)
-                    {
-                        EditorGUILayout.LabelField("\n");
-                        EditorGUILayout.LabelField($"{n + 1} 번 기능");
-                        MakeSkillClassOnGUI(List.GetArrayElementAtIndex(n));
-                        if (GUILayout.Button("기능 삭제"))
-                        {
-                            c.information.LB.ActionDesc.RemoveAt(n);
-                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
-                        }
-                        EditorGUILayout.LabelField("\n");
-                    }
+                    DrawActionBody(LB, c.information.LB, true);
 
                 }
                 EditorGUILayout.EndFoldoutHeaderGroup();
