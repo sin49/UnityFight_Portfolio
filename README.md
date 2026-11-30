@@ -97,7 +97,7 @@ Unity 클라이언트 ──TCP──▶ C# 서버 (SocketAsyncEventArgs) ──
 | PvP 왕복 | `python docs\online-recovery\test_pvp_roundtrip.py --storage file` | 방어덱 저장·상대 찾기·전적 (서버 쪽 비동기 PvP) |
 | 성능 비교 | `python tools\measure\compare.py baseline struct-target` | 전투 측정 CSV를 label별로 평균 내서 기준선 대비 표 |
 
-mysql 모드는 실행 전에 `UNITYFIGHT_DB_PASSWORD`를 설정해야 합니다.
+서버와 테스트는 .NET 10 SDK가 필요합니다. mysql 모드는 실행 전에 `UNITYFIGHT_DB_PASSWORD`를 설정해야 합니다.
 
 ## AI 활용 범위
 
@@ -111,3 +111,4 @@ mysql 모드는 실행 전에 `UNITYFIGHT_DB_PASSWORD`를 설정해야 합니다
 - 재설계 가이드·단위 테스트·통합 테스트 작성 (Core 클래스와 `GameCharacter` 연결은 직접 작성)
 - 비동기 PvP 서버·패킷 코드 (`PvpPackets`, `PvpStore`, `PvpPacketHandler`, `PvpClientHandler`)
 - 위 표에서 "수정"으로 표시한 스테이지 미션·보상, 상점·아이템 버그 수정, 에디터 도구·계정 데이터 정리 (본인이 확인 후 요청)
+- 저장소 정리: 서버·테스트 프로젝트 파일 추적, 안 쓰는 Legacy 스크립트 삭제, 개발용 로그(`DevLog`), 서버 .NET 10·패키지 보안 업데이트

@@ -149,3 +149,10 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 - mysql: 계정 왕복 PASS, 동시 접속 40/40, v1·v2 일치 검사 전부 0 (`002` 재동기화 후). 계정 왕복 테스트가 만든 계정을 스스로 지우게 함 (`a9883fa9`)
 - `tools/measure/compare.py` (label별 평균 표, 기준선 B/행동 x2 보정), README 갱신, `docs/submission/` 영상 계획·면접 질문 초안, `docs/account-data-structure.md`
 - 파일 나누기 (동작 그대로, 본인 요청 A 묶음): `UserDataManager` → DataFiles / AccountTemplet / CryptoCache / Settings, `GameManager` → Shop / Popup / Settings / Account, 서버 `PacketHandler` → 버전 / Account / Shop. 원본과 줄 단위로 비교해 감싸는 줄 외 차이 없음. `LoadManager`의 안 쓰는 `loadingGamesceneAsync_T` 72줄 삭제, 캐릭터 에디터의 3번 반복 블록 → `DrawActionBody`. 클라이언트 3종·서버 빌드, Core 23/23, Probe, file·mysql·전송 스모크, PvP mysql 8/8 통과
+
+### 11/30 밤 — 정리 묶음 (Claude, 본인 승인)
+- `44635b35` **저장소에 서버·테스트 프로젝트 파일이 없었음**: Unity용 `*.csproj`/`*.sln` 무시 규칙이 서버·`tests/`까지 덮어서, 클론하면 서버 빌드와 README의 테스트 명령이 안 됐음. 규칙을 `Client/` 아래로 좁히고 `.csproj`·`.sln` 7개 추가, `*.csproj.user`는 무시. MySqlConnector 2.2.7 → 2.6.2 (보안 권고 GHSA-473q-m89c-ghf8)
+- `4f7505cc` `Legacy/Unused` 스크립트 15개 삭제: 코드의 클래스 이름, 씬·프리팹·에셋의 GUID, 리플렉션 경로(`iAct`) 모두 사용 0. `Legacy/Referenced` 3개는 씬에 붙어 있어 유지
+- `a01d45a4` `DevLog.Log` (`[Conditional]`, 에디터·Development Build에서만): 게임 코드의 `Debug.Log` 73곳 교체. 릴리스 빌드에서는 호출과 문자열 이어 붙이기가 같이 빠짐. 경고·오류 로그는 그대로. `ScriptMessageBox`의 깨진 주석 삭제
+- `070accdf` 서버 net7.0(지원 종료) → net10.0, 쓰지 않는 `System.Security.Permissions` 제거. 테스트 스크립트는 SDK 설치 폴더의 .NET 10 참조 팩 사용
+- 확인: 서버 솔루션 빌드 경고 0·오류 0, 클라이언트 3종 오류 0, Core 23/23, Probe ALL PASS, 계정 왕복 file·mysql, 전송 스모크, PvP file·mysql, 동시 접속 mysql, 서버 시작 검사 전부 PASS (테스트 계정 자동 삭제)
