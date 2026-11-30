@@ -132,7 +132,10 @@ public class PlayerData{public int[] skillLV;public int SpecialLV;}
 public static class CharacterContentMapping
 {public static void NormalizeData(object _){}public static string Canonicalize(string s)=>s;}
 public class Stage
-{public static Stage _stage=new();public void AddPullingChrList(GameCharacter c){}public Damage_font pulling_damage_font(Team t)=>new();}
+{public static Stage _stage=new();
+ public readonly CharacterRoster roster=new();public TargetSelector Targets{get;set;}
+ public Stage(){Targets=new TargetSelector(roster);}
+ public void AddPullingChrList(GameCharacter c){}public Damage_font pulling_damage_font(Team t)=>new();}
 public class Damage_font{public void set_font(int n,UnityEngine.Transform t){}}
 public class StatusEffect{public bool invoke()=>true;}
 public class ColorShaderManager
@@ -157,15 +160,6 @@ public class Character_Animation(GameCharacter c,UnityEngine.RuntimeAnimatorCont
 }
 public class Character_Audio_Player:UnityEngine.Component{public void PlayHitClip(Character_action a){}}
 public class Character_Particle_System:UnityEngine.Component{public void CreateHitEffect(UnityEngine.Vector3 p){}public void CreateDieEffect(){}}
-namespace PrioritySystem
-{
-    public class Character_Priority
-    {
-        public static Character_Priority instance=new();public GameCharacter Target;
-        public GameCharacter get_Character_by_distance_nearest(Team t,UnityEngine.Vector3 p)=>Target;
-        public List<GameCharacter> get_Characters(Priority p,PrioritySort s,int n,GameCharacter c,Team t,AttackType a,float f)=>Target==null?[]:[Target];
-    }
-}
 public class ProbeAction:iAct
 {
     public static readonly Dictionary<string,int> Calls=[];public static readonly List<string> Order=[];

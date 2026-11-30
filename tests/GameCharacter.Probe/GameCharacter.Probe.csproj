@@ -21,6 +21,7 @@
     <Compile Include="$(S)interface/Character_observer.cs" Link="Game/Character_observer.cs" />
     <Compile Include="$(S)interface/GameObj.cs" Link="Game/GameObj.cs" />
     <Compile Include="$(S)Battle/Core/**/*.cs" Link="Core/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(S)Battle/BattleLog.cs" Link="Game/BattleLog.cs" />
     <Compile Include="$(S)Development/DevLog.cs" Link="Game/DevLog.cs" />
     <Compile Include="EngineDoubles.cs" />
     <Compile Include="Program.cs" />

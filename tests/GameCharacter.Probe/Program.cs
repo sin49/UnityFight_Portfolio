@@ -47,7 +47,11 @@ static class Program
     static (GameCharacter Actor, GameCharacter Target) Pair(string label, bool animation = false)
     {
         var target = Create(label + "-target", animation); var actor = Create(label, animation);
-        PrioritySystem.Character_Priority.instance.Target = target; return (actor, target);
+        // STEP 2: 대상은 진짜 CharacterRoster/TargetSelector로 찾음. 테스트마다 새 Stage(명단)
+        Stage._stage = new Stage();
+        actor.T = Team.Player; target.T = Team.Enemy;
+        Stage._stage.roster.Add(actor, Team.Player); Stage._stage.roster.Add(target, Team.Enemy);
+        return (actor, target);
     }
     static void Tick(GameCharacter actor, int frames)
     { for (int i = 0; i < frames; i++) { GameObject.Invoke(actor, "FixedUpdate"); actor.TickCoroutines(); } }
@@ -119,11 +123,20 @@ static class Program
         }
         // 7. no target -> no actions, no exception
         {
-            var c = Create("alone"); PrioritySystem.Character_Priority.instance.Target = null;
+            var c = Create("alone"); Stage._stage = new Stage(); c.T = Team.Player; Stage._stage.roster.Add(c, Team.Player);
             int before = ProbeAction.Order.Count;
             Exception error = null;
             try { Tick(c, 100); } catch (Exception e) { error = e; }
             Check(error == null && ProbeAction.Order.Count == before, "no target", error == null ? "idle, no actions" : error.GetType().Name + ": " + error.Message);
+        }
+        // 8. STEP 2: a dead enemy in the roster is skipped, attacks go to the living one
+        {
+            var p = Pair("dead-skip");
+            var dead = Create("dead-skip-dead"); dead.T = Team.Enemy; dead.current_hp = 0;
+            p.Target.transform.position = new(3f, .5f, 0);   // the dead one is nearer, so it would be picked if not filtered
+            Stage._stage.roster.Add(dead, Team.Enemy);
+            Tick(p.Actor, 150);
+            Check(Calls(dead) == 0 && Calls(p.Target) > 0, "dead enemy skipped (TargetSelector)", $"dead = {Calls(dead)}, alive = {Calls(p.Target)}");
         }
         Console.WriteLine(fails == 0 ? "ALL PASS" : $"{fails} check(s) failed");
         Environment.ExitCode = fails == 0 ? 0 : 1;
