@@ -41,7 +41,7 @@ public class UserAccountData
             LVUP = true;
             Exp -= Max_Exp;
             accountlv++;
-            if (MaxStamina > 100)
+            if (MaxStamina < 100)   // 100까지만 증가 (예전 > 100은 시작값 30에서 영원히 안 늘었음)
                 MaxStamina++;
             Stamina += MaxStamina;
             if (Max_Exp < 600)
