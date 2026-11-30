@@ -18,7 +18,7 @@
 | 2 | [`CharacterActionController.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/CharacterActionController.cs) | 행동 순환과 준비 → 실행 → 후딜레이 / 필살기 / 취소를 `Phase` 하나와 `Tick(dt)`로 관리 (코루틴 없음, Unity 없이 테스트) |
 | 3 | [`GameCharacter.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/GameCharacter.cs) `initialize_action`, `FixedUpdate`, `OnActionExecuted` | `actionset`으로 컨트롤러를 만들고 이벤트를 **한 번만** 구독, 매 프레임 `Tick`, 실행 이벤트에서 효과·사운드·파티클·게이지 처리 |
 | 4 | [`Character_action.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/Character_action.cs), [`attack_basic.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/attack_basic.cs) | 행동 데이터 → 대상 선택 → `iAct` 효과(피해·회복·버프/디버프) 실행 |
-| 5 | [`TargetSelector.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/TargetSelector.cs), [`CharacterRoster.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/CharacterRoster.cs) | 대상 선택: 할당 없는 최근접 검색, 정렬 버퍼 재사용, 우선순위 규칙 7종 (게임 연결 진행 중) |
+| 5 | [`TargetSelector.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/TargetSelector.cs), [`CharacterRoster.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/CharacterRoster.cs) | 대상 선택: 할당 없는 최근접 검색, 정렬 버퍼 재사용, 우선순위 규칙 7종. `GameCharacter.set_target`, `ActionClass.Target`이 이걸로 대상을 찾음 |
 
 캐릭터마다 if문을 추가하지 않고, 데이터의 행동 순서와 `iAct` 구현만으로 공격·스킬 조합을 바꿀 수 있게 하는 것이 목표였습니다.
 
@@ -38,7 +38,7 @@
 | 단계 | 내용 | 상태 |
 | :--- | :--- | :--- |
 | STEP 1 | `CharacterActionController`: 상태는 `Phase` 하나, 시간은 `Tick(dt)`로. 이벤트는 생성 때 한 번 구독 → 두 버그가 **구조적으로** 생길 수 없음 | 완료 (테스트 13개 + 실제 `GameCharacter` 통합 확인 12개) |
-| STEP 2 | `CharacterRoster` + `TargetSelector`: 매 행동 리스트 생성·전체 정렬·로그 문자열 → 버퍼 재사용·한 번 훑기 | Core 완료 (테스트 10개), 게임 연결 진행 중 |
+| STEP 2 | `CharacterRoster` + `TargetSelector`: 매 행동 리스트 생성·전체 정렬·로그 문자열 → 버퍼 재사용·한 번 훑기 | 완료 (테스트 10개 + 통합 확인에 "죽은 적 건너뛰기" 추가). Unity Play 확인과 측정은 남음 |
 | STEP 4 | `BattleFlow` + `BattleSetup`: 웨이브·시간·승패를 코루틴에서 분리, 전투 입구를 하나로 (PvP도 같은 입구) | 예정 |
 
 재설계하며 찾은 기존 버그 (데이터가 대부분 기본값만 써서 플레이에서는 드러나지 않았던 것 포함)

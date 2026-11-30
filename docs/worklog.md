@@ -156,3 +156,15 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 - `a01d45a4` `DevLog.Log` (`[Conditional]`, 에디터·Development Build에서만): 게임 코드의 `Debug.Log` 73곳 교체. 릴리스 빌드에서는 호출과 문자열 이어 붙이기가 같이 빠짐. 경고·오류 로그는 그대로. `ScriptMessageBox`의 깨진 주석 삭제
 - `070accdf` 서버 net7.0(지원 종료) → net10.0, 쓰지 않는 `System.Security.Permissions` 제거. 테스트 스크립트는 SDK 설치 폴더의 .NET 10 참조 팩 사용
 - 확인: 서버 솔루션 빌드 경고 0·오류 0, 클라이언트 3종 오류 0, Core 23/23, Probe ALL PASS, 계정 왕복 file·mysql, 전송 스모크, PvP file·mysql, 동시 접속 mysql, 서버 시작 검사 전부 PASS (테스트 계정 자동 삭제)
+
+## 2026-12-01 — STEP 2 게임 연결 (연결: 본인 / 로그·정리·테스트: Claude)
+
+| 커밋 | 내용 |
+|---|---|
+| `STEP 2 wiring` | 본인: `GameCharacter : ITargetable`, `Stage`가 `roster`·`Targets`를 가짐, `set_target` → `FindNearest`, `ActionClass.Target`이 결과 버퍼를 받음, `Invoke`의 대상 버퍼 재사용. 본인이 만든 `BattleLog`를 Claude가 `Battle/Core` 밖(`Battle/BattleLog.cs`)으로 옮김 (Core는 UnityEngine 없이 테스트로 컴파일됨). Claude: 전투 로그 2곳을 `BattleLog`로, 문자열을 만드는 반복문은 `#if BATTLE_LOG`. `Priority/` 폴더 삭제 |
+| `Probe: real ...` | 엔진 대역의 `Stage`가 진짜 `CharacterRoster`/`TargetSelector`를 씀. 새 확인: 더 가까운 죽은 적을 건너뜀 (필터를 빼면 FAIL 나는 것까지 확인) |
+| `.meta` | 11/30에 추가된 스크립트들의 `.meta` 12개 |
+
+- 확인 과정에서 본 것 (본인이 고침): `Invoke`에 옛 `Target(c)` 반복문이 남아 컴파일 오류, `set_target`이 매번 대상을 다시 채워서 사거리 도착 핸들러가 등록되지 않던 문제
+- 확인: 클라이언트 3종 오류 0, Core 23/23, Probe 13/13
+- 남은 것 (본인): Unity Play 확인 (가이드 9단계 체크리스트), 측정 label=`struct-target` 3회
