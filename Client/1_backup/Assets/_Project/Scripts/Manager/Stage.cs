@@ -340,8 +340,8 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
        
         foreach (StageReward reward in info.rewardlist)
         {
-            float rand = Random.Range(0, 1);
-            if (rand < reward.per)
+            float rand = Random.Range(0f, 1f);   // 정수 버전 Range(0, 1)은 항상 0이었음
+            if (reward.per >= 1f || rand < reward.per)   // float Range는 1.0도 나올 수 있어서 100%는 따로
             {
 
                 litemist.Add(reward.item);
@@ -369,7 +369,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             }
             for (int n = 0; n < a.Count; n++)
             {
-                a[n].Clear = true;
+                stagemisionClear(a[n]);   // 조건을 만족할 때만 Clear (이미 깬 미션은 그대로 유지)
                 if (a[n].Clear)
                 {
                     ClearLVText.text += "★";
