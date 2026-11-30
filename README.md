@@ -15,10 +15,10 @@
 | 순서 | 파일 | 내용 |
 | :---: | :--- | :--- |
 | 1 | [`iAct.cs`](./Client/1_backup/Assets/_Project/Scripts/interface/iAct.cs), [`CharacterInformation.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/CharacterInformation.cs) | 효과 실행 인터페이스, 캐릭터별 공격·스킬·필살기와 행동 순서(`actionset`) 데이터 |
-| 2 | [`GameCharacter.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/GameCharacter.cs) `initialize_action`, `action_pop` | `actionset`을 읽어 행동 큐를 만들고, 실행한 행동을 뒤로 돌려 순환 |
-| 3 | 같은 파일 `Character_Act`, `Act` | 준비 시간 → 실행 → 후딜레이를 코루틴으로 처리, 실행 중 상태 관리 |
+| 2 | [`CharacterActionController.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/CharacterActionController.cs) | 행동 순환과 준비 → 실행 → 후딜레이 / 필살기 / 취소를 `Phase` 하나와 `Tick(dt)`로 관리 (코루틴 없음, Unity 없이 테스트) |
+| 3 | [`GameCharacter.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/GameCharacter.cs) `initialize_action`, `FixedUpdate`, `OnActionExecuted` | `actionset`으로 컨트롤러를 만들고 이벤트를 **한 번만** 구독, 매 프레임 `Tick`, 실행 이벤트에서 효과·사운드·파티클·게이지 처리 |
 | 4 | [`Character_action.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/Character_action.cs), [`attack_basic.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/basic/attack_basic.cs) | 행동 데이터 → 대상 선택 → `iAct` 효과(피해·회복·버프/디버프) 실행 |
-| 5 | [`_GameOBj.cs`](./Client/1_backup/Assets/_Project/Scripts/Object/Character/_GameOBj.cs) + `GameCharacter.initialize_handler` / `register_Handler` | 활성화 시 이동·피격·행동·취소·필살기 핸들러(`Action` 리스트) 등록 |
+| 5 | [`TargetSelector.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/TargetSelector.cs), [`CharacterRoster.cs`](./Client/1_backup/Assets/_Project/Scripts/Battle/Core/CharacterRoster.cs) | 대상 선택: 할당 없는 최근접 검색, 정렬 버퍼 재사용, 우선순위 규칙 7종 (게임 연결 진행 중) |
 
 캐릭터마다 if문을 추가하지 않고, 데이터의 행동 순서와 `iAct` 구현만으로 공격·스킬 조합을 바꿀 수 있게 하는 것이 목표였습니다.
 
@@ -31,9 +31,29 @@
 
 두 문제 모두 원본 소스를 그대로 컴파일하는 .NET 테스트에서 재현했고, 수정 후 같은 테스트로 해결을 확인했습니다.
 
+### 재설계: 왜 나눴나 (진행 중)
+
+위 두 버그는 같은 원인에서 나왔습니다. 행동 상태(`on_action`, `init_timer`, 코루틴 참조 등 5개)를 코루틴·람다·초기화 코드 여러 곳에서 따로 바꾸고, 핸들러를 `OnEnable`마다 리스트에 다시 등록하는 구조였습니다. 그래서 하나를 고쳐도 비슷한 버그가 다시 생길 수 있었습니다.
+
+| 단계 | 내용 | 상태 |
+| :--- | :--- | :--- |
+| STEP 1 | `CharacterActionController`: 상태는 `Phase` 하나, 시간은 `Tick(dt)`로. 이벤트는 생성 때 한 번 구독 → 두 버그가 **구조적으로** 생길 수 없음 | 완료 (테스트 13개 + 실제 `GameCharacter` 통합 확인 12개) |
+| STEP 2 | `CharacterRoster` + `TargetSelector`: 매 행동 리스트 생성·전체 정렬·로그 문자열 → 버퍼 재사용·한 번 훑기 | Core 완료 (테스트 10개), 게임 연결 진행 중 |
+| STEP 4 | `BattleFlow` + `BattleSetup`: 웨이브·시간·승패를 코루틴에서 분리, 전투 입구를 하나로 (PvP도 같은 입구) | 예정 |
+
+재설계하며 찾은 기존 버그 (데이터가 대부분 기본값만 써서 플레이에서는 드러나지 않았던 것 포함)
+
+| 문제 | 상태 |
+| :--- | :--- |
+| 시간 초과가 **승리**로 처리됨 (코루틴 `while` + `break` 뒤에 `StageClear`) | STEP 4에서 수정 예정 (`BattleResult.TimeOver`, 테스트 준비됨) |
+| 한 웨이브에 적이 **한 종류만** 나옴 (`create_enemy_List`의 `break`) | STEP 4에서 수정 예정 |
+| 대상 정렬: `Lowest`가 `highest`와 같은 코드, `All`·`secondHighest`·`Random`이 범위를 넘으면 예외, `SecondLowest`가 공유 리스트를 뒤집음, 범위 공격이 범위 밖 대상 하나에서 멈춤 | `TargetSelector`로 대체 (테스트로 규칙 고정) |
+| 스테이지 클리어 시 **모든 미션이 무조건 클리어**, 보상 확률이 정수 `Random.Range(0, 1)`이라 **항상 지급** | 수정 |
+| 상점: 재화가 부족해도 물건 지급, 아이템 수량이 음수로 남음 | 수정 |
+
 ### 알고 있는 한계
 
-- `GameCharacter`에 체력·이동·타깃·행동·연출 책임이 몰려 있어 분리가 필요합니다.
+- `GameCharacter`에 체력·이동·연출 책임이 아직 남아 있습니다 (행동·대상 선택은 분리).
 - 행동 타입을 문자열과 리플렉션(`Type.GetType`)으로 생성해서, 이름을 잘못 쓰면 실행 중에야 드러납니다.
 
 ---
@@ -71,6 +91,10 @@ Unity 클라이언트 ──TCP──▶ C# 서버 (SocketAsyncEventArgs) ──
 | 서버 왕복 | `powershell -File docs\online-recovery\run_smoke.ps1` | 계정 생성·저장·불러오기 TCP 왕복 (file / mysql) |
 | 동시 접속 | `python docs\online-recovery\test_concurrent_save.py` | 여러 클라이언트가 동시에 생성·저장·불러오기, 테스트 계정은 끝나면 삭제 |
 | 클라이언트 컴파일 | `powershell -File tools\client-check\run.ps1` | Unity를 열지 않고 에디터·플레이어·에디터 전용 스크립트 컴파일 |
+| 전투 Core | `dotnet run --project tests\BattleCore.Tests\BattleCore.Tests.csproj` | 행동 컨트롤러·대상 선택·전투 흐름 단위 테스트 (Unity 없이) |
+| 전투 통합 | `dotnet run --project tests\GameCharacter.Probe\GameCharacter.Probe.csproj` | 실제 `GameCharacter`를 엔진 대역으로 돌려 행동 순서·넉백 재시도·필살기 1회 확인 |
+| PvP 왕복 | `python docs\online-recovery\test_pvp_roundtrip.py --storage file` | 방어덱 저장·상대 찾기·전적 (서버 쪽 비동기 PvP) |
+| 성능 비교 | `python tools\measure\compare.py baseline struct-target` | 전투 측정 CSV를 label별로 평균 내서 기준선 대비 표 |
 
 mysql 모드는 실행 전에 `UNITYFIGHT_DB_PASSWORD`를 설정해야 합니다.
 
@@ -83,3 +107,6 @@ mysql 모드는 실행 전에 `UNITYFIGHT_DB_PASSWORD`를 설정해야 합니다
 - 버그 재현용 테스트 도구 (테스트 결과를 확인한 뒤 수정 코드는 직접 작성)
 - 서버 왕복·동시 접속 테스트, 클라이언트 컴파일 확인 도구, v2 DB 테이블과 이전 스크립트
 - 패킷·데이터 클래스 파일 분리, 주석 처리된 옛 코드 삭제, 이름 오타 수정 (동작 변경 없음)
+- 재설계 가이드·단위 테스트·통합 테스트 작성 (Core 클래스와 `GameCharacter` 연결은 직접 작성)
+- 비동기 PvP 서버·패킷 코드 (`PvpPackets`, `PvpStore`, `PvpPacketHandler`, `PvpClientHandler`)
+- 위 표에서 "수정"으로 표시한 스테이지 미션·보상, 상점·아이템 버그 수정, 에디터 도구·계정 데이터 정리 (본인이 확인 후 요청)
