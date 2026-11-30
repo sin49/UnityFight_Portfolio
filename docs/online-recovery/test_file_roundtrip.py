@@ -60,6 +60,8 @@ def main():
     parser.add_argument("--port", type=int, default=17877)
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--transport-smoke", action="store_true")
+    parser.add_argument("--keep-account", action="store_true", help="mysql: keep the test account afterwards")
+    parser.add_argument("--mysql-client", default="D:/mariadb/bin/mysql.exe")
     args = parser.parse_args()
     data_root = pathlib.Path(args.data_root).resolve()
     template = data_root / "DBprototype/DataTemplet/AccountTemplet.json"
@@ -77,6 +79,7 @@ def main():
             log_lines.append(line.rstrip())
     reader = threading.Thread(target=read_log, daemon=True)
     reader.start()
+    created = []   # UIDs this run created (deleted afterwards in mysql mode)
     try:
         if args.baseline:
             process.stdin.write("0\n")
@@ -102,6 +105,7 @@ def main():
             original_name = "roundtrip_" + str(int(time.time()))
             send(sock, 4, text(original_name))
             account, uid, name, fields_offset = account_reply(sock, "account create Complete")
+            created.append(uid)
             assert name == original_name and len(uid) == 12
             replacement = original_name + "_saved"
             # Preserve all existing serialized fields/lists and change username + EXP.
@@ -139,5 +143,20 @@ def main():
         reader.join(timeout=2)
         print("SERVER LOG:")
         print("\n".join(log_lines))
+        if args.storage == "mysql" and created and not args.keep_account:
+            delete_mysql_accounts(args.mysql_client, created)
+def delete_mysql_accounts(client, uids):
+    """Delete only the accounts this run created (password from UNITYFIGHT_DB_PASSWORD, passed as MYSQL_PWD)."""
+    import os
+    pw = os.environ.get("UNITYFIGHT_DB_PASSWORD")
+    if not pw:
+        print("cleanup skipped: UNITYFIGHT_DB_PASSWORD not set")
+        return
+    ids = ",".join("'" + u + "'" for u in uids if u.isalnum())
+    sql = f"DELETE FROM accountinfojson WHERE uid IN ({ids}); SELECT ROW_COUNT();"
+    r = subprocess.run([client, "-u", "root", "-h", "127.0.0.1", "-D", "01database", "-N", "-e", sql],
+                       env={**os.environ, "MYSQL_PWD": pw}, capture_output=True, text=True)
+    print("cleanup: deleted", r.stdout.strip() or "?", "test account(s)", ("(" + r.stderr.strip() + ")") if r.returncode else "")
+
 if __name__ == "__main__":
     main()
