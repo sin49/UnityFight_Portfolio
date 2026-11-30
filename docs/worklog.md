@@ -127,3 +127,18 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 - 이름 오타: 폴더 `DeveolopEditor`→`DevelopEditor`, `FIle1`→`File1`, 클래스 `FIleIOManager`→`FileIOManager`, `ChracterGameIconUI`→`CharacterGameIconUI`, `*Creater`→`*Creator`, `AddresablesPortotypeTest`→`AddressablesPrototypeTest`, 프리팹·씬 이름 3개, 파일·클래스 이름이 달랐던 `CharacterListCreater.cs`→`CharacterListSort.cs`. .meta를 같이 옮겨 씬·프리팹 연결(GUID) 유지. **직렬화되는 필드 이름은 바꾸지 않음** (프리팹·씬에 저장된 값이 끊김)
 - 서버 `StageMission.Read` 4바이트로 통일
 - `tools/client-check`가 에디터 전용 스크립트까지 검사 (런타임·플레이어·에디터 3종 모두 오류 0)
+
+## 2026-11-30 — 전투 재설계 STEP 1·2 (구현: 본인 / 가이드·테스트: Claude)
+
+| 커밋 | 내용 | 확인 |
+|---|---|---|
+| `f0c6dd97` | STEP 1 `CharacterActionController` (Core, 코루틴 없음, 상태는 `Phase` 하나) | `BattleCore.Tests` 13/13 |
+| `b39e1cf1` | `GameCharacter` 연결 (코루틴·행동 상태 필드 5개·핸들러 리스트 3개 삭제, 이벤트 구독은 생성 때 한 번) + STEP 2 `CharacterRoster`/`TargetSelector` (Core) | Core 23/23, 클라이언트 컴파일 3종 오류 0, `GameCharacter.Probe` 12/12 |
+
+- **`tests/GameCharacter.Probe` (AI 작성)**: 실제 `GameCharacter`를 엔진 대역으로 돌려서 STEP 1 연결 확인. actionset 순서, 준비 중 넉백 후 재공격, 재활성화 1/3/6회 후 필살기 1회, 스턴 중 필살기, 게이지 가드, 대상 없음. 11/27 버그 재현 하네스(`authorship-audit-2026-11-03/fix-verification`)를 새 구조에 맞게 고침
+- Unity Play 확인은 아직 안 함 (본인: STEP 2 연결까지 끝내고 한 번에)
+- **동작 변경 (의도)**: 사거리 밖으로 이동 중에도 후딜레이가 줄어듦. 필살기 버튼을 필살기 중에 다시 누르면 무시
+- **새로 찾은 버그 (기존 코드, 아직 안 고침)**
+  - `TargetSelector`로 대체되는 `Character_Priority`: `Lowest`=`highest` 동일, `All`/`secondHighest`/`Random` 범위 초과 예외, `SecondLowest`가 공유 리스트를 뒤집음, `Circlerange`가 범위 밖 대상 하나에서 `break`
+  - `Stage.StageClear`: 모든 미션을 무조건 클리어 처리 (`stagemisionClear()` 미사용), 보상 확률 `Random.Range(0, 1)`이 정수라 항상 0 → 모든 보상 항상 지급
+- 가이드: `docs/step1-fill-guide.md`, `step1-connect-guide.md`, `step2-guide.md`, `step4-guide.md` (STEP 4는 A 필수/B PvP용/C 선택으로 범위 나눔)

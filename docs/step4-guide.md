@@ -1,0 +1,311 @@
+# STEP 4 가이드: 스테이지 흐름 분리 (`BattleFlow` + `BattleSetup`)
+
+> 11/30 저녁 작성. `redesign-guide.md` STEP 4보다 **이 문서가 우선**이에요. 오늘 시간에 맞춰 범위를 3단으로 나눴어요.
+> 줄 번호는 커밋 `b39e1cf1` 기준 `Manager/Stage.cs`.
+>
+> | 단 | 내용 | 시간 | 얻는 것 |
+> |---|---|---|---|
+> | **A (필수)** | `BattleFlow`(Core, 테스트 7개) → `Stage`의 `StagePlaying` 코루틴을 대체 | 1시간 | 시간 초과=승리 버그 수정, 승패 규칙 단위 테스트, HUD 매 프레임 갱신 제거 |
+> | **B (PvP용)** | `BattleSetup` → 전투 입구 3개(`setStage` 2개, `ResetStage`)를 `Begin(setup)` 하나로 | 1시간 | 웨이브당 적 한 종류 버그 수정, PvP가 같은 입구로 시작 |
+> | C (선택) | `Stage`에서 `CharacterSpawner`/`BattleHud` 떼어내기, 테스트 씬 | 1.5시간+ | 시간 남으면. 못 하면 면접에서 "다음 단계"로 설명 |
+>
+> PvP는 **B까지만 끝나면** 붙일 수 있어요.
+
+---
+
+## 지금 `Stage.cs`에서 확인한 것
+| 무엇 | 어디 | 문제 |
+|---|---|---|
+| `StagePlaying` 코루틴 | 255~314줄 | 시간 초과로 `break` → 맨 끝 `StageClear()` = **시간 초과가 승리** |
+| `create_enemy_List` | 439~456줄 | `break` 때문에 **한 웨이브에 적 한 종류**만 나옴 |
+| 전투 입구 | `setStage` 2개(158, 180줄), `ResetStage`(146줄) | 같은 일을 3번 따로 함. 지형 있는 버전/없는 버전/재시도 |
+| `LeftTimeText.Update` | `UI/Game/LeftTimeText.cs` 17줄 | **매 프레임 문자열 4개 + 이어 붙이기**로 할당 |
+| `StageClear` 미션 | 375~383줄 | `a[n].Clear = true;`로 **모든 미션을 무조건 클리어** 처리. 위에 만들어 둔 `stagemisionClear()`는 아무 데서도 안 불림 |
+| `StageClear` 보상 | 340줄 | `Random.Range(0, 1)`은 **정수 버전이라 항상 0** → 보상 확률과 상관없이 **모든 보상이 항상 나옴**. `Random.Range(0f, 1f)`여야 함 |
+
+미션·보상 두 개는 이번 구조 변경과 별개예요. 고칠지는 직접 정하세요 (각각 한 줄). README "찾은 버그"에 넣을 거리예요.
+
+---
+
+# A단: `BattleFlow`
+
+## A-1. `Battle/Core/BattleFlow.cs` 만들기 (테스트 7개)
+```powershell
+dotnet run --project D:\GIthub\UnityFight_Portfolio\tests\BattleCore.Tests\BattleCore.Tests.csproj -- Flow
+```
+API (테스트가 이 이름을 씀):
+```csharp
+using System;
+
+public enum BattleResult { None, Win, Lose, TimeOver }
+
+public sealed class BattleFlow
+{
+    public BattleFlow(int waveCount, float timeLimit, float waveInterval);
+    public int CurrentWave { get; private set; }
+    public float TimeLeft { get; private set; }
+    public BattleResult Result { get; private set; }
+    public event Action<int> WaveRequested;        // 웨이브 n을 만들어 달라 (1부터)
+    public event Action<int> SecondsLeftChanged;   // 화면에 보이는 정수 초가 바뀔 때만
+    public event Action<BattleResult> Ended;       // 딱 한 번
+    public void Start();
+    public void Tick(float dt, int playersAlive, int enemiesAlive);
+}
+```
+
+필드 (생성자에서 받는 3개 + 상태 3개)
+| 필드 | 용도 |
+|---|---|
+| `waveCount`, `timeLimit`, `waveInterval` | `readonly` |
+| `bool waitingNextWave` | 웨이브를 다 잡고 다음 웨이브를 기다리는 중 |
+| `float intervalLeft` | 다음 웨이브까지 남은 시간 |
+| `int shownSecond` | 마지막으로 알린 정수 초 (같으면 이벤트 안 보냄) |
+
+`Start()`
+1. `Result = None`, `TimeLeft = timeLimit`, `CurrentWave = 1`, `waitingNextWave = false`, `shownSecond = -1`
+2. `WaveRequested?.Invoke(1);`
+
+`Tick(dt, players, enemies)`: **순서가 중요해요.** 위에서부터 하나라도 걸리면 `return`.
+1. `if (Result != BattleResult.None) return;` → 결과가 난 뒤에는 아무 이벤트도 안 나감 (`Last_wave_cleared_is_win_once`)
+2. 시간: `TimeLeft -= dt;` `TimeLeft <= 0`이면 `TimeLeft = 0;` → `Finish(BattleResult.TimeOver); return;`
+3. 초 표시: `int sec = (int)TimeLeft;` (양수라 버림 = 내림) `sec != shownSecond`일 때만 `shownSecond = sec; SecondsLeftChanged?.Invoke(sec);`
+4. 패배: `players == 0` → `Finish(Lose); return;` (적도 0이어도 패배가 먼저)
+5. 다음 웨이브 대기 중이면:
+   - `intervalLeft -= dt;` 0 이하가 되면 `waitingNextWave = false; CurrentWave++; WaveRequested?.Invoke(CurrentWave);`
+   - `return;` (기다리는 동안은 적 0명이어도 아래 검사를 안 함 → 웨이브가 두 번 요청되지 않음)
+6. `enemies == 0`이면:
+   - `CurrentWave >= waveCount` → `Finish(Win);`
+   - 아니면 `waitingNextWave = true; intervalLeft = waveInterval;`
+
+`Finish(BattleResult r)` (private): `Result = r; Ended?.Invoke(r);`
+
+면접 포인트: 기존 코루틴은 "while 루프 + break + 루프 밖 StageClear"라서 **빠져나온 이유(시간 초과/승리)를 구분하지 못했어요.** 지금은 결과가 `enum` 하나로 명시되고, 테스트 `Time_over_is_not_a_win`이 고정해요.
+
+## A-2. `Stage`가 `BattleFlow`로 돌게 하기
+필드 추가:
+```csharp
+BattleFlow flow;
+bool battleRunning;
+public event System.Action<int> SecondsLeftChanged;   // HUD용 (A-3)
+```
+
+`left_time`을 **읽기 전용 속성**으로 바꾸기 (115줄 `public float left_time;` 대체). `BattleMetricsRecorder`, 미션 계산이 계속 읽어서 이름은 유지:
+```csharp
+public float left_time => flow != null ? flow.TimeLeft : MaxLeftTime;
+```
+→ `initializeStage()`의 `left_time = MaxLeftTime;` 줄은 지우기.
+
+`StageStarter()` (225줄)를 이렇게:
+```csharp
+IEnumerator StageStarter()
+{
+    yield return create_player();
+    flow = new BattleFlow(info.waveNumber, MaxLeftTime, WaveChangeWaitTIme);   // B단에서 setup 값으로 바뀜
+    flow.WaveRequested += OnWaveRequested;
+    flow.SecondsLeftChanged += s => SecondsLeftChanged?.Invoke(s);
+    flow.Ended += OnBattleEnded;
+    flow.Start();                       // → OnWaveRequested(1)이 바로 불려서 적 생성
+    UICanvas.SetActive(true);
+    StartText.gameObject.SetActive(true);
+    yield return new WaitForSeconds(0.25f);
+    notifyObserver();
+    yield return new WaitForSeconds(0.75f);
+    active_player();
+    active_enemy();
+    battleRunning = true;
+}
+```
+
+웨이브 요청 처리:
+```csharp
+void OnWaveRequested(int wave)
+{
+    current_round_number = wave;      // LeftRoundText, 미션이 읽음
+    create_enemy_List(wave);
+    create_enemy();
+    if (wave > 1)
+    {
+        notifyObserver();
+        RoundText.text = "Round " + wave + "/" + info.waveNumber;
+        RoundText.gameObject.SetActive(true);
+        active_enemy();
+    }
+}
+```
+- 기존 `SpawnEnemyByRound`는 `bool` 함수 두 개를 `yield return`한 것뿐이라 실제로는 바로 실행됐어요. 그래서 그냥 호출해도 같아요. `SpawnEnemyByRound`는 지우세요.
+- **동작 차이 하나**: 기존에는 웨이브를 잡자마자 "Round 2/3" 글자를 띄우고 3.5초 뒤에 적이 나왔어요. 지금은 3.5초 뒤 적이 나올 때 글자가 떠요. 원래처럼 하고 싶으면 `BattleFlow`에 `WaveCleared` 이벤트를 하나 더 만들면 돼요 (테스트 영향 없음).
+
+매 프레임 (`Update` 추가):
+```csharp
+void Update()
+{
+    if (!battleRunning) return;
+    flow.Tick(Time.deltaTime, Roster.Get(Team.Player).Count, Roster.Get(Team.Enemy).Count);
+    TerrainGenerate();
+}
+```
+- STEP 2 6단계에서 `Roster`를 같이 관리하게 해 둔 걸 여기서 써요. (아직 안 했으면 `PlayerCreated.Count`, `EnemyCreated.Count`로 넣어도 돼요. 둘은 같은 시점에 바뀌어요.)
+- `Ended`가 불리면 `battleRunning = false`가 돼서 그다음 프레임부터 `Tick`을 안 불러요.
+
+결과 처리:
+```csharp
+void OnBattleEnded(BattleResult result)
+{
+    battleRunning = false;
+    DeActiveCharacter();
+    UICanvas.SetActive(false);
+    font_Canvas.gameObject.SetActive(false);
+    slider_Canvas.gameObject.SetActive(false);
+    Pause_Canvas.gameObject.SetActive(false);
+    if (result == BattleResult.Win)
+        StageClear();
+    else
+        LoseCanvas.SetActive(true);   // Lose, TimeOver 둘 다 (기존 버그: TimeOver가 StageClear)
+}
+```
+지우기: `StagePlaying()` 전체 (255~314줄), `WaveCleared` 필드 (`cameraMove`의 사용처는 이미 주석이라 괜찮아요. 혹시 컴파일 오류가 나면 그 줄도 지우기).
+
+## A-3. HUD: `LeftTimeText`를 이벤트로
+```csharp
+public class LeftTimeText : MonoBehaviour
+{
+    TextMeshProUGUI s;
+    void Awake() { s = GetComponent<TextMeshProUGUI>(); }
+    void Start() { Stage._stage.SecondsLeftChanged += Show; }      // Awake 순서 문제를 피하려고 Start
+    void OnDestroy() { if (Stage._stage != null) Stage._stage.SecondsLeftChanged -= Show; }
+    void Show(int sec) { s.SetText("{0}:{1:00}", sec / 60, sec % 60); }
+}
+```
+- `Update`를 지워요 → 매 프레임 할당 4개가 **1초에 한 번, 할당 0**이 돼요. TextMeshPro의 `SetText(format, 숫자...)`는 문자열을 새로 만들지 않아요.
+- `{1:00}`이 두 자리 맞춤이라 기존 `/10`, `%10` 계산이 필요 없어요.
+
+## A-4. 확인
+- [ ] 테스트 `-- Flow` 7/7
+- [ ] Play: 웨이브 넘어감, 승리 화면, 패배 화면 (디버그 메뉴 `allPlayerKill`/`allEnemyKill`로 빨리 확인 가능)
+- [ ] 시간 초과 → **패배 화면** (확인하려면 `MaxLeftTime`을 잠깐 10으로)
+- [ ] 남은 시간 표시가 1초마다 바뀌는지
+- [ ] 커밋
+
+---
+
+# B단: `BattleSetup`, 입구 하나로
+
+## B-1. `Battle/Runtime/BattleSetup.cs` (새 폴더 `Runtime`)
+`redesign-guide`에서는 `BattleUnit`(프리팹·정보·애니메이터 묶음)을 만들자고 했는데, 실제 코드를 보니 **`LoadManager`가 `set_Character`, `setAnimation`까지 끝낸 GameObject를 넘겨줘요.** 그래서 GameObject 리스트로 충분해요.
+```csharp
+using System.Collections.Generic;
+using UnityEngine;
+
+public sealed class BattleWave
+{
+    public readonly List<int> Enemies = new List<int>();   // EnemyTypes 인덱스. 같은 값 여러 번 = 여러 마리
+}
+
+public sealed class BattleSetup
+{
+    public readonly List<GameObject> Players = new List<GameObject>();
+    public readonly List<GameObject> EnemyTypes = new List<GameObject>();
+    public readonly List<BattleWave> Waves = new List<BattleWave>();
+    public GameObject Terrain;              // null이면 씬 기본 지형
+    public float TimeLimit = 180f;
+    public PlayerData[] PlayerDatas;        // 경험치 지급용
+    public StageInformation Stage;          // 보상·미션용. PvP는 null
+    public System.Action<BattleResult> Finished;   // 설정돼 있으면 Stage 결과 화면 대신 이걸 부름 (PvP)
+
+    public static BattleSetup FromStage(StageInformation info, List<GameObject> players, List<GameObject> enemyTypes,
+                                        PlayerData[] playerDatas, GameObject terrain)
+    {
+        var s = new BattleSetup { Stage = info, PlayerDatas = playerDatas, Terrain = terrain };
+        s.Players.AddRange(players);
+        s.EnemyTypes.AddRange(enemyTypes);
+        for (int round = 1; round <= info.waveNumber; round++)
+        {
+            var wave = new BattleWave();
+            foreach (var spawn in info.spawn)
+            {
+                if (spawn.round != round) continue;
+                for (int k = 0; k < spawn.number; k++)
+                    wave.Enemies.Add(spawn.index);
+            }
+            s.Waves.Add(wave);          // break 없음 → 같은 라운드의 모든 종류
+        }
+        return s;
+    }
+}
+```
+- 여기 `foreach`, `new`는 괜찮아요. 전투 시작 때 한 번만 실행돼요 (Core 규칙은 `Battle/Core`에만 해당).
+
+## B-2. `Stage.Begin(BattleSetup)` 하나로
+```csharp
+BattleSetup setup;
+public void Begin(BattleSetup s)
+{
+    setup = s;
+    info = s.Stage;
+    Players = s.Players;
+    Enemies = s.EnemyTypes;
+    PlayerDatas = s.PlayerDatas;
+    if (s.Terrain != null) Terrain = s.Terrain;
+    initializeStage();
+    StartCoroutine(StageStarter());
+}
+```
+기존 입구 3개는 setup을 만들어 `Begin`을 부르는 **한 줄짜리**로:
+- `setStage(info, charcters, playerdata, playernumber, Terrain)` → 앞 `playernumber`개가 플레이어, 나머지가 적:
+  `Begin(BattleSetup.FromStage(info, charcters.GetRange(0, playernumber), charcters.GetRange(playernumber, charcters.Count - playernumber), playerdata, Terrain));`
+- 지형 없는 `setStage(...)`도 같은 줄에 `Terrain` 자리 `null`. (둘이 똑같아져서 하나는 지워도 돼요. `LoadManager` 453줄이 4개짜리를 부르니 그 줄을 `null` 넘기게 바꾸면 하나만 남아요)
+- `ResetStage(info, characters, Players, playerdata, Terrain)` → `Begin(BattleSetup.FromStage(info, Players, characters, playerdata, Terrain));`
+  - **"다시 하기 지형 버그"는 이미 해결돼 있었어요**: 지금 `ReTryStage`가 `Terrain`을 넘기고 있어요. 이 문서에서는 `redesign-guide`의 그 줄을 지워도 돼요.
+
+`Stage` 안에서 setup을 쓰게 바꾸기:
+- `StageStarter`: `new BattleFlow(setup.Waves.Count, setup.TimeLimit, WaveChangeWaitTIme)`
+- `create_enemy_List(int round)` (439줄) 내용을:
+  ```csharp
+  EnemySpawn.Clear();   // (null 검사는 그대로)
+  foreach (int index in setup.Waves[round - 1].Enemies)
+      EnemySpawn.Add(Enemies[index]);
+  ```
+  → **`break` 버그가 여기서 사라져요** (웨이브 목록을 만들 때 이미 전부 모아 둠).
+- `OnWaveRequested`의 `info.waveNumber` → `setup.Waves.Count` (PvP는 `info`가 없음)
+- `OnBattleEnded` 맨 아래:
+  ```csharp
+  if (setup.Finished != null) { setup.Finished(result); return; }   // PvP
+  if (result == BattleResult.Win) StageClear(); else LoseCanvas.SetActive(true);
+  ```
+- `left_time` 속성의 `MaxLeftTime` → `setup != null ? setup.TimeLimit : MaxLeftTime`
+
+## B-3. PvP가 이 입구를 쓰는 방법 (미리보기)
+`LoadManager`에 PvP용 로딩 함수를 하나 만들어서 (기존 `loadingGamesceneAsync`를 복사하고 적 ID 목록만 상대 덱으로):
+```csharp
+var s = new BattleSetup { PlayerDatas = players, TimeLimit = 90f };
+s.Players.AddRange(내 캐릭터);
+s.EnemyTypes.AddRange(상대 덱 캐릭터);
+var wave = new BattleWave();
+for (int i = 0; i < s.EnemyTypes.Count; i++) wave.Enemies.Add(i);
+s.Waves.Add(wave);
+s.Finished = result => PvpSession.Report(result == BattleResult.Win);   // TimeOver = 공격 실패
+Stage._stage.Begin(s);
+```
+- 가짜 `StageInformation`을 만드는 A 경로(`UNITY-A-PATH.md`)가 필요 없어져요.
+- `OnBattleEnded`에서 PvP일 때는 `StageClear`를 안 타니까 **스태미나·경험치·스테이지 잠금 해제가 PvP에 섞이지 않아요.**
+- PvP 결과 화면·서버 보고는 STEP 4가 끝난 뒤 별도 가이드로 드릴게요.
+
+## B-4. 확인
+- [ ] 컴파일 오류 0
+- [ ] Play: 스테이지 2개 이상 (적 종류가 여럿인 웨이브가 있는 스테이지에서 **여러 종류가 같이 나오는지**)
+- [ ] "다시 하기" → 같은 지형, 같은 적
+- [ ] 승리 → 보상 화면, 패배·시간 초과 → 패배 화면
+- [ ] 커밋 → 측정 label=`stage-split` (3회)
+
+---
+
+# C단 (선택): 더 떼어내기
+시간이 남을 때만. 남은 `Stage` 책임과 옮길 곳:
+| 책임 | 옮길 곳 |
+|---|---|
+| `create_player`, `create_enemy`, 풀(`PullingChrList`), spawn point | `CharacterSpawner` (MonoBehaviour) |
+| 체력바·아이콘·데미지 폰트 생성 | `BattleHud`가 `CharacterSpawned` 이벤트 구독 |
+| 보상·미션·결과 화면 | `Stage`에 남김 (`OnBattleEnded`가 이미 입구 역할) |
+| 테스트 씬 | `BattleTestBootstrap` → Claude가 준비 (C단 커밋 후) |
+
+못 하면 면접에서: "전투 흐름(`BattleFlow`)과 입력(`BattleSetup`)은 분리했고, 생성·HUD는 이벤트로 떼어낼 다음 단계"라고 설명하면 돼요.
