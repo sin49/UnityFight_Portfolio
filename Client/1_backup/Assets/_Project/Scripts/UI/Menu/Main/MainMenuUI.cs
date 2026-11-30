@@ -38,9 +38,9 @@ namespace menu
         }
         private void FixedUpdate()
         {
-            StaminaSlider.fillAmount = GameManager.instance.Account.Stamina / GameManager.instance.Account.MaxStamina;
+            StaminaSlider.fillAmount = (float)GameManager.instance.Account.Stamina / GameManager.instance.Account.MaxStamina;   // int/int는 0 또는 1만 나왔음
 
-            ExpSlider.fillAmount = GameManager.instance.Account.Exp / GameManager.instance.Account.Max_Exp;
+            ExpSlider.fillAmount = (float)GameManager.instance.Account.Exp / GameManager.instance.Account.Max_Exp;   // int/int는 0 또는 1만 나왔음
 
             AccountNameText.text = GameManager.instance.Account.username;
             PlvText.text = GameManager.instance.Account.accountlv.ToString();

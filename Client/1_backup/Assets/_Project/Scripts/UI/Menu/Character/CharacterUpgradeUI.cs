@@ -168,7 +168,7 @@ namespace menu
                     s += "☆";
                 GradeText.text = s;
                 ExpText.text = d.EXP + "/" + d.getmaxexp(d.LV);
-                ExpSlider.fillAmount= d.EXP/ d.getmaxexp(d.LV);
+                ExpSlider.fillAmount = (float)d.EXP / d.getmaxexp(d.LV);   // int/int는 0 또는 1만 나왔음
                 if (info != null)
                 {
                     PositionText.text =info.position.ToString();
