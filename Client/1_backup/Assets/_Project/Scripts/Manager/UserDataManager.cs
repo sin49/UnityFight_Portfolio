@@ -25,28 +25,23 @@ namespace DataExecute
     
             return JsonUtility.ToJson(CharacterContentMapping.NormalizeData(obj));
         }
+        // 에디터 도구가 만드는 데이터 파일(캐릭터·아이템·스테이지·상점·계정 템플릿)은 사람이 읽고 diff를 볼 수 있게 줄바꿈 포함
+        string DataTojson(object obj)
+        {
+            return JsonUtility.ToJson(CharacterContentMapping.NormalizeData(obj), true);
+        }
         T JsonToObject<T>(string jsondata)
         {
             return CharacterContentMapping.NormalizeData(JsonUtility.FromJson<T>(jsondata));
         }
+        // File.*AllText: 예외가 나도 파일 핸들이 닫힘 (예전 FileStream은 Close 전에 예외가 나면 파일이 잠긴 채 남음)
         void createFile(string FilePath,string jsondata)
         {
-
-                FileStream file = new FileStream(string.Format(FilePath), FileMode.Create);
-          
-            byte[] data = Encoding.UTF8.GetBytes(jsondata);
-            file.Write(data, 0, data.Length);
-            file.Close();
+            File.WriteAllText(FilePath, jsondata, new UTF8Encoding(false));
         }
         string ReadFile(string FilePath)
         {
-
-            FileStream file = new FileStream(string.Format(FilePath), FileMode.Open);
-
-            byte[] data =new byte[file.Length];
-            file.Read(data, 0, data.Length);
-            file.Close();
-            return Encoding.UTF8.GetString(data);
+            return File.ReadAllText(FilePath, Encoding.UTF8);
         }
         void DeleteFile(string FilePath)
         {
@@ -58,7 +53,7 @@ namespace DataExecute
         #region itemCreate
         public void CreateItemData(ItemData d)
         {
-            string s = ObjectTojson(d);
+            string s = DataTojson(d);
             string filepath = DB_Directory + "\\item\\" + d.id + ".json";
             if (!Directory.Exists(DB_Directory + "\\item"))
             {
@@ -82,7 +77,7 @@ namespace DataExecute
         #region StageCreate
         public void createStageinfo(StageInformation d,string version)
         {
-            string s = ObjectTojson(d);
+            string s = DataTojson(d);
             string filepath = DB_Directory + "\\Stage\\" +d.ID + ".json";
             if (!Directory.Exists(DB_Directory + "\\Stage"))
             {
@@ -90,7 +85,7 @@ namespace DataExecute
             }
             createFile(filepath, s);
             StageData a= new StageData() { ID = d.ID, name = d.name, stagelock = false };
-            if(!GetUserAccountTemplet().Stagelist.Contains( a))
+            if (!GetUserAccountTemplet().Stagelist.Exists(x => x.ID == a.ID))
             {
                 UpdateUserAccountTemplet(a, version);
             }
@@ -148,10 +143,10 @@ namespace DataExecute
                 _Max_Exp = 100,
                 _Exp = 0
                 ,
-                LastestConnect = DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss")
+                LastestConnect = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
             };
          
-            createFile(filepath, ObjectTojson(d));
+            createFile(filepath, DataTojson(d));
         }
    
         public void CreateUserAccountTemplet(string filepath,string version)
@@ -168,10 +163,10 @@ namespace DataExecute
                 _Exp = 0
                 ,
              
-                LastestConnect = DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss")
+                LastestConnect = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
 
             };
-            createFile(filepath, ObjectTojson(d));
+            createFile(filepath, DataTojson(d));
         }
 
         public void UpdateUserAccountTemplet(PlayerData Cdata, string version)
@@ -180,10 +175,11 @@ namespace DataExecute
             UserAccountDataNetworkMember d = GetUserAccountTemplet();
             if (d.Characterlist == null)
                 d.Characterlist = new System.Collections.Generic.List<PlayerData>();
-            if (!d.Characterlist.Contains(Cdata))
-                d.Characterlist.Add(Cdata);
+            int ci = d.Characterlist.FindIndex(x => x.id == Cdata.id);   // Contains는 참조 비교라 누를 때마다 중복 추가됐음
+            if (ci >= 0) d.Characterlist[ci] = Cdata;
+            else d.Characterlist.Add(Cdata);
 
-            createFile(filepath, ObjectTojson(d));
+            createFile(filepath, DataTojson(d));
          
         }
         public void UpdateUserAccountTemplet( StageData Sdata, string version)
@@ -192,10 +188,10 @@ namespace DataExecute
             UserAccountDataNetworkMember d = GetUserAccountTemplet(version);
             if (d.Stagelist == null)
                 d.Stagelist = new System.Collections.Generic.List<StageData>();
-          if(!d.Stagelist.Contains(Sdata))
+            if (!d.Stagelist.Exists(x => x.ID == Sdata.ID))   // Contains는 참조 비교라 중복 추가됐음
                 d.Stagelist.Add(Sdata);
 
-            createFile(filepath, ObjectTojson(d));
+            createFile(filepath, DataTojson(d));
         }
        
         public UserAccountDataNetworkMember GetAccount()
@@ -234,7 +230,7 @@ namespace DataExecute
         public void createChracterInformation(CharacterInformation c)
         {
             string assetName = CharacterContentMapping.Get(c.id).JsonName;
-            string s = ObjectTojson(c);
+            string s = DataTojson(c);
             string filepath = DB_Directory+ $"\\Character\\{assetName}.json";
             if(!Directory.Exists(DB_Directory + "\\Character")){
                 Directory.CreateDirectory(DB_Directory + "\\Character");
@@ -259,11 +255,12 @@ namespace DataExecute
         #region ShopCatalog
         public void createShopCatalog(ShopItemDictionary S)
         {
-            string s = ObjectTojson(S);
-            string filepath = DB_Directory + $"\\Shop\\{S.id}.json";
-            if (!Directory.Exists(DB_Directory + "\\Shop"))
+            string s = DataTojson(S);
+            // 게임(readShopCatalog)은 StreamingAssets\Shop에서 읽음. 예전에는 Data\Json\Shop에 저장해서 만든 상점이 게임에 안 보였음
+            string filepath = Streaming_Directory + $"\\Shop\\{S.id}.json";
+            if (!Directory.Exists(Streaming_Directory + "\\Shop"))
             {
-                Directory.CreateDirectory(DB_Directory + "\\Shop");
+                Directory.CreateDirectory(Streaming_Directory + "\\Shop");
             }
             createFile(filepath, s);
         }
@@ -398,7 +395,7 @@ namespace DataExecute
                 IP = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName()).ToString()
                 ,LaunchingVersion= Version,
                 UID = UID_,
-                LastestConnection= DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss")
+                LastestConnection= DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
 
             };
 

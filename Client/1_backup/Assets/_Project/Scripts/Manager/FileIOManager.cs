@@ -271,7 +271,7 @@ public static class FileIOManager
 
             cache.LaunchingVersion = Application.version;
             cache.UID = data.uid;
-            cache.LastestConnection = DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss");
+            cache.LastestConnection = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             cache.accountBackupjsondata = ObjectTojson(data);
 
         string s = ObjectTojson(cache);

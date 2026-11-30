@@ -114,7 +114,7 @@ class PacketHandler
         C_CreateAccountData d= packet as C_CreateAccountData;
         var a = LocalTask. LoadAccountTemplet();
         a.username = d.name;
-        a.LastestConnect= DateTime.Now.ToString("yyyyMMddhhmmss");
+        a.LastestConnect= DateTime.Now.ToString("yyyyMMddHHmmss");
     
         if (ServerSetting.Instance.DBSaveSetting==DBsavesetting.Directory)
         {

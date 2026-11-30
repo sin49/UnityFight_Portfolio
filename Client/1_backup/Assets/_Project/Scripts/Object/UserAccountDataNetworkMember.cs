@@ -179,7 +179,7 @@ public class UserAccountDataNetworkMember
         count += sizeof(ushort);
         Array.Copy(Encoding.Unicode.GetBytes(MaxStageClearData), 0, segment.Array, segment.Offset + count, Scleardata);
         count += Scleardata;
-        LastestConnect = DateTime.Now.ToString("yyyyMMddhhmmss");
+        LastestConnect = DateTime.Now.ToString("yyyyMMddHHmmss");
         ushort LConnect = (ushort)Encoding.Unicode.GetByteCount(LastestConnect);
         Array.Copy(BitConverter.GetBytes(LConnect), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
@@ -213,7 +213,6 @@ public class UserAccountDataNetworkMember
         }
 
         ushort SDataListLen = (ushort)Stagelist.Count;
-        Console.WriteLine("SdataListLen:" + SDataListLen);
         Array.Copy(BitConverter.GetBytes(SDataListLen), 0, segment.Array, segment.Offset + count, sizeof(ushort));
         count += sizeof(ushort);
         foreach ( StageData data in Stagelist)

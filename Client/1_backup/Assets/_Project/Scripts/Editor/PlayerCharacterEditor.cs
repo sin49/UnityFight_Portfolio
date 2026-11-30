@@ -117,6 +117,7 @@ public class PlayerCharacterEditor: Editor
     {
       
         serializedObject.Update();
+        Undo.RecordObject(c, "Edit Character");   // 아래 버튼들이 c.information을 직접 바꾸는 것도 저장·Undo 되게
         GUIStyle bold = new GUIStyle();
         bold.fontStyle = FontStyle.Bold;
        
@@ -128,7 +129,7 @@ public class PlayerCharacterEditor: Editor
         if (EditorGUI.EndChangeCheck())
         {
            ID.stringValue = CharacterContentMapping.Canonicalize(ID.stringValue);
-           SetPlayerActInterface(ID.stringValue);
+           c.information = SetPlayerActInterface(ID.stringValue);   // 예전에는 반환값을 버려서 ID를 바꿔도 데이터를 안 불러왔음
         }
         if (GUILayout.Button("초기화"))
         {
@@ -241,6 +242,7 @@ public class PlayerCharacterEditor: Editor
                     if (GUILayout.Button("기능 삭제"))
                     {
                         c.information.normalattack.ActionDesc.RemoveAt(n);
+                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
                     }
                     EditorGUILayout.LabelField("\n");
                     }
@@ -303,6 +305,7 @@ public class PlayerCharacterEditor: Editor
                             if (GUILayout.Button("기능 삭제"))
                             {
                                 c.information.skills[i].ActionDesc.RemoveAt(n);
+                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
                             }
                             EditorGUILayout.LabelField("\n");
                         }
@@ -353,6 +356,7 @@ public class PlayerCharacterEditor: Editor
                         if (GUILayout.Button("기능 삭제"))
                         {
                             c.information.LB.ActionDesc.RemoveAt(n);
+                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
                         }
                         EditorGUILayout.LabelField("\n");
                     }

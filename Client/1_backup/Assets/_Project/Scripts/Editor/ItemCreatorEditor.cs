@@ -9,6 +9,7 @@ public class ItemCreatorEditor : Editor
 {
     ItemCreator item;
     SerializedProperty data;
+    string status = "";   // 버튼 결과 표시 (버튼 안에서 LabelField를 그리면 한 프레임만 보이고 사라짐)
     private void OnEnable()
     {
         item = target as ItemCreator;
@@ -17,7 +18,9 @@ public class ItemCreatorEditor : Editor
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
+        Undo.RecordObject(item, "Edit Item");
         EditorGUILayout.PropertyField(data.FindPropertyRelative("id"),new GUIContent("아이디"));
+        if (status != "") EditorGUILayout.HelpBox(status, MessageType.Info);
         if (GUILayout.Button("아이템 불려오기"))
         {
             var a = new UserDataManager();
@@ -25,10 +28,10 @@ public class ItemCreatorEditor : Editor
             if (b != null)
             {
                 item.data = b;
-                EditorGUILayout.LabelField("불려오기 성송");
+                status = "불려오기 성공";
             }
             else
-                EditorGUILayout.LabelField("불려오기 실패");
+                status = "불려오기 실패";
         }
         if (GUILayout.Button("초기화"))
         {
@@ -44,6 +47,7 @@ public class ItemCreatorEditor : Editor
         {
             var a = new UserDataManager();
             a.CreateItemData(item.data);
+            status = "아이템 생성: " + item.data.id;
         }
         serializedObject.ApplyModifiedProperties();
     }

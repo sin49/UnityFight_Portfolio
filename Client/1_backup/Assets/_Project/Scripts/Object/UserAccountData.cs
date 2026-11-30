@@ -1,5 +1,4 @@
-﻿using NUnit.Framework;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -143,14 +142,18 @@ public class UserAccountData
     
             itemlist.Add(d.itemid, d);
         }
+        // foreach 도중 Remove하면 InvalidOperationException → 지울 키를 먼저 모은 뒤 삭제
+        List<string> invalid = null;
         foreach (KeyValuePair<string, item> kvp in itemlist)
         {
             if (LoadManager.instance.getitem(kvp.Key) == null)
-            {
-                Debug.Log("비정상적인 데이터를 발견, 데이터를 삭제합니다.");
-                itemlist.Remove(kvp.Key);
-          
-            }
+                (invalid ??= new List<string>()).Add(kvp.Key);
+        }
+        if (invalid != null)
+        {
+            Debug.Log("비정상적인 데이터를 발견, 데이터를 삭제합니다.");
+            foreach (string key in invalid)
+                itemlist.Remove(key);
         }
     }
     #endregion

@@ -5,7 +5,6 @@ using TMPro;
 using DataExecute;
 using UnityEngine.UI;
 using System.Linq;
-using NUnit.Framework;
 
 namespace menu
 {

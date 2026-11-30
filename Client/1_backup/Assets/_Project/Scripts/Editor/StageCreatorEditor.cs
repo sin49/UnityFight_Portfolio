@@ -21,6 +21,7 @@ using DataExecute;
     bool spawnfolder;
     bool missionfolder;
     GUIStyle g;
+    string status = "";   // 버튼 결과 표시 (버튼 안에서 LabelField를 그리면 한 프레임만 보이고 사라짐)
         private void OnEnable()
         {
         manager = new UserDataManager();
@@ -47,18 +48,20 @@ using DataExecute;
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
+        Undo.RecordObject(stage, "Edit Stage");   // 버튼이 stage.data를 직접 바꾸는 것도 저장·Undo 되게
         EditorGUILayout.PropertyField(data.FindPropertyRelative("ID"), new GUIContent("ID"));
+        if (status != "") EditorGUILayout.HelpBox(status, MessageType.Info);
         if (GUILayout.Button("맵정보 불려오기"))
         {
             var a = manager.LoadStageinfo(data.FindPropertyRelative("ID").stringValue);
             if (a != null)
             {
                 stage.data = a;
-                EditorGUILayout.LabelField("맵정보 불려오기 성공");
+                status = "맵정보 불려오기 성공";
             }
             else
             {
-                EditorGUILayout.LabelField("맵정보 불려오기 실패");
+                status = "맵정보 불려오기 실패";
             }
         }
         EditorGUILayout.PropertyField(DataJson, new GUIContent("Json"));
@@ -68,11 +71,11 @@ using DataExecute;
             if (a != null)
             {
                 stage.data = a;
-                EditorGUILayout.LabelField("맵정보 불려오기 성공");
+                status = "맵정보 불려오기 성공";
             }
             else
             {
-                EditorGUILayout.LabelField("맵정보 불려오기 실패");
+                status = "맵정보 불려오기 실패";
             }
         }
         if (GUILayout.Button("초기화"))
@@ -140,7 +143,10 @@ using DataExecute;
                             {
                                 stage.data.spawn.RemoveAt(n--);
                             }
+                            else if (stage.data.spawn[n].index > i)
+                                stage.data.spawn[n].index--;   // 뒤쪽 적 번호를 한 칸 당김 (예전에는 지운 뒤 다른 적을 가리켰음)
                         }
+                        break;   // 목록을 지운 뒤 같은 프레임에 계속 그리면 인덱스가 어긋남
                     }
                 }
 
@@ -175,6 +181,7 @@ using DataExecute;
                 {
 
                     stage.data.spawn.RemoveAt(i);
+                    break;
 
                 }
 
@@ -259,11 +266,11 @@ using DataExecute;
                 {
                     string s = PlayerSettings.bundleVersion;
                     manager.createStageinfo(stage.data, s);
-                EditorGUILayout.LabelField("데이터 생성 성공!");
+                status = "데이터 생성 성공!";
             }
                 else
                 {
-                    EditorGUILayout.LabelField("데이터 생성 실패!", g);
+                    status = "데이터 생성 실패! (없는 캐릭터·아이템 ID가 있음)";
                 }
             }
 
