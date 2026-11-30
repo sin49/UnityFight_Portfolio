@@ -142,3 +142,9 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
   - `TargetSelector`로 대체되는 `Character_Priority`: `Lowest`=`highest` 동일, `All`/`secondHighest`/`Random` 범위 초과 예외, `SecondLowest`가 공유 리스트를 뒤집음, `Circlerange`가 범위 밖 대상 하나에서 `break`
   - `Stage.StageClear`: 모든 미션을 무조건 클리어 처리 (`stagemisionClear()` 미사용), 보상 확률 `Random.Range(0, 1)`이 정수라 항상 0 → 모든 보상 항상 지급 → **고침 `06f2c1d0`** (본인 요청)
 - 가이드: `docs/step1-fill-guide.md`, `step1-connect-guide.md`, `step2-guide.md`, `step4-guide.md` (STEP 4는 A 필수/B PvP용/C 선택으로 범위 나눔)
+
+### 11/30 저녁 (Claude, 본인 결정 반영)
+- `06f2c1d0` 스테이지 미션·보상, `1e1e7ddc` 에디터 도구·데이터 저장·계정 데이터, `b0be2112` 최대 스태미나 조건, `123ad262`·`6d1c6673` 아이템 id 정규화·음수 거부·상점 결제 확인·템플릿 동기화·JSON 정리, `b7bbee38` 메뉴 바 `int/int`
+- `be5c5e96` PvP 서버·패킷 초안 적용 (AI 작성). file·mysql 둘 다 8/8, 전송 스모크 PASS
+- mysql: 계정 왕복 PASS, 동시 접속 40/40, v1·v2 일치 검사 전부 0 (`002` 재동기화 후). 계정 왕복 테스트가 만든 계정을 스스로 지우게 함 (`a9883fa9`)
+- `tools/measure/compare.py` (label별 평균 표, 기준선 B/행동 x2 보정), README 갱신, `docs/submission/` 영상 계획·면접 질문 초안, `docs/account-data-structure.md`
