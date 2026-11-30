@@ -94,7 +94,7 @@ Main0-1은 기존 조사상 TerrainDataName=null인 별도 이슈가 있어 이�
 dotnet build Server/01Server/Server/Server.csproj --no-restore
 $env:UNITYFIGHT_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'MariaDB password' -AsSecureString)).Password
 try {
-    dotnet Server/01Server/Server/bin/Debug/net7.0/Server.dll --storage mysql --host 127.0.0.1 --port 7777
+    dotnet Server/01Server/Server/bin/Debug/net10.0/Server.dll --storage mysql --host 127.0.0.1 --port 7777
 }
 finally { Remove-Item Env:UNITYFIGHT_DB_PASSWORD -ErrorAction SilentlyContinue }
 ```

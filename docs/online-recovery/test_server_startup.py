@@ -5,7 +5,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-SERVER = ROOT / "Server/01Server/Server/bin/Debug/net7.0/Server.dll"
+SERVER = ROOT / "Server/01Server/Server/bin/Debug/net10.0/Server.dll"
 WORK = ROOT / ".online-recovery/startup-cwd"
 
 

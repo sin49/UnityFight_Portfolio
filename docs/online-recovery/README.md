@@ -37,7 +37,7 @@ PowerShell에서 입력값을 화면/명령 이력에 직접 남기지 않고 �
 dotnet build Server/01Server/Server/Server.csproj --no-restore
 $env:UNITYFIGHT_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'MariaDB password' -AsSecureString)).Password
 try {
-    dotnet Server/01Server/Server/bin/Debug/net7.0/Server.dll --storage mysql --host 127.0.0.1 --port 7777
+    dotnet Server/01Server/Server/bin/Debug/net10.0/Server.dll --storage mysql --host 127.0.0.1 --port 7777
 }
 finally {
     Remove-Item Env:UNITYFIGHT_DB_PASSWORD -ErrorAction SilentlyContinue

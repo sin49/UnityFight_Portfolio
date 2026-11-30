@@ -2,8 +2,8 @@ param([Parameter(Mandatory=$true)][string]$Uid)
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $output = Join-Path $repoRoot '.online-recovery/db-check'
-$server = Join-Path $repoRoot 'Server/01Server/Server/bin/Debug/net7.0'
-$referenceRoot = Join-Path $env:USERPROFILE '.nuget/packages/microsoft.netcore.app.ref/7.0.20/ref/net7.0'
+$server = Join-Path $repoRoot 'Server/01Server/Server/bin/Debug/net10.0'
+$referenceRoot = (Get-ChildItem -LiteralPath (Join-Path (Split-Path (Get-Command dotnet).Source) 'packs/Microsoft.NETCore.App.Ref') -Directory -Filter '10.*' | Sort-Object { [version]$_.Name } | Select-Object -Last 1 | ForEach-Object { Join-Path $_.FullName 'ref/net10.0' })
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 $dotnetRoot = Split-Path (Get-Command dotnet).Source
 $sdkVersion = ((dotnet --list-sdks | Select-Object -Last 1) -split ' ')[0]

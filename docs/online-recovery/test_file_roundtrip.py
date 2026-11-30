@@ -11,7 +11,7 @@ import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SERVER = ROOT / "Server/01Server/Server/bin/Debug/net7.0/Server.dll"
+SERVER = ROOT / "Server/01Server/Server/bin/Debug/net10.0/Server.dll"
 
 def text(value):
     data = value.encode("utf-16-le")
