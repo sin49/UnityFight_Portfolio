@@ -148,3 +148,4 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 - `be5c5e96` PvP 서버·패킷 초안 적용 (AI 작성). file·mysql 둘 다 8/8, 전송 스모크 PASS
 - mysql: 계정 왕복 PASS, 동시 접속 40/40, v1·v2 일치 검사 전부 0 (`002` 재동기화 후). 계정 왕복 테스트가 만든 계정을 스스로 지우게 함 (`a9883fa9`)
 - `tools/measure/compare.py` (label별 평균 표, 기준선 B/행동 x2 보정), README 갱신, `docs/submission/` 영상 계획·면접 질문 초안, `docs/account-data-structure.md`
+- 파일 나누기 (동작 그대로, 본인 요청 A 묶음): `UserDataManager` → DataFiles / AccountTemplet / CryptoCache / Settings, `GameManager` → Shop / Popup / Settings / Account, 서버 `PacketHandler` → 버전 / Account / Shop. 원본과 줄 단위로 비교해 감싸는 줄 외 차이 없음. `LoadManager`의 안 쓰는 `loadingGamesceneAsync_T` 72줄 삭제, 캐릭터 에디터의 3번 반복 블록 → `DrawActionBody`. 클라이언트 3종·서버 빌드, Core 23/23, Probe, file·mysql·전송 스모크, PvP mysql 8/8 통과
