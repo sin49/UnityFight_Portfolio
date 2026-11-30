@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- AI-written test harness (Claude). Compiles the user's Battle/Core classes outside Unity. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ClientScripts>$(MSBuildThisFileDirectory)../../Client/1_backup/Assets/_Project/Scripts/</ClientScripts>
+    <CoreDir Condition="'$(CoreDir)' == ''">$(ClientScripts)Battle/Core/</CoreDir>
+    <UnityManaged Condition="'$(UnityManaged)' == ''">C:/Program Files/Unity/Hub/Editor/6000.4.6f1/Editor/Data/Managed/UnityEngine/</UnityManaged>
+    <NoWarn>CS0067;CS0414;CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(UnityManaged)UnityEngine.CoreModule.dll" />
+    <Compile Include="$(ClientScripts)Object/Character/basic/Enums.cs" Link="Game/Enums.cs" />
+    <Compile Include="$(CoreDir)**/*.cs" Link="Core/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="Runner.cs" />
+    <Compile Include="Tests/ActionControllerTests.cs" Condition="Exists('$(CoreDir)CharacterActionController.cs')" />
+    <Compile Include="Tests/TargetSelectorTests.cs" Condition="Exists('$(CoreDir)TargetSelector.cs')" />
+    <Compile Include="Tests/BattleFlowTests.cs" Condition="Exists('$(CoreDir)BattleFlow.cs')" />
+    <Compile Include="Tests/CombatStateTests.cs" Condition="Exists('$(CoreDir)CharacterCombatState.cs')" />
+  </ItemGroup>
+</Project>

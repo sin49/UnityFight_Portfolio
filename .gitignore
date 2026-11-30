@@ -8,14 +8,16 @@
 /[Cc]lient/**/[Bb]uilds/
 /[Cc]lient/**/[Ll]ogs/
 /[Cc]lient/**/[Uu]ser[Ss]ettings/
-*.csproj
-*.sln
+# Unity가 자동으로 만드는 프로젝트 파일 (서버·테스트의 .csproj/.sln은 저장소에 포함)
+/[Cc]lient/**/*.csproj
+/[Cc]lient/**/*.sln
 
 # ===============
 # C# Server (Visual Studio)
 # ===============
-/[Ss]erver/bin/
-/[Ss]erver/obj/
+/[Ss]erver/**/[Bb]in/
+/[Ss]erver/**/[Oo]bj/
+*.csproj.user
 .vs/
 
 # Local online-recovery test accounts and generated harness/build artifacts
@@ -23,6 +25,7 @@
 
 # test harness build output
 tests/**/bin/
+tests/**/obj/
 tests/**/obj/
 
 # .NET build output (server projects, Unity-generated obj)
