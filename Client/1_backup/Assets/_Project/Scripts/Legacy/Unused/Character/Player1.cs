@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -21,8 +21,5 @@ public class Player1 : GameCharacter
         //action_queue.Enqueue(Skill1);
         //action_queue.Enqueue(normal);
     }
-    private void OnDisable()
-    {
-        action_queue.Clear();
-    }
+ 
 }

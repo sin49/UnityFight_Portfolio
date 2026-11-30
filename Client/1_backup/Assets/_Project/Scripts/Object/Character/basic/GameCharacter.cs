@@ -16,13 +16,20 @@ public class GameCharacter : _GameOBj, Character {
     // Update is called once per frame
     protected void FixedUpdate()
     {
-
+        float dt = Time.fixedDeltaTime;
         if (!checker())
+        {
+            if(object_activasion&& !isDie&& action!=null)
+                action.Tick(dt, false, false);
             return;
+        }
 
         execute_frame_handler();
 
             set_target();
+
+
+        bool inrange = false;
         if (chasing_target != null)
         {
             if (target_distance > information.distancenumber)
@@ -33,6 +40,7 @@ public class GameCharacter : _GameOBj, Character {
 
             else
             {
+                inrange = true;
                 is_target_on_distance = true;
 
                 rgd.linearVelocity=new Vector3(0, rgd.linearVelocity.y, 0);
@@ -40,9 +48,11 @@ public class GameCharacter : _GameOBj, Character {
                 {
                     C_ani.stop_move_animation();
                 }
-                Character_Act();
+              
             }
+           
         }
+        action.Tick(dt, true, inrange);
 
         #region backup
 
@@ -147,6 +157,7 @@ public class GameCharacter : _GameOBj, Character {
         if (is_animation)
             initialize_animation();
         particle_System = this.GetComponent<Character_Particle_System>();
+        TryGetComponent(out AudioPlayer);
         StautusEffectList = new List<StatusEffect>();
     }
 
@@ -163,13 +174,21 @@ public class GameCharacter : _GameOBj, Character {
     public override void deactive_chr()
     {
         base.deactive_chr();
-        execute_handler(CancelAction_handler);
+        action.Reset();
         if (is_animation)
         {
             C_ani.set_animation_speed(0);
         }
     }
-
+    void CancelAction()
+    {
+        if (action != null)
+            action.Cancel();
+        if(is_animation)
+        {
+            C_ani.stop_current_animation();
+        }
+    }
     #endregion
     #region 피격 & 회복 처리
     public void set_pulling()
@@ -180,7 +199,7 @@ public class GameCharacter : _GameOBj, Character {
     {
  
         isDie = true;
-        execute_handler(CancelAction_handler);
+          action.Reset(); 
         if (is_pulling)
             Stage._stage.AddPullingChrList(this);
 
@@ -230,7 +249,7 @@ public class GameCharacter : _GameOBj, Character {
   public  bool focused;
     public override void forced(Vector3 vec, float forced_time)
     {
-        execute_handler(CancelAction_handler);
+        CancelAction();
         forceTimer = forced_time;
         frame_handelr.Add(() =>
         {
@@ -269,14 +288,17 @@ public class GameCharacter : _GameOBj, Character {
     #endregion
     #region 행동
     float action_delay = 1f;
-    float delay_time;
 
-    Character_action _current_action=null;
 
-    Coroutine act_corutine;
-    bool on_action;
+    CharacterActionController action;
+    List<IBattleAction> rotationBuffer = new List<IBattleAction>();
+
+
+
+  
+
     public bool Auto_LB;
-    float init_timer;
+
     public void GetStatus(StatusEffect b)
     {
 
@@ -286,86 +308,66 @@ public class GameCharacter : _GameOBj, Character {
    
     void initialize_action()
     {
-        delay_time = 0;
-        _current_action = null;
-        on_action = false;
-        init_timer = 0;
+
         LimitBurst = information.LB;
-        action_queue.Clear();
+        if(action != null)
+        {
+            action.Reset();
+            return;
+        }
+        rotationBuffer.Clear();
         foreach (string s in information.actionset)
         {
             if (s.Contains("skill"))
             {
-                int number = int.Parse(s.Substring(5));
-                action_queue.Enqueue(information.skills[number - 1]);
+                rotationBuffer.Add(information.skills[int.Parse(s.Substring(5)) - 1]);
             }
             else
             {
-                action_queue.Enqueue(information.normalattack);
+                rotationBuffer.Add(information.normalattack);
             }
         }
+        action=new CharacterActionController(rotationBuffer, action_delay);
+        action.WindupStarted += OnWindupStarted;
+        action.Executed += OnActionExecuted;
+        action.UltimateExecuted += OnUltimateExecuted;
     }
-    protected Queue<Character_action> action_queue = new Queue<Character_action>();
-    Character_action action_pop()
+    void OnWindupStarted(IBattleAction a)
     {
-        Character_action _action = action_queue.Dequeue();
-        action_queue.Enqueue(_action);
-        return _action;
-    }
-    void Character_Act()
-    {
-        
-        if (on_action)
+        transform.LookAt(new Vector3(chasing_target.transform.position.x, this.transform.position.y, chasing_target.transform.position.z));
+        if(is_animation)
         {
-            init_timer += Time.deltaTime;
-        } else if (delay_time > 0)
-        {
-            delay_time -= Time.deltaTime;
-        }
-        else
-        {
-           
-            if (action_queue.Count == 0)
-                return;
-
-            transform.LookAt(new Vector3(chasing_target.transform.position.x, this.transform.position.y, chasing_target.transform.position.z));
-            if (_current_action==null)
-            {
-                _current_action = action_pop();
-            }
-            foreach(Action<Character_action> a in Action_handler)
-            {
-                a.Invoke(_current_action);
-                BattleMetricsRecorder.CountAction();
-            }
-        }
-    }
-
-    IEnumerator Act(Character_action a)
-    {
-        on_action = true;
-        yield return new WaitUntil(() => init_timer >= a.init_time);
-        init_timer = 0;
-        a.Invoke(current_atk, this);
-        if (AudioPlayer != null)
-        {
-    
-            AudioPlayer.PlayHitClip(a);
-        }
-        else
-        {
-            Debug.Log("AudioPlayier is null,");
-        }
-        particle_System.CreateHitEffect(
-            this.transform.position+(this.transform.position-
+            C_ani.active_action_animation((Character_action)a);
             
-            chasing_target.transform.position)/2 *-1 );
-        delay_time = action_delay;
+        }
+        BattleMetricsRecorder.CountAction();
+    }
+    void OnActionExecuted(IBattleAction a)
+    {
+        var act=(Character_action)a;
+        act.Invoke(current_atk, this);
+        if(AudioPlayer != null)
+        {
+            AudioPlayer.PlayHitClip(act);
+        }
+     if(chasing_target != null)
+        {
+            particle_System.CreateHitEffect(
+                this.transform.position + (this.transform.position -
+                chasing_target.transform.position) / 2 * -1);
+        }
         gain_LBgauge();
-        on_action = false;
-        _current_action = null;
         notifyObserver();
     }
+    void OnUltimateExecuted(IBattleAction a)
+    {
+        ((Character_action)a).Invoke(current_atk, this);
+        notifyObserver();
+    }
+
+  
+
+    
     #endregion
     #region 필살기
     public bool is_LB_can_use_anywhere;
@@ -398,39 +400,27 @@ public class GameCharacter : _GameOBj, Character {
     }
     public void use_LB()
     {
-        Debug.Log("LB 사용 버튼 클릭");
-        if (LB_gauge >= LB_gauge_max)
-        {
-            
-            Debug.Log("LB 사용");
-           
-            execute_handler(CancelAction_handler);
-            execute_LB_handler();
-        }
-    }
-    IEnumerator Act_LB()
-    {
-        if (LimitBurst.action==null)
-            yield break; 
-     on_action = true;
-        yield return new WaitForSeconds(LimitBurst.init_time);
-       LimitBurst.Invoke(current_atk, this);
-        LB_gauge = 0;
-        
-        on_action = false;
-        notifyObserver();
-        delay_time = action_delay;
+        if(LB_gauge<LB_gauge_max||LimitBurst==null||LimitBurst.action==null)
+            return;
+        if (!action.TryStartUltimate(LimitBurst))
+            return;
+        if (is_animation)
+            C_ani.stop_current_animation();
 
+        LB_gauge = 0;
+        notifyObserver();
+        
     }
+   
     #endregion
     #region 핸들러
     List<Action> Move_handler = new List<Action>();
     List<Action<int>> Hitted_Handler = new List<Action<int>>();
     List<Action<int>> Healed_Handler = new List<Action<int>>();
     List<Func<bool>> frame_handelr = new List<Func<bool>>();
-    List<Action> CancelAction_handler = new List<Action>();
-    List<Action<Character_action>> Action_handler = new List<Action<Character_action>>();
-    List<Action> LB_handler = new List<Action>();
+
+   
+
     public void register_frame_handler(Func<bool> a)
     {
         frame_handelr.Add(a);
@@ -449,15 +439,7 @@ public class GameCharacter : _GameOBj, Character {
             action.Invoke(n);
         }
     }
-    void execute_LB_handler()
-    {
-        
-            foreach (Action action in LB_handler)
-            {
-                action.Invoke();
-            }
-        
-    }
+   
     
     void execute_frame_handler()
     {
@@ -490,10 +472,10 @@ public class GameCharacter : _GameOBj, Character {
         Hitted_Handler.Clear();
         Healed_Handler.Clear();
         frame_handelr.Clear();
-        CancelAction_handler.Clear();
+
         Move_handler.Clear();
-        Action_handler.Clear();
-        LB_handler.Clear();
+
+
         base.initialize_handler();
         if (is_animation)
             register_animation_handler();
@@ -503,8 +485,7 @@ public class GameCharacter : _GameOBj, Character {
     
         _Destroy_handler.Add(C_ani.active_death_animation);
         CantHandle_handler.Add(C_ani.active_stun_timer_animator);
-        CancelAction_handler.Add(C_ani.stop_current_animation);
-        Action_handler.Add(C_ani.active_action_animation);
+      
         Move_handler.Add(C_ani.active_Move_animation);
         Hitted_Handler.Add((a)=> { C_ani.active_Damaged_animation(); });
     }
@@ -515,14 +496,7 @@ public class GameCharacter : _GameOBj, Character {
         Hitted_Handler.Add(hitted);
         Healed_Handler.Add(heal);
         Move_handler.Add(move);
-        Action_handler.Add((a) => act_corutine = StartCoroutine(Act(a)));
-        CancelAction_handler.Add(() => { if (act_corutine != null) { StopCoroutine(act_corutine);act_corutine = null; }
-            on_action = false;
-            init_timer = 0;
-        });
        
-        LB_handler.Add(() => StartCoroutine(Act_LB()));
-        LB_handler.Add(() => { Debug.Log("LB 초기화"); this.LB_gauge = 0; }) ;
     }
     public void execute_Heal_handler(int n)
     {
