@@ -35,7 +35,7 @@ public class SettingUI : MonoBehaviour
         BGAudioSlider.MaxCount = 100;
         SEAudioSlider.MaxCount = 100;
         BGAudioSlider.SetSliderVauleChangeInput((f) => {
-            Debug.Log("BG 값 변경 감지됨 값:"+f);
+            DevLog.Log("BG 값 변경 감지됨 값:"+f);
             if (f != 0)
             {
                 GameManager.instance.audiomixer.SetFloat("BG", Mathf.Log10(f) * 10);

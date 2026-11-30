@@ -24,7 +24,7 @@ namespace PrioritySystem
                 else
                     t = Team.Enemy;
             }
-            Debug.Log($"{obj.name}이 우선순위 탐색 알고리즘을 실행\n 팀은 {obj.T} 이기에 {t}를 탐색\n  입력갑은 {a}");
+            DevLog.Log($"{obj.name}이 우선순위 탐색 알고리즘을 실행\n 팀은 {obj.T} 이기에 {t}를 탐색\n  입력갑은 {a}");
             initialize_List(t);
             List<GameCharacter> targets;
             switch (p)

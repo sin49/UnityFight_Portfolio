@@ -72,7 +72,7 @@ namespace menu
             }
             else
             {
-                Debug.Log("스택 크기 오류");
+                DevLog.Log("스택 크기 오류");
             }
         }
         public readonly float backbuttonbuffer = 0.1f;

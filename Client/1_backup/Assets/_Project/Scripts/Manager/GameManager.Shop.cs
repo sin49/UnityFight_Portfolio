@@ -44,7 +44,7 @@ public partial class GameManager
 
         if (shopData != null && shopData.ItemDictionary.Count > 0)
         {
-            Debug.Log("상점 JSON 로드 성공: shop_basic.json");
+            DevLog.Log("상점 JSON 로드 성공: shop_basic.json");
             // 첫 번째 묶음(List)에 있는 경험치 포션들을 가져옴
             foreach (ShopItem item in shopData.ItemDictionary[0].List)
             {

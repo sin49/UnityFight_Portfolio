@@ -182,7 +182,7 @@ namespace ServerCore
 					}
 					catch (Exception e)
 					{
-						Debug.Log("SendError...");
+						DevLog.Log("SendError...");
 						Console.WriteLine($"OnSendCompleted Failed {e}");
 					}
 				}

@@ -28,10 +28,10 @@ namespace menu
         }
       protected  void updatenametextbysort(charactersortoption1 sortoption,CharacterInformation info=null)
         {
-            Debug.Log("test1");
+            DevLog.Log("test1");
             if (info == null)
                 return;
-            Debug.Log("test2");
+            DevLog.Log("test2");
             switch (sortoption)
             {
                 case charactersortoption1.position:

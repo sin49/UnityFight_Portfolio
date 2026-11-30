@@ -31,7 +31,7 @@ public class TextScriptReader
         int tmpcount = (slicetext + ")").Length;
         int tmp2 = text.IndexOf("<" + slicetext + ">");
     
-        Debug.Log("substring:"+text.Substring(tmp + tmpcount, tmp2-tmpcount-tmp));
+        DevLog.Log("substring:"+text.Substring(tmp + tmpcount, tmp2-tmpcount-tmp));
         return text.Substring(tmp + tmpcount, tmp2-tmpcount-tmp);
     }
 }

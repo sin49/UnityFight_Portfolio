@@ -59,7 +59,7 @@ public class Tutorial : ScriptMessageBox
         //764.8704,-469
         yellowframe.transform.localPosition = yellowFramePosition[n];
         yellowframe.sizeDelta = yellowframeWH[n];
-        Debug.Log("프레임을 이동시켰습니다:" + yellowFramePosition[n]);
+        DevLog.Log("프레임을 이동시켰습니다:" + yellowFramePosition[n]);
         yellowframe.gameObject.SetActive(true);
     }
     CharactersSelectUI selectui;
@@ -85,7 +85,7 @@ public class Tutorial : ScriptMessageBox
                     UpdateMessageBox();
                     break;
                 case 2:
-                    Debug.Log("case 2에 진입함");
+                    DevLog.Log("case 2에 진입함");
                     activeYeloowframe(0);
                     ActiveUIFence(1);
                     yield return new WaitUntil(()=>Menu.instance.StageUI.transform.parent.gameObject.activeSelf);

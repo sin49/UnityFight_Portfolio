@@ -63,7 +63,7 @@ namespace DataExecute
             }
             catch
             {
-                Debug.Log("맵 불려오기 에러");
+                DevLog.Log("맵 불려오기 에러");
                 return null;
             }
         }

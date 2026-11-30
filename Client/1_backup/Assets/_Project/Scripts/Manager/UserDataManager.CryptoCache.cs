@@ -93,7 +93,7 @@ namespace DataExecute
                 encryptfile += (char)b[n];
             }
             createFile(path, encryptfile);
-            Debug.Log("연결 캐시 생성");
+            DevLog.Log("연결 캐시 생성");
             changefileexception(filepath, filename, "txt", "Enctypt");
         }
         public byte[] LoadEncryptFile(string filepath, string filename)

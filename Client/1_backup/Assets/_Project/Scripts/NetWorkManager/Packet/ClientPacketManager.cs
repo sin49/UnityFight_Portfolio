@@ -63,7 +63,7 @@ class PacketManager
         }
         else
         {
-            Debug.Log("Can;t Find id" + id);
+            DevLog.Log("Can;t Find id" + id);
         }
     }
     T MakePacket<T>(PacketSession session, ArraySegment<byte> buffer) where T : IPacket, new()

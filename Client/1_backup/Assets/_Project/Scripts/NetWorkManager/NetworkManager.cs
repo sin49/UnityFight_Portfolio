@@ -70,7 +70,7 @@ namespace network
                 if (GameManager.instance.singlemode || !ReferenceEquals(received.Session, _session)) continue;
                 try
                 {
-                    Debug.Log("[Online] RECV " + received.Packet.Protocol);
+                    DevLog.Log("[Online] RECV " + received.Packet.Protocol);
                     PacketManager.Instance.HandlePacket(received.Session, received.Packet);
                 }
                 catch (Exception exception)
@@ -96,7 +96,7 @@ namespace network
             }
             catch
             {
-                Debug.Log("Crtical Error Can't find NetworkController");
+                DevLog.Log("Crtical Error Can't find NetworkController");
             }
         }
  
@@ -129,7 +129,7 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        Debug.Log("대기 시간 초과");
+                        DevLog.Log("대기 시간 초과");
                         GameManager.instance.ActiveError("서버와의 연결이 " +
                                 "원활하지 않습니다.");
                         yield break;
@@ -169,7 +169,7 @@ namespace network
             else
             {
                 GameManager.instance.OnServerConnect = true;
-                Debug.Log("[Online] TCP connected");
+                DevLog.Log("[Online] TCP connected");
             }
         }
 
@@ -181,7 +181,7 @@ namespace network
                 if (GameManager.instance.ServerMessage == expected &&
                     (!needsAccount || GameManager.instance.Account != null))
                 {
-                    Debug.Log("[Online] " + expected);
+                    DevLog.Log("[Online] " + expected);
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -201,7 +201,7 @@ namespace network
             if (!network.IsConnected) yield break;
             GameManager.instance.ServerMessage = null;
             GameManager.instance.Account = null;
-            Debug.Log("[Online] SEND C_ConnectRequest");
+            DevLog.Log("[Online] SEND C_ConnectRequest");
             network.Send(new C_ConnectRequest { UID = UID }.Write());
             yield return WaitForAccountResponse("account Load Complete", true);
         }
@@ -228,7 +228,7 @@ namespace network
                         timer += Time.fixedDeltaTime;
                         if (timer > ServerRespondWaitingTime)
                         {
-                            Debug.Log("대기 시간 초과 통신 오류");
+                            DevLog.Log("대기 시간 초과 통신 오류");
                             GameManager.instance.ActiveError("서버와의 연결이 " +
                                 "원활하지 않습니다.");
 
@@ -248,7 +248,7 @@ namespace network
             {
                 if (GameManager.instance.ServerMessage == "ShopList Save Compete")
                 {
-                    Debug.Log("상점 저장 성공");
+                    DevLog.Log("상점 저장 성공");
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -257,7 +257,7 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        Debug.Log("대기 시간 초과 통신 오류");
+                        DevLog.Log("대기 시간 초과 통신 오류");
                         GameManager.instance.ActiveError("서버와의 연결이 " +
                             "원활하지 않습니다.");
                         
@@ -288,7 +288,7 @@ namespace network
                         timer += Time.fixedDeltaTime;
                         if (timer > ServerRespondWaitingTime)
                         {
-                            Debug.Log("대기 시간 초과 통신 오류");
+                            DevLog.Log("대기 시간 초과 통신 오류");
                             GameManager.instance.ActiveError("서버와의 연결이 " +
                                 "원활하지 않습니다.");
 
@@ -308,7 +308,7 @@ namespace network
             {
                 if (GameManager.instance.ServerMessage == "ShopList Load Complete")
                 {
-                    Debug.Log("상점 불려오기 성공");
+                    DevLog.Log("상점 불려오기 성공");
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -317,7 +317,7 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        Debug.Log("대기 시간 초과 통신 오류");
+                        DevLog.Log("대기 시간 초과 통신 오류");
                         GameManager.instance.ActiveError("서버와의 연결이 " +
                             "원활하지 않습니다.");
                         yield break;
@@ -334,7 +334,7 @@ namespace network
             if (act != null) act();
             GameManager.instance.ServerMessage = null;
             accountpacket.d = data.ReturnNetworkMember();
-            Debug.Log("[Online] SEND C_SaveAccountData");
+            DevLog.Log("[Online] SEND C_SaveAccountData");
             network.Send(accountpacket.Write());
             yield return WaitForAccountResponse("account Save Complete", true);
         }
@@ -346,7 +346,7 @@ namespace network
             if (!network.IsConnected) yield break;
             GameManager.instance.ServerMessage = null;
             GameManager.instance.Account = null;
-            Debug.Log("[Online] SEND C_CreateAccountData");
+            DevLog.Log("[Online] SEND C_CreateAccountData");
             network.Send(new C_CreateAccountData { name = name }.Write());
             yield return WaitForAccountResponse("account create Complete", true);
         }

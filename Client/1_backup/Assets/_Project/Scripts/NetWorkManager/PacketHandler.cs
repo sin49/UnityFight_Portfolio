@@ -40,7 +40,7 @@ namespace network
             S_DownLoadPacket pkt = packet as S_DownLoadPacket;
             for(int n = 0; n < pkt.URL.Length; n++)
             {
-                Debug.Log(pkt.FileName[n] + ":" + pkt.URL[n]);
+                DevLog.Log(pkt.FileName[n] + ":" + pkt.URL[n]);
             }
            
            DownLoadManager.instance.getDownloadInfo(pkt.URL, pkt.FileName,pkt.FileByte);

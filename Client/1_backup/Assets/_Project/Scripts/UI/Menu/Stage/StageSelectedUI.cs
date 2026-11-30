@@ -38,7 +38,7 @@ namespace menu
         public virtual void getStageinfo(string s)
         {
             selectstage = s;
-            Debug.Log(s);
+            DevLog.Log(s);
             dictionary = GameManager.instance.Account.get_StageList(s);
             CreateObjectByDictionary();
         }

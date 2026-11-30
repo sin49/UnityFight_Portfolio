@@ -47,7 +47,7 @@ namespace menu
             {
                 
                 i = s.IndexOf("figure" + n);
-                Debug.Log("Test i index:" + i);
+                DevLog.Log("Test i index:" + i);
                 if (i != -1)
                 {
                     string replaceValue = (ActionPower != null && n < ActionPower.Count) ? ActionPower[n].ToString() : "0";

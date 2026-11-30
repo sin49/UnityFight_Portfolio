@@ -48,7 +48,7 @@ namespace menu
         }
         void PurchaseButtonInput()
         {
-            Debug.Log("구매 시작");
+            DevLog.Log("구매 시작");
 
            GameManager.instance. CurrentShopList[index].Amount -= count;
             StartCoroutine(GameManager.instance.SaveShopList(GameManager.instance.CurrentShopList,
@@ -69,7 +69,7 @@ namespace menu
                     this.gameObject.SetActive(false);
 
                     GameManager.instance.DeactiveInvisibleBG();
-                    Debug.Log("구매 왼료");
+                    DevLog.Log("구매 왼료");
                 }));
 
             //StartCoroutine(GameManager.instance.saveAccountcorutine(() =>

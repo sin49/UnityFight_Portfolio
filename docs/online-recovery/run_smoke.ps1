@@ -19,9 +19,9 @@ try {
     if ($Transport) {
         $output = Join-Path $workRoot 'transport'
         New-Item -ItemType Directory -Path $output -Force | Out-Null
-        $referenceRoot = Join-Path $env:USERPROFILE '.nuget/packages/microsoft.netcore.app.ref/7.0.20/ref/net7.0'
-        if (!(Test-Path -LiteralPath $referenceRoot)) {
-            throw 'The smoke harness requires the existing .NET 7 reference pack in the local cache.'
+        $referenceRoot = (Get-ChildItem -LiteralPath (Join-Path (Split-Path (Get-Command dotnet).Source) 'packs/Microsoft.NETCore.App.Ref') -Directory -Filter '10.*' | Sort-Object { [version]$_.Name } | Select-Object -Last 1 | ForEach-Object { Join-Path $_.FullName 'ref/net10.0' })
+        if (!$referenceRoot -or !(Test-Path -LiteralPath $referenceRoot)) {
+            throw 'The smoke harness requires the .NET 10 reference pack (install the .NET 10 SDK).'
         }
         $dotnetRoot = Split-Path (Get-Command dotnet).Source
         $sdkLine = (dotnet --list-sdks | Select-Object -Last 1)
@@ -29,12 +29,12 @@ try {
         $compiler = Join-Path $dotnetRoot "sdk/$sdkVersion/Roslyn/bincore/csc.dll"
         $clientRoot = Join-Path $repoRoot 'Client/1_backup/Assets/_Project/Scripts/NetWorkManager'
         $sources = @('NetworkManager.cs','PacketHandler.cs','Packet/PacketCommon.cs','Packet/AccountPackets.cs','Packet/ShopPackets.cs','Packet/VersionPackets.cs','Packet/ClientPacketManager.cs','Packet/PvpPackets.cs','PvpClientHandler.cs',
-            'Core/Session.cs','Core/RecvBuffer.cs','Core/SendBuffer.cs','Core/ServerSession.cs','Core/Connector.cs','Core/PacketQueue.cs') |
+            'Core/Session.cs','Core/RecvBuffer.cs','Core/SendBuffer.cs','Core/ServerSession.cs','Core/Connector.cs','Core/PacketQueue.cs','../Development/DevLog.cs') |
             ForEach-Object { Join-Path $clientRoot $_ }
         $sources += Join-Path $PSScriptRoot 'ClientTransportSmoke.cs'
-        $arguments = @('-nostdlib+','-target:exe',('-out:"' + (Join-Path $output 'ClientTransportSmoke.dll') + '"'),'-nowarn:0436')
+        $arguments = @('-nostdlib+','-target:exe',('-out:"' + (Join-Path $output 'ClientTransportSmoke.dll') + '"'),'-nowarn:0436','-define:DEVELOPMENT_BUILD')
         $arguments += Get-ChildItem -LiteralPath $referenceRoot -Filter '*.dll' | ForEach-Object { '-r:"' + $_.FullName + '"' }
-        $core = Join-Path $repoRoot 'Server/01Server/ServerCore/bin/Debug/net7.0/ServerCore.dll'
+        $core = Join-Path $repoRoot 'Server/01Server/ServerCore/bin/Debug/net10.0/ServerCore.dll'
         $arguments += '-r:"' + $core + '"'
         $arguments += $sources | ForEach-Object { '"' + $_ + '"' }
         $response = Join-Path $output 'build.rsp'
@@ -42,7 +42,7 @@ try {
         dotnet $compiler -noconfig "@$response"
         if ($LASTEXITCODE -ne 0) { throw 'Client transport harness compilation failed.' }
         Copy-Item -LiteralPath $core -Destination (Join-Path $output 'ServerCore.dll') -Force
-        '{"runtimeOptions":{"tfm":"net7.0","framework":{"name":"Microsoft.NETCore.App","version":"7.0.10"}}}' |
+        '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}' |
             Set-Content -LiteralPath (Join-Path $output 'ClientTransportSmoke.runtimeconfig.json') -Encoding UTF8
     }
 

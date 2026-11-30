@@ -14,7 +14,7 @@ public class ClickAudioClipUser : AudioClipUser
         }
         else
         {
-            Debug.Log("Can't find UISoundPlayer");
+            DevLog.Log("Can't find UISoundPlayer");
         }
     }
 }

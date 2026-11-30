@@ -20,7 +20,6 @@ protected bool MessageBoxOutPutComplete;
     {
         Messagebox.text = null;
 
-        //임시ㅗㅠㅎㅍ
         MessageOutputSpeed = MessageOutputnormalSpeed;
     }
    public string textscript;
@@ -30,7 +29,7 @@ protected bool MessageBoxOutPutComplete;
     }
     public void riseTextindex() {
         index++;
-        Debug.Log("index가 올랐습니다:" + index);
+        DevLog.Log("index가 올랐습니다:" + index);
         textscript = TextScriptReader.SliceTextScript(MessageScript, index.ToString());
     }
   public virtual  IEnumerator OutputMessageBox(string script)

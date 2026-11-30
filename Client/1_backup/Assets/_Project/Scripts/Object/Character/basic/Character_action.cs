@@ -124,18 +124,18 @@ public class Character_action : IBattleAction
                     n += target.name + " ";
                 }
             }
-            Debug.Log(n);
+            DevLog.Log(n);
 
             for (int i = 0; i < ActionDesc.Count; i++)
             {
                 act.Active(DMG, skillLV, ActionDesc[i], Targets[i]);
-                Debug.Log("액션 실행 중" + i);
+                DevLog.Log("액션 실행 중" + i);
 
             }
         }
         catch
         {
-            Debug.Log($"불려오기 실패: 시도 함수{action}");
+            DevLog.Log($"불려오기 실패: 시도 함수{action}");
             return;
         }
        

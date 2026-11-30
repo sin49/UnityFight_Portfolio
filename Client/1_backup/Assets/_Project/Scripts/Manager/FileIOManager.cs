@@ -210,18 +210,18 @@ public static class FileIOManager
         if (File.Exists(path))
         {
             File.Delete(path);
-            Debug.Log("파일 삭재 완료:" + path);
+            DevLog.Log("파일 삭재 완료:" + path);
 
         }
         else
         {
-            Debug.Log("파일을 찿을 수 없습니다.:" + path);
+            DevLog.Log("파일을 찿을 수 없습니다.:" + path);
         }
         cache = null;
     }
     public static void MakeGamePlayCache(GamePlayCache cache)
     {
-        Debug.Log("chk" + cache.BasciGamePlayTutorialComplete1 + " " + cache.BasciGamePlayTutorialComplete1);
+        DevLog.Log("chk" + cache.BasciGamePlayTutorialComplete1 + " " + cache.BasciGamePlayTutorialComplete1);
         string s = ObjectTojson(cache);
         var encrypt = Encrypt(StringToByte(s), "260139");
         string filepath = Streaming_Directory;

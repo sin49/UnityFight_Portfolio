@@ -79,7 +79,7 @@ namespace menu
                 upgrademodeling.CreateModel(o as GameObject);
             else
             {
-                Debug.Log("Find Error");
+                DevLog.Log("Find Error");
             }
         }
         public void set_data(PlayerData d)

@@ -18,7 +18,7 @@ public partial class LoadManager : MonoBehaviour
     Dictionary<string, Sprite> CharacterSpriteDictionary = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
     public Sprite getcharactersprite(string s)
     {
-        Debug.Log(s);
+        DevLog.Log(s);
         CharacterContentMapping.Content content;
         if (!CharacterContentMapping.TryGet(s, out content)) return null;
         s = content.PortraitAddress;
@@ -30,7 +30,7 @@ public partial class LoadManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Can't Find Item");
+            DevLog.Log("Can't Find Item");
             return null;
         }
     }
@@ -47,7 +47,7 @@ public partial class LoadManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Can't Find Item");
+            DevLog.Log("Can't Find Item");
             return null;
         }
     }
@@ -281,7 +281,7 @@ public partial class LoadManager : MonoBehaviour
     public TextAsset DummyAccount;
     public UserAccountData loaddummyAccount()
     {
-        Debug.Log("더미 계정 생성");
+        DevLog.Log("더미 계정 생성");
         var networkMember = convertTextasset<UserAccountDataNetworkMember>(DummyAccount);
 
         // 2. 실제 데이터 클래스 생성 및 리스트 초기화
@@ -316,9 +316,9 @@ public partial class LoadManager : MonoBehaviour
         PushCharacterdbsLoadRequest(characterIds, list => characterJsonReady = list.TrueForAll(info => info != null));
        
         yield return StartCoroutine(LoadAllItemJsonWithLegacySpritesAsync());
-        Debug.Log("아이템 호출");
+        DevLog.Log("아이템 호출");
         yield return StartCoroutine (LoadAllCharacterPortraitsAddressableAsync());
-        Debug.Log("캐릭터 호출");
+        DevLog.Log("캐릭터 호출");
         GameManager.instance.Account.loadPlayerSprites();
 
         GameManager.instance.Account.PushItemDicLoadRequest();
@@ -480,7 +480,7 @@ public partial class LoadManager : MonoBehaviour
         yield return new WaitUntil(() => Stage._stage != null);
 
         Stage._stage.ResetStage(info,characters, Players, playerdatas, Terrain);
-        Debug.Log("리로딩 완료");
+        DevLog.Log("리로딩 완료");
     }
 
     public void BackMainMenu(StageInformation info)

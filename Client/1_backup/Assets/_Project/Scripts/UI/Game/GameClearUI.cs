@@ -72,7 +72,7 @@ public class GameClearUI : MonoBehaviour
                 {
                     i.skipAnim();
                 }
-                Debug.Log("캐릭터 UI 애니 스킵");
+                DevLog.Log("캐릭터 UI 애니 스킵");
                 break;
             }
              foreach (GameClearCharacterIcon i in chricons)
