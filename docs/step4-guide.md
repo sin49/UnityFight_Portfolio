@@ -1,7 +1,7 @@
 # STEP 4 가이드: 스테이지 흐름 분리 (`BattleFlow` + `BattleSetup`)
 
 > 11/30 저녁 작성. `redesign-guide.md` STEP 4보다 **이 문서가 우선**이에요. 오늘 시간에 맞춰 범위를 3단으로 나눴어요.
-> 줄 번호는 커밋 `b39e1cf1` 기준 `Manager/Stage.cs`.
+> 줄 번호는 12/4 기준 `Manager/Stage.cs` (STEP 2 연결 커밋 `805ffed5` 반영).
 >
 > | 단 | 내용 | 시간 | 얻는 것 |
 > |---|---|---|---|
@@ -16,12 +16,12 @@
 ## 지금 `Stage.cs`에서 확인한 것
 | 무엇 | 어디 | 문제 |
 |---|---|---|
-| `StagePlaying` 코루틴 | 255~314줄 | 시간 초과로 `break` → 맨 끝 `StageClear()` = **시간 초과가 승리** |
-| `create_enemy_List` | 439~456줄 | `break` 때문에 **한 웨이브에 적 한 종류**만 나옴 |
-| 전투 입구 | `setStage` 2개(158, 180줄), `ResetStage`(146줄) | 같은 일을 3번 따로 함. 지형 있는 버전/없는 버전/재시도 |
+| `StagePlaying` 코루틴 | 258~312줄 | 시간 초과로 `break` → 맨 끝 `StageClear()` = **시간 초과가 승리** |
+| `create_enemy_List` | 442~459줄 | `break` 때문에 **한 웨이브에 적 한 종류**만 나옴 |
+| 전투 입구 | `setStage` 2개(161, 183줄), `ResetStage`(149줄) | 같은 일을 3번 따로 함. 지형 있는 버전/없는 버전/재시도 |
 | `LeftTimeText.Update` | `UI/Game/LeftTimeText.cs` 17줄 | **매 프레임 문자열 4개 + 이어 붙이기**로 할당 |
-| `StageClear` 미션 | 375~383줄 | `a[n].Clear = true;`로 **모든 미션을 무조건 클리어** 처리. 위에 만들어 둔 `stagemisionClear()`는 아무 데서도 안 불림 |
-| `StageClear` 보상 | 340줄 | `Random.Range(0, 1)`은 **정수 버전이라 항상 0** → 보상 확률과 상관없이 **모든 보상이 항상 나옴**. `Random.Range(0f, 1f)`여야 함 |
+| `StageClear` 미션 | 375줄 | `a[n].Clear = true;`로 **모든 미션을 무조건 클리어** 처리. 위에 만들어 둔 `stagemisionClear()`는 아무 데서도 안 불림 |
+| `StageClear` 보상 | 346줄 | `Random.Range(0, 1)`은 **정수 버전이라 항상 0** → 보상 확률과 상관없이 **모든 보상이 항상 나옴**. `Random.Range(0f, 1f)`여야 함 |
 
 미션·보상 두 개는 **11/30 Claude가 고침 (`06f2c1d0`)**. README "찾은 버그"에 넣을 거리예요.
 
@@ -90,13 +90,13 @@ bool battleRunning;
 public event System.Action<int> SecondsLeftChanged;   // HUD용 (A-3)
 ```
 
-`left_time`을 **읽기 전용 속성**으로 바꾸기 (115줄 `public float left_time;` 대체). `BattleMetricsRecorder`, 미션 계산이 계속 읽어서 이름은 유지:
+`left_time`을 **읽기 전용 속성**으로 바꾸기 (119줄 `public float left_time;` 대체). `BattleMetricsRecorder`, 미션 계산이 계속 읽어서 이름은 유지:
 ```csharp
 public float left_time => flow != null ? flow.TimeLeft : MaxLeftTime;
 ```
 → `initializeStage()`의 `left_time = MaxLeftTime;` 줄은 지우기.
 
-`StageStarter()` (225줄)를 이렇게:
+`StageStarter()` (228줄)를 이렇게:
 ```csharp
 IEnumerator StageStarter()
 {
@@ -168,7 +168,7 @@ void OnBattleEnded(BattleResult result)
         LoseCanvas.SetActive(true);   // Lose, TimeOver 둘 다 (기존 버그: TimeOver가 StageClear)
 }
 ```
-지우기: `StagePlaying()` 전체 (255~314줄), `WaveCleared` 필드 (`cameraMove`의 사용처는 이미 주석이라 괜찮아요. 혹시 컴파일 오류가 나면 그 줄도 지우기).
+지우기: `StagePlaying()` 전체 (258~312줄), `WaveCleared` 필드 (`cameraMove`의 사용처는 이미 주석이라 괜찮아요. 혹시 컴파일 오류가 나면 그 줄도 지우기).
 
 ## A-3. HUD: `LeftTimeText`를 이벤트로
 ```csharp
@@ -258,13 +258,13 @@ public void Begin(BattleSetup s)
 기존 입구 3개는 setup을 만들어 `Begin`을 부르는 **한 줄짜리**로:
 - `setStage(info, charcters, playerdata, playernumber, Terrain)` → 앞 `playernumber`개가 플레이어, 나머지가 적:
   `Begin(BattleSetup.FromStage(info, charcters.GetRange(0, playernumber), charcters.GetRange(playernumber, charcters.Count - playernumber), playerdata, Terrain));`
-- 지형 없는 `setStage(...)`도 같은 줄에 `Terrain` 자리 `null`. (둘이 똑같아져서 하나는 지워도 돼요. `LoadManager` 453줄이 4개짜리를 부르니 그 줄을 `null` 넘기게 바꾸면 하나만 남아요)
+- 지형 없는 `setStage(...)`도 같은 줄에 `Terrain` 자리 `null`. (12/4 확인: 지형 없는 4개짜리 `setStage`는 아무 데서도 안 불려요. `LoadManager` 455줄은 지형 있는 5개짜리를 불러요. 그래서 4개짜리는 지워도 돼요)
 - `ResetStage(info, characters, Players, playerdata, Terrain)` → `Begin(BattleSetup.FromStage(info, Players, characters, playerdata, Terrain));`
   - **"다시 하기 지형 버그"는 이미 해결돼 있었어요**: 지금 `ReTryStage`가 `Terrain`을 넘기고 있어요. 이 문서에서는 `redesign-guide`의 그 줄을 지워도 돼요.
 
 `Stage` 안에서 setup을 쓰게 바꾸기:
 - `StageStarter`: `new BattleFlow(setup.Waves.Count, setup.TimeLimit, WaveChangeWaitTIme)`
-- `create_enemy_List(int round)` (439줄) 내용을:
+- `create_enemy_List(int round)` (442줄) 내용을:
   ```csharp
   EnemySpawn.Clear();   // (null 검사는 그대로)
   foreach (int index in setup.Waves[round - 1].Enemies)
