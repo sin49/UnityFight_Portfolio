@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -12,8 +12,19 @@ public class LeftTimeText : MonoBehaviour
     {
         s = this.gameObject.GetComponent<TextMeshProUGUI>();
     }
-    void Update()
+    void Show(int second)
     {
-        s.text = ((int)Stage._stage.left_time/60).ToString()+":" + ((int)Stage._stage.left_time % 60/10).ToString()+ ((int)Stage._stage.left_time % 60 % 10).ToString();
+        s.SetText("{0}:{1:00}", second / 60, second % 60);
+    }
+    private void Start()
+    {
+        Stage._stage.SecondsLeftChanged += Show;
+    }
+    private void OnDestroy()
+    {
+        if(Stage._stage != null)
+        {
+            Stage._stage.SecondsLeftChanged -= Show;
+        }
     }
 }
