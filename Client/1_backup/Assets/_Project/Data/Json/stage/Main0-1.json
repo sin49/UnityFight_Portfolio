@@ -1,27 +1,104 @@
 {
     "ID": "Main0-1",
-    "name": "테스트용 스테이지2",
-    "waveNumber": 2,
+    "name": "테스트용 스테이지2 (변종·보스)",
+    "waveNumber": 3,
     "SpawnCharacterList": [
         {
             "id": "e00",
-            "LV": 10,
+            "LV": 1,
+            "Grade": 0,
+            "charactersprite": {
+                "instanceID": 0
+            }
+        },
+        {
+            "id": "e00",
+            "LV": 1,
+            "Grade": 0,
+            "charactersprite": {
+                "instanceID": 0
+            }
+        },
+        {
+            "id": "e00",
+            "LV": 1,
             "Grade": 0,
             "charactersprite": {
                 "instanceID": 0
             }
         }
     ],
+    "enemyVariants": [
+        {
+            "tint": {
+                "r": 0,
+                "g": 0,
+                "b": 0,
+                "a": 0
+            },
+            "scale": 1.0,
+            "hpRate": 1.0,
+            "atkRate": 1.0,
+            "boss": false,
+            "displayName": ""
+        },
+        {
+            "tint": {
+                "r": 1.0,
+                "g": 0.35,
+                "b": 0.35,
+                "a": 1.0
+            },
+            "scale": 1.15,
+            "hpRate": 2.0,
+            "atkRate": 1.5,
+            "boss": false,
+            "displayName": ""
+        },
+        {
+            "tint": {
+                "r": 0.6,
+                "g": 0.3,
+                "b": 1.0,
+                "a": 1.0
+            },
+            "scale": 1.8,
+            "hpRate": 12.0,
+            "atkRate": 2.5,
+            "boss": true,
+            "displayName": "BOSS"
+        }
+    ],
     "spawn": [
         {
             "index": 0,
-            "number": 4,
+            "number": 2,
             "round": 1
         },
         {
             "index": 0,
-            "number": 8,
+            "number": 2,
             "round": 2
+        },
+        {
+            "index": 1,
+            "number": 1,
+            "round": 2
+        },
+        {
+            "index": 0,
+            "number": 1,
+            "round": 3
+        },
+        {
+            "index": 1,
+            "number": 1,
+            "round": 3
+        },
+        {
+            "index": 2,
+            "number": 1,
+            "round": 3
         }
     ],
     "StaminaNeed": 5,
@@ -47,5 +124,6 @@
             "Clear": false,
             "mission": 2
         }
-    ]
+    ],
+    "TerrainDataName": "Main0"
 }
