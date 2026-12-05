@@ -168,3 +168,18 @@ Editor, Main0-0, 메뉴 진입 후 자동 재시도 3회, 각 약 190프레임(�
 - 확인 과정에서 본 것 (본인이 고침): `Invoke`에 옛 `Target(c)` 반복문이 남아 컴파일 오류, `set_target`이 매번 대상을 다시 채워서 사거리 도착 핸들러가 등록되지 않던 문제
 - 확인: 클라이언트 3종 오류 0, Core 23/23, Probe 13/13
 - 남은 것 (본인): Unity Play 확인 (가이드 9단계 체크리스트), 측정 label=`struct-target` 3회
+
+## 2026-12-05 — 측정 `struct-target` (STEP 1·2 후), 메뉴 null 오류
+
+Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python tools/measure/compare.py --action-scale baseline=2 baseline struct-target`
+
+| label | 평균 프레임 ms | p95 ms | GC 할당 B/프레임 | 할당 횟수/프레임 | B/행동 | 로그/프레임 |
+|---|---|---|---|---|---|---|
+| baseline (11/28) | 41.7 | 66.0 | 24,704 | 496 | 225,226 (x2 보정) | 0.45 |
+| struct-target (12/5) | 39.7 (-5%) | 50.7 (-23%) | 20,616 (-17%) | 456 (-8%) | 170,941 (-24%) | 0.01 (-97%) |
+
+- 할당 있는 프레임 비율 50% → 24~25%, 로그는 거의 0 (`BattleLog` 꺼짐)
+- B/행동 보정: STEP 1 전에는 측정기의 `CountAction()`이 애니메이션 캐릭터에서 행동 1회에 2번 불렸음 → 기준선 값을 x2 해서 비교
+- 아직 프레임당 약 20KB 할당이 남음. 남은 후보: HUD 글자 갱신(STEP 4 A-3에서 이벤트로), UI 매 프레임 할당 목록, 효과 실행 경로
+
+메뉴 진입 시 `LeftItemUI.Update` NullReferenceException: 11/30 `6d1c6673`에서 Claude가 `set_item`을 고칠 때 **수량 0인 새 항목은 추가하지 않게** 바꾼 것이 원인. `LeftItemUI`는 재화가 없으면 0개짜리 항목을 만든 뒤 `get_item`으로 읽는데, 항목이 안 생겨 null이 됨 (11/30에 테스트 재화 지급 `SetMoney(9999999)`를 지워서 재화가 없는 계정에서 드러남). 원래 동작(0개도 추가)으로 되돌림

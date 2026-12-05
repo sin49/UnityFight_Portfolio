@@ -141,8 +141,10 @@ public class UserAccountData
             if (have.Amount == 0)
                 itemlist.Remove(d.itemid);
         }
-        else if (d.Amount > 0)
+        else
         {
+            // 수량 0이어도 항목은 만듦 (원래 동작). LeftItemUI 등이 0개짜리 항목을 만들어 두고 get_item으로 읽음.
+            // 여기서 0을 거르면 get_item이 null → 메뉴의 재화 표시에서 NullReferenceException (12/5 수정)
             itemlist.Add(d.itemid, d);
         }
         // foreach 도중 Remove하면 InvalidOperationException → 지울 키를 먼저 모은 뒤 삭제
