@@ -183,3 +183,13 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 - 아직 프레임당 약 20KB 할당이 남음. 남은 후보: HUD 글자 갱신(STEP 4 A-3에서 이벤트로), UI 매 프레임 할당 목록, 효과 실행 경로
 
 메뉴 진입 시 `LeftItemUI.Update` NullReferenceException: 11/30 `6d1c6673`에서 Claude가 `set_item`을 고칠 때 **수량 0인 새 항목은 추가하지 않게** 바꾼 것이 원인. `LeftItemUI`는 재화가 없으면 0개짜리 항목을 만든 뒤 `get_item`으로 읽는데, 항목이 안 생겨 null이 됨 (11/30에 테스트 재화 지급 `SetMoney(9999999)`를 지워서 재화가 없는 계정에서 드러남). 원래 동작(0개도 추가)으로 되돌림
+
+## 2026-12-05 — STEP 4 A단 완료 (구현: 본인)
+| 커밋 | 내용 |
+|---|---|
+| `3b0b5237` | A-1 `BattleFlow` (Core, 테스트 8/8). Claude는 이름·들여쓰기만 정리 |
+| `f891bec8` | A-2 `Stage`가 `BattleFlow`로 진행 (`StagePlaying` 코루틴, `SpawnEnemyByRound` 삭제, `left_time`은 읽기 전용) → **시간 초과가 패배로** |
+| `dea3dc92` 외 | A-3 `LeftTimeText`가 `SecondsLeftChanged`로 1초에 한 번 `SetText` (할당 0), 첫 Tick 전에도 전체 시간 표시 |
+
+- Unity Play 확인 (본인): 웨이브 전환·Round 글자, 승리·패배, 시간 초과 → 패배 (`MaxLeftTime` 3으로 확인 후 180 복구), 남은 시간 1초 갱신, 메뉴 null 오류 사라짐
+- Play 확인 중 측정기가 label `baseline`으로 남긴 3초짜리 전투 1행은 기준선 평균에 섞이지 않게 버림
