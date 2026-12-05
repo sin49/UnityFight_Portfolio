@@ -201,3 +201,7 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
   - 적 풀을 **id로** 재사용 → 같은 id의 변종을 섞으면 다른 변종 모습으로 재등장 (B-5-2에서 적 번호 기준으로 바꾸게 안내)
   - `GameCharacter.set_Character`가 `grade`를 정하기 전에 체력·공격력을 계산하고, 적은 `Grade` 0이라 첫 계산에서 레벨이 반영 안 됨 (`Initialized`에서 다시 계산할 때는 1로 바뀌어 반영). 변종은 레벨 대신 배율을 씀
 - 예시 데이터를 `Main0-3` → **`Main0-1`로 옮김** (본인 요청: 바로 들어갈 수 있게). `Main0-3`은 매핑·Addressables·계정 스테이지 목록에 없고, 다음 스테이지 해금이 번호 +1이라 `Main0-2`가 없으면 열리지 않음. `Main0-1`은 이미 열려 있고 등록돼 있어서 웨이브·적 목록만 바꿈 (보상·미션·스태미나는 그대로). `Main0-1`에 없던 `TerrainDataName`도 `Main0`으로 채움
+
+## 2026-12-06 — 스테이지 변종 아이콘, 테스트 중 전체 해금 (Claude)
+- `54121aae` 스테이지 설명 적 아이콘에 변종 반영 (본인이 시작, 나머지 마무리): 초상화 색, 보스는 `BOSS LV`, 팝업 이름은 `displayName` 우선
+- `DevSettings.UnlockAllStages`: 잠긴 스테이지 버튼도 보이게 함 (화면에서만, 계정의 `stagelock`은 그대로라 저장·서버 영향 없음). 에디터는 `Tools > Dev > Unlock All Stages` (기본 켜짐), Development Build는 켜짐, 릴리스는 항상 꺼짐. 영상 촬영 전에 끄고 확인할 것

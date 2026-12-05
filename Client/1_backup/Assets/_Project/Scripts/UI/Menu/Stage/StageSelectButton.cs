@@ -31,7 +31,7 @@ namespace menu
         {
             stageui = ui;
             this.d = d;
-            if (d.stagelock == true)
+            if (d.stagelock == true && !DevSettings.UnlockAllStages)   // 테스트 중에는 잠긴 스테이지도 보임 (DevSettings)
                 this.gameObject.SetActive(false);
           
             StageName.text =d.name;
