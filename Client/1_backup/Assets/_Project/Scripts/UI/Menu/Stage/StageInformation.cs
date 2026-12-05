@@ -43,6 +43,8 @@ public class EnemyVariant
     public float Scale => scale > 0f ? scale : 1f;
     public float HpRate => hpRate > 0f ? hpRate : 1f;
     public float AtkRate => atkRate > 0f ? atkRate : 1f;
+    // 기본 적과 다른 점이 하나라도 있으면 변종 (스테이지 설명에 표시)
+    public bool IsVariant => boss || HasTint || Scale != 1f || HpRate != 1f || AtkRate != 1f;
 }
 [Serializable]
 public class spawnInformation
