@@ -18,6 +18,7 @@ public class LeftTimeText : MonoBehaviour
     }
     private void Start()
     {
+        Show((int)Stage._stage.left_time);
         Stage._stage.SecondsLeftChanged += Show;
     }
     private void OnDestroy()
