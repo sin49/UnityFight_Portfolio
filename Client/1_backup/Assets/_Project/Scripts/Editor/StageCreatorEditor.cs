@@ -44,6 +44,33 @@ using DataExecute;
             stage.data.rewardlist = new List<StageReward>();
         if (stage.data.missionarray == null)
             stage.data.missionarray = new List<StageMission>();
+        if (stage.data.enemyVariants == null)
+            stage.data.enemyVariants = new List<EnemyVariant>();
+    }
+
+    // i번 적의 변종(색·크기·배율·보스). 목록이 짧으면 기본값으로 채워서 SpawnCharacterList와 번호를 맞춤 (AI 작성, 12/5)
+    void DrawVariant(int i)
+    {
+        var list = stage.data.enemyVariants ??= new List<EnemyVariant>();
+        while (list.Count <= i) list.Add(new EnemyVariant());
+        EnemyVariant v = list[i] ??= new EnemyVariant();
+
+        EditorGUI.indentLevel++;
+        bool tinted = EditorGUILayout.Toggle("색 바꾸기", v.HasTint);
+        if (tinted)
+        {
+            Color c = EditorGUILayout.ColorField("색", v.HasTint ? v.tint : Color.white);
+            c.a = 1f;   // a는 "색 바꾸기 켬" 표시로 씀
+            v.tint = c;
+        }
+        else v.tint = Color.clear;
+        v.scale = EditorGUILayout.FloatField("크기 배율", v.Scale);
+        v.hpRate = EditorGUILayout.FloatField("체력 배율", v.HpRate);
+        v.atkRate = EditorGUILayout.FloatField("공격력 배율", v.AtkRate);
+        v.boss = EditorGUILayout.Toggle("보스", v.boss);
+        if (v.boss)
+            v.displayName = EditorGUILayout.TextField("보스 이름 (HP 바)", v.displayName);
+        EditorGUI.indentLevel--;
     }
     public override void OnInspectorGUI()
     {
@@ -83,6 +110,7 @@ using DataExecute;
             stage.data = new StageInformation();
             stage.data.spawn = new List<spawnInformation>();
             stage.data.SpawnCharacterList = new List<CharacterData>();
+            stage.data.enemyVariants = new List<EnemyVariant>();
             stage.data.rewardlist = new List<StageReward>();
 
         }
@@ -129,6 +157,7 @@ using DataExecute;
                     }
                  
                     EditorGUILayout.PropertyField(data.FindPropertyRelative("LV"), new GUIContent("레벨"));
+                    DrawVariant(i);
 
                     if (GUILayout.Button("스폰 정보 생성"))
                     {
@@ -137,6 +166,8 @@ using DataExecute;
                     if (GUILayout.Button("삭제"))
                     {
                         stage.data.SpawnCharacterList.RemoveAt(i);
+                        if (i < stage.data.enemyVariants.Count)
+                            stage.data.enemyVariants.RemoveAt(i);   // 변종 목록도 같은 번호로 맞춤
                         for (int n = 0; n < stage.data.spawn.Count; n++)
                         {
                             if (stage.data.spawn[n].index == i)
@@ -160,6 +191,8 @@ using DataExecute;
             if (GUILayout.Button("등장 적 생성"))
             {
                 stage.data.SpawnCharacterList.Add(new CharacterData());
+                while (stage.data.enemyVariants.Count < stage.data.SpawnCharacterList.Count)
+                    stage.data.enemyVariants.Add(new EnemyVariant());
                 stage.data.spawn.Add(new spawnInformation(stage.data.SpawnCharacterList.Count - 1));
             }
         }

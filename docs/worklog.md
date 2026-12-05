@@ -193,3 +193,10 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 
 - Unity Play 확인 (본인): 웨이브 전환·Round 글자, 승리·패배, 시간 초과 → 패배 (`MaxLeftTime` 3으로 확인 후 180 복구), 남은 시간 1초 갱신, 메뉴 null 오류 사라짐
 - Play 확인 중 측정기가 label `baseline`으로 남긴 3초짜리 전투 1행은 기준선 평균에 섞이지 않게 버림
+
+## 2026-12-05 — 측정기 기본 끄기, 적 변종·보스 준비 (Claude)
+- `d3683cd1` `BattleMetricsRecorder`가 Play마다 생겨서 자동 재시도·Play 종료로 일반 플레이를 방해 → 기본 꺼짐, `Tools > Battle Metrics` 창에서 켜고 label 설정 (Development Build는 `BATTLE_METRICS` define)
+- 적 변종·보스 (본인 결정: 데이터 변종 방식, 보스만 연출 강화): `EnemyVariant`(색·크기·체력/공격 배율·보스·이름)를 `StageInformation.enemyVariants`에 `SpawnCharacterList`와 번호를 맞춰 추가, 스테이지 에디터 칸, `Main0-3` 예시 데이터 (`Main0-0`은 측정용이라 그대로). 게임 쪽 적용은 `step4-guide.md` B-5 (본인)
+- 찾은 것 (기존 코드):
+  - 적 풀을 **id로** 재사용 → 같은 id의 변종을 섞으면 다른 변종 모습으로 재등장 (B-5-2에서 적 번호 기준으로 바꾸게 안내)
+  - `GameCharacter.set_Character`가 `grade`를 정하기 전에 체력·공격력을 계산하고, 적은 `Grade` 0이라 첫 계산에서 레벨이 반영 안 됨 (`Initialized`에서 다시 계산할 때는 1로 바뀌어 반영). 변종은 레벨 대신 배율을 씀

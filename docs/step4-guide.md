@@ -302,6 +302,89 @@ Stage._stage.Begin(s);
 - [ ] 승리 → 보상 화면, 패배·시간 초과 → 패배 화면
 - [ ] 커밋 → 측정 label=`stage-split` (3회)
 
+## B-5. 적 변종·보스 (12/5 추가, B-4 다음, PvP 전)
+같은 `e00`(같은 프리팹·같은 행동)을 **색·크기·능력치만 바꿔** 다른 적처럼 쓰는 방식(팔레트 스왑). 보스는 크기·상단 HP 바·등장 연출로 구분.
+
+**🤖 이미 해 둔 것 (12/5)**
+- `StageInformation.enemyVariants`: `SpawnCharacterList`와 같은 번호끼리 짝인 목록. `VariantOf(i)`는 값이 없으면 `EnemyVariant.Default`를 줘서 **예전 스테이지 파일도 그대로 동작**
+- `EnemyVariant`: `tint`(a가 0이면 색 안 바꿈), `Scale`, `HpRate`, `AtkRate`(0이면 1로 읽음), `boss`, `displayName`
+- 스테이지 에디터: 적마다 "색 바꾸기·색·크기·체력·공격력 배율·보스·보스 이름" 칸. 적을 지우면 변종 목록도 같이 지움
+- 예시 데이터 `Main0-3`: 0번 일반, 1번 빨간 정예(크기 1.15, 체력 x2, 공격 x1.5), 2번 보스(보라, 크기 1.8, 체력 x12, 공격 x2.5). 웨이브 1: 일반 2 / 웨이브 2: 일반 2 + 정예 1 / 웨이브 3: 일반 1 + 정예 1 + 보스 1
+- `Main0-0`은 **측정용이라 그대로** 둠 (바꾸면 기준선과 비교가 안 됨)
+- B단 전에는 `break` 버그 때문에 웨이브마다 첫 규칙만 나와서 보스가 안 나와요. B-2까지 하면 나와요
+
+### B-5-1. `BattleSetup`에 변종 목록
+```csharp
+public readonly List<EnemyVariant> Variants = new List<EnemyVariant>();   // EnemyTypes와 같은 번호
+```
+`FromStage`에서 `EnemyTypes`를 넣은 다음: `for (int i = 0; i < enemyTypes.Count; i++) s.Variants.Add(info.VariantOf(i));`
+- PvP는 `Variants`를 비워 둬요. 쓰는 쪽에서 `i < Variants.Count ? Variants[i] : EnemyVariant.Default`
+
+### B-5-2. ⚠️ 풀 재사용 기준을 id → 적 번호로
+지금 `GetCharacterFromPullingList(information.id)`는 **id로** 꺼내요. 같은 `e00`이 일반·정예·보스로 섞이면 **죽은 보스가 일반 적 자리에 그대로(보라색·1.8배·체력 x12) 다시 나와요.**
+- `GameCharacter`에 `public int SpawnType = -1;` (어느 적 번호로 만들어졌는지)
+- `create_enemy`에서 `EnemySpawn`에 GameObject 대신 **적 번호**를 담고(`List<int>`), 꺼낼 때 `GetCharacterFromPullingList(type)`이 `a.SpawnType == type`으로 비교
+- 새로 `Instantiate`할 때만 `chr.SpawnType = type; chr.ApplyVariant(setup.Variants[type]);` → 풀에서 꺼낸 건 이미 그 변종이라 다시 적용할 필요 없음
+- 플레이어는 풀을 안 쓰니(`set_pulling`은 적만) 그대로
+
+### B-5-3. `GameCharacter.ApplyVariant(EnemyVariant v)`
+```csharp
+float hpRate = 1f, atkRate = 1f;
+public bool IsBoss { get; private set; }
+public string DisplayName => /* v.displayName이 비었으면 */ chr_name;
+
+public void ApplyVariant(EnemyVariant v)
+{
+    hpRate = v.HpRate; atkRate = v.AtkRate; IsBoss = v.boss;
+    transform.localScale = Vector3.one * v.Scale;
+    if (v.HasTint) chr_shader.SetBaseColor(v.tint);
+    // 지금 체력에 바로 반영 (Initialized가 이미 돈 뒤일 수 있음)
+    MAX_hp = Mathf.RoundToInt(MAX_hp * hpRate); current_hp = MAX_hp;
+    ATK = Mathf.RoundToInt(ATK * atkRate); current_atk = ATK;
+}
+```
+- **`Initialized()`(128줄 근처)도 배율을 곱하게:** 활성화될 때마다 `MAX_hp`, `ATK`를 다시 계산하거든요. 거기 두 줄 끝에 `* hpRate`, `* atkRate` (`Mathf.RoundToInt`로 감싸기). 안 하면 풀에서 다시 나온 정예·보스가 일반 체력이 됨
+- **색은 `ColorShaderManager`에 함수 하나 추가:** `public void SetBaseColor(Color c) { set_color(c); Original_Color = c; }`
+  - 피격 깜빡임이 끝나면 `Original_Color`로 돌아가요. 그래서 `Original_Color`까지 바꿔야 맞은 뒤에도 빨간색·보라색이 유지돼요 (셰이더 속성은 `_Color`)
+- 크기: 콜라이더·공격 사거리도 같이 커져요 (`distancenumber`는 그대로라 보스가 조금 멀리서 때리는 느낌이 날 수 있음. 플레이해 보고 조정)
+
+### B-5-4. 보스 HP 바 (화면 상단)
+`UI/Game/BossHpBar.cs` (새로): 체력바는 이미 `Character_observer`(`update_information(hp, chr)`) 방식이라 같은 걸 구현하면 돼요.
+```csharp
+public class BossHpBar : MonoBehaviour, Character_observer
+{
+    public Image Fill;  public TextMeshProUGUI NameText;
+    GameCharacter boss;
+    public void Bind(GameCharacter chr)
+    {
+        boss = chr; NameText.SetText(chr.DisplayName); gameObject.SetActive(true);
+        chr.AddObserver(this); update_information(chr.current_hp, chr);
+    }
+    public void update_information(int hp, GameCharacter chr)
+    {
+        Fill.fillAmount = (float)hp / chr.MAX_hp;
+        if (hp <= 0) gameObject.SetActive(false);   // (연출을 넣으면 여기서 사라지는 애니메이션)
+    }
+}
+```
+- `Stage`에 `public BossHpBar BossBar;` (씬의 UICanvas 위쪽에 배치), `create_enemy`에서 `if (chr.IsBoss) BossBar.Bind(chr);`
+- 기존 머리 위 체력바(`create_slider`)는 보스한테는 안 만들어도 돼요 (`if (!chr.IsBoss) create_slider(chr);`)
+
+### B-5-5. 보스 등장 연출 (강화)
+보스가 있는 웨이브에서만. `OnWaveRequested`에서 그 웨이브에 보스가 있는지 보고(`setup.Waves[wave-1].Enemies` 중 `Variants[i].boss`) 연출 코루틴을 돌려요. 후보 (골라서):
+- **경고 배너:** 라운드 글자 대신 "WARNING / BOSS" 배너 (빨간 띠가 좌우로 들어왔다 나감). `RoundText`와 같은 방식이라 쉬움
+- **보스 HP 바 등장:** 위에서 내려오거나 게이지가 0→가득 차오르는 애니메이션
+- **카메라:** 보스 쪽으로 잠깐 당겼다가 복귀 (`cameraMove`가 따라가는 대상을 잠깐 보스로)
+- **등장 크기 연출:** `localScale`을 0.6배 → 목표 크기로 튕기듯
+- 전투 일시정지(`Time.timeScale`)는 **쓰지 마세요.** 필살기 작업 때 `BattleTime`이 시간 정지를 맡을 거라, 지금 `timeScale`로 만들면 나중에 다시 바꿔야 해요. 연출 동안 적을 잠깐 못 움직이게 하려면 `active_enemy()`를 연출이 끝난 뒤 부르는 쪽이 간단해요
+
+### B-5-6. 확인
+- [ ] `Main0-3`: 웨이브 2에 빨간 정예, 웨이브 3에 보라 보스 + 상단 HP 바
+- [ ] 정예·보스가 맞은 뒤에도 색 유지 (피격 깜빡임 후)
+- [ ] **다시 하기 / 같은 스테이지 반복에서 일반 적이 보스 모습으로 나오지 않는지** (풀 재사용)
+- [ ] 보스를 잡으면 HP 바가 사라지고, 승리 판정 정상
+- [ ] `Main0-0` 그대로 (측정 비교용)
+
 ---
 
 # C단 (선택): 더 떼어내기
