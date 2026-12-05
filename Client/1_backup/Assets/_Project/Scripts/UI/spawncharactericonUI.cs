@@ -14,7 +14,7 @@ public class spawncharactericonUI : MonoBehaviour
     {
       
         string name = !string.IsNullOrEmpty(variant.displayName) ? variant.displayName
-            : variant.IsVariant ? data.Name + " (변종)" : data.Name;
+            : variant.IsVariant ? data.Name + " 변종" : data.Name;
         GameManager.instance.ActiveChrPopUp(name, this.transform);
     }
     protected virtual void Awake()
@@ -36,9 +36,7 @@ public class spawncharactericonUI : MonoBehaviour
     }
     void updateUI()
     {
-        LVText.text = variant.boss ? "BOSS LV" + data.LV
-            : variant.IsVariant ? "변종 LV" + data.LV
-            : "LV" + data.LV;
+        LVText.text = variant.boss ? "BOSS LV" + data.LV : "LV" + data.LV;
         portrait.sprite = data.charactersprite;
     }
 
