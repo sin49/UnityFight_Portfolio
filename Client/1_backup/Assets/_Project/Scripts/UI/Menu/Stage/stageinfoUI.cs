@@ -93,12 +93,12 @@ namespace menu
             StageNameText.text = info.name;
             needstaminaText.text = $"필요 스테미나 :{info.StaminaNeed}";
             int n = 0;
-            foreach (CharacterData d in info.SpawnCharacterList)
+            for (int i = 0; i < info.SpawnCharacterList.Count; i++)
             {
-                n += d.LV;
+                n += info.SpawnCharacterList[i].LV;
                 var a = PullingCharacterIcon();
                 a.transform.SetParent(Enemylist);
-                a.SetData(d);
+                a.SetData(info.SpawnCharacterList[i], info.VariantOf(i));
             }
             foreach(StageReward s in info.rewardlist)
             {
