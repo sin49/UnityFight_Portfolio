@@ -1,0 +1,5 @@
+﻿[BattleMetrics] most frequent logs during recording:
+  3 × [Warning] Game object with animator is inactive
+  1 × [Log] [BattleMetrics] recording 'struct-target' for 10s
+  1 × [Log] 라운드 종료
+  1 × [Log] Reward+=I01

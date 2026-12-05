@@ -4,14 +4,26 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+
 public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 {
+
+
 
     public readonly CharacterRoster roster = new CharacterRoster();
     public TargetSelector Targets { get; set; }
 
     public GameObject PullingChrObjList;
     public Stack<GameCharacter> PullingChrList = new Stack<GameCharacter>();
+
+    private void Update()
+    {
+        if(battlerunnig)
+        {
+            flow.Tick(Time.deltaTime, PlayerCreated.Count, EnemyCreated.Count);
+            TerrainGenerate();
+        }
+    }
     public void AddPullingChrList(GameCharacter character)
     {
         character.transform.SetParent(Stage._stage.PullingChrObjList.transform);
@@ -116,7 +128,15 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     #endregion
 
     #region 스테이지 진행
-    public float left_time;
+
+
+    BattleFlow flow;
+
+    bool battlerunnig;
+
+    public event System.Action<int> SecondsLeftChanged;
+
+    public float left_time => flow != null ? flow.TimeLeft : MaxLeftTime;
     float MaxLeftTime = 180;
     public GameObject UICanvas;
     public GameObject StartText;
@@ -129,7 +149,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     public TextMeshProUGUI RoundText;
     public int current_round_number = 0;
     public float WaveChangeWaitTIme = 3.5f;
-    public bool WaveCleared;
+
     public void ReTryStage()
     {
         Time.timeScale = 1;
@@ -200,7 +220,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     void initializeStage()
     {
         StartText.gameObject.SetActive(true);
-        left_time = MaxLeftTime;
+
         current_round_number = 1;
         Pause_Canvas.gameObject.SetActive(true);
         initailizeField();
@@ -225,10 +245,50 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         }
         return true;
     }
+    void OnWaveRequested(int wave)
+    {
+        current_round_number = wave;
+        create_enemy_List(wave);
+        create_enemy();
+        if(wave> 1)
+        {
+        active_enemy();
+        }
+    }
+    void OnWaveCleared(int wave)
+    {
+        current_round_number=wave+ 1;
+        notifyObserver();
+        RoundText.text="Round "+(wave+ 1) + "/" + info.waveNumber;
+        RoundText.gameObject.SetActive(true);
+    }
+    void OnBattleEnded(BattleResult result)
+    {
+        battlerunnig = false;
+        DeActiveCharacter();
+        UICanvas.SetActive(false);
+        font_Canvas.gameObject.SetActive(false);
+        slider_Canvas.gameObject.SetActive(false);
+        Pause_Canvas.gameObject.SetActive(false);
+        if(result == BattleResult.Win)
+        {
+            StageClear();
+        }
+        else
+        {
+            LoseCanvas.SetActive(true);
+        }
+    }
     IEnumerator StageStarter()
     {
         yield return create_player();
-        yield return SpawnEnemyByRound(current_round_number);
+        flow= new BattleFlow(info.waveNumber, MaxLeftTime, WaveChangeWaitTIme);
+        flow.WaveRequested += OnWaveRequested;
+        flow.WaveCleared += OnWaveCleared;
+        flow.SecondsLeftChanged += s => SecondsLeftChanged?.Invoke(s);
+        flow.Ended += OnBattleEnded;
+        flow.Start();
+
         UICanvas.SetActive(true);
         StartText.gameObject.SetActive(true);
 
@@ -237,7 +297,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         yield return new WaitForSeconds(0.75f);
         active_player();
         active_enemy();
-        StartCoroutine(StagePlaying());
+        battlerunnig = true;
     }
     void DeActiveCharacter()
     {
@@ -250,66 +310,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             enemy.deactive_chr();
         }
     }
-    IEnumerator SpawnEnemyByRound(int n)
-    {
-        yield return create_enemy_List(n);
-        yield return create_enemy();
-    }
-    IEnumerator StagePlaying()
-    {
-        while (true)
-        {
-            yield return null;
-            left_time -= Time.deltaTime;
-            if (left_time <= 0)
-            {
-                left_time = 0;
-                break;
-            }
-            TerrainGenerate();
-            if (EnemyCreated.Count == 0)
-            {
-                WaveCleared = true;
-                if (current_round_number == info.waveNumber)
-                {
-                    DeActiveCharacter();
-                    UICanvas.SetActive(false);
-                    font_Canvas.gameObject.SetActive(false);
-                    slider_Canvas.gameObject.SetActive(false);
-                    Pause_Canvas.gameObject.SetActive(false);
-                    StageClear();
-                    yield break;
-                }
-                else
-                {
-                    current_round_number++;
-                    notifyObserver();
-                   
-                    RoundText.text = "Round " + current_round_number + "/" + info.waveNumber;
-                    RoundText.gameObject.SetActive(true);
-                    yield return new WaitForSeconds(WaveChangeWaitTIme);
-                    WaveCleared = false;
-               
-                }
-
-                yield return StartCoroutine(SpawnEnemyByRound(current_round_number));
-                active_enemy();
-
-            }
-            else if (PlayerCreated.Count == 0)
-            {
-                DeActiveCharacter();
-                UICanvas.SetActive(false);
-                font_Canvas.gameObject.SetActive(false);
-                slider_Canvas.gameObject.SetActive(false);
-                Pause_Canvas.gameObject.SetActive(false);
-                LoseCanvas.SetActive(true);
-                yield break;
-            }
-
-        }
-        StageClear();
-    }
+    
     StageMission stagemisionClear(StageMission s)
     {
         switch (s.mission)
