@@ -63,7 +63,7 @@
 - [ ] 🎯 UI·이펙트·배경 등 → 🤖 컴파일·Addressables 경로·missing reference 검사
 
 ### 10. 마무리 → 지원
-- [ ] 🎯 최종 측정 label=`final` → 🤖 README 측정표·구조도·버그 표·작업 기록
+- [ ] 🎯 최종 측정 label=`final` (측정기는 기본 꺼짐: `Tools > Battle Metrics`에서 켜고 label 입력 → Play → `Main0-0` → 끝나면 끄기) → 🤖 README 측정표·구조도·버그 표·작업 기록
 - [ ] 🎯 영상 촬영 ([`submission/video-plan.md`](./submission/video-plan.md))
 - [ ] 🎯 README 검토 → 푸시 → 태그 → **크니브**, 기어세컨드 지원
 

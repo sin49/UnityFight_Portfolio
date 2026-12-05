@@ -1,5 +1,5 @@
 // Measurement tool written by AI (Claude) for before/after comparison.
-// it only creates itself (and records) in the Editor and Development Builds.
+// Off by default: turn it on in Tools > Battle Metrics (Editor) or with BATTLE_METRICS in a Development Build.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -56,16 +56,28 @@ public class BattleMetricsRecorder : MonoBehaviour
     int gcCollectionsAtStart, actionsAtStart;
     DateTime startedAt;
 
+    // 12/5: 기본은 꺼짐. 예전에는 Play할 때마다 생겨서 자동 재시도·Play 종료가 일반 플레이를 방해했음.
+    // 에디터: Tools > Battle Metrics 창에서 켜고 label을 정함 (EditorPrefs에 저장, Play 전에 설정)
+    // Development Build: Scripting Define Symbols에 BATTLE_METRICS를 넣었을 때만
+    public const string EnabledPrefKey = "UnityFight.BattleMetrics.Enabled";
+    public const string LabelPrefKey = "UnityFight.BattleMetrics.Label";
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void AutoCreate()
     {
-#if !(UNITY_EDITOR || DEVELOPMENT_BUILD)
-        return;
+#if UNITY_EDITOR
+        if (!UnityEditor.EditorPrefs.GetBool(EnabledPrefKey, false)) return;
+        string startLabel = UnityEditor.EditorPrefs.GetString(LabelPrefKey, "baseline");
+#elif DEVELOPMENT_BUILD && BATTLE_METRICS
+        string startLabel = "build";
 #else
+        return;
+#endif
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && BATTLE_METRICS)
         if (FindAnyObjectByType<BattleMetricsRecorder>() != null) return;
         var go = new GameObject("[BattleMetricsRecorder]");
         DontDestroyOnLoad(go);
-        go.AddComponent<BattleMetricsRecorder>();
+        go.AddComponent<BattleMetricsRecorder>().label = startLabel;
 #endif
     }
 
