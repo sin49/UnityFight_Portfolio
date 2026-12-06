@@ -32,3 +32,7 @@ tests/**/obj/
 Server/**/bin/
 Server/**/obj/
 Client/1_backup/obj/
+
+# Unity crash recovery scenes (Assets/_Recovery)
+/[Cc]lient/**/[Aa]ssets/_Recovery/
+/[Cc]lient/**/[Aa]ssets/_Recovery.meta
