@@ -1,20 +1,36 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+
 
 
 public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 {
 
 
-
+    BattleSetup Setup;
     public readonly CharacterRoster roster = new CharacterRoster();
     public TargetSelector Targets { get; set; }
 
     public GameObject PullingChrObjList;
     public Stack<GameCharacter> PullingChrList = new Stack<GameCharacter>();
+
+    public void Begin(BattleSetup setup)
+    {
+        Setup = setup;
+        info = setup.Stage;
+        Players = setup.Players;
+        Enemies = setup.EnemyTypes;
+        PlayerDatas = setup.PlayerDatas;
+        if(setup.Terrain != null)
+        {
+            Terrain = setup.Terrain;
+        }
+        initializeStage();
+        StartCoroutine(StageStarter());
+
+    }
 
     private void Update()
     {
@@ -136,7 +152,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     public event System.Action<int> SecondsLeftChanged;
 
-    public float left_time => flow != null ? flow.TimeLeft : MaxLeftTime;
+    public float left_time => flow != null ? flow.TimeLeft : Setup!=null? Setup.TimeLimit:MaxLeftTime;
     float MaxLeftTime = 180;
     public GameObject UICanvas;
     public GameObject StartText;
@@ -152,6 +168,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     public void ReTryStage()
     {
+        if (Setup.Stage == null)
+        {
+            BackStage();
+            return;
+        }
+
         Time.timeScale = 1;
         if (GameManager.instance.Account.Stamina >= info.StaminaNeed)
             LoadManager.instance.ReLoadGame(info, Enemies, Players, PlayerDatas, Terrain);
@@ -168,55 +190,11 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     }
     public void ResetStage(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdata,GameObject Terrain)
     {
-        this.Enemies = characters;
-        this.info = info;
-        this.Players = Players;
-        
-        PlayerDatas = playerdata;
-        this.Terrain = Terrain;
-        initializeStage();
-        StartCoroutine(StageStarter());
+        Begin(BattleSetup.FromStage(info, Players, characters, playerdata, Terrain));
     }
 
-    public void setStage(StageInformation info, List<GameObject> charcters, PlayerData[] playerdata, int playernumber,GameObject Terrain)
-    {
-        this.Players = new List<GameObject>();
-        PlayerDatas = playerdata;
-
-        for (int i = 0; i < playernumber; i++)
-        {
-
-            Players.Add(charcters[0]);
-            charcters.RemoveAt(0);
-        }
-        this.Enemies = charcters;
-        this.info = info;
-        if (Terrain != null)
-        {
-           this.Terrain = Terrain;
-        }
-
-        initializeStage();
-        StartCoroutine(StageStarter());
-    }
-
-    public void setStage(StageInformation info, List<GameObject> charcters, PlayerData[] playerdata,int playernumber)
-    {
-        this.Players = new List<GameObject>();
-        PlayerDatas = playerdata;
   
-        for (int i = 0; i < playernumber; i++)
-        {
-
-            Players.Add(charcters[0]);
-            charcters.RemoveAt(0);
-        }
-        this.Enemies = charcters;
-        this.info = info;
-
-        initializeStage();
-        StartCoroutine(StageStarter());
-    }
+    
     void initializeStage()
     {
         StartText.gameObject.SetActive(true);
@@ -259,7 +237,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     {
         current_round_number=wave+ 1;
         notifyObserver();
-        RoundText.text="Round "+(wave+ 1) + "/" + info.waveNumber;
+        RoundText.text="Round "+(wave+ 1) + "/" + Setup.Waves.Count;
         RoundText.gameObject.SetActive(true);
     }
     void OnBattleEnded(BattleResult result)
@@ -270,7 +248,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         font_Canvas.gameObject.SetActive(false);
         slider_Canvas.gameObject.SetActive(false);
         Pause_Canvas.gameObject.SetActive(false);
-        if(result == BattleResult.Win)
+        if(Setup.Finished != null)
+        {
+            Setup.Finished(result);
+            return;
+        }
+        if (result == BattleResult.Win)
         {
             StageClear();
         }
@@ -278,11 +261,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         {
             LoseCanvas.SetActive(true);
         }
+
     }
     IEnumerator StageStarter()
     {
         yield return create_player();
-        flow= new BattleFlow(info.waveNumber, MaxLeftTime, WaveChangeWaitTIme);
+        flow= new BattleFlow(Setup.Waves.Count, Setup.TimeLimit, WaveChangeWaitTIme);
         flow.WaveRequested += OnWaveRequested;
         flow.WaveCleared += OnWaveCleared;
         flow.SecondsLeftChanged += s => SecondsLeftChanged?.Invoke(s);
@@ -444,19 +428,15 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     {
         if (EnemySpawn == null)
             EnemySpawn = new List<GameObject>();
-        else
+        
             EnemySpawn.Clear();
 
-        for (int i = 0; i < info.spawn.Count; i++)
+        foreach(int index in Setup.Waves[roundnumber - 1].Enemies)
         {
-            if (info.spawn[i].round != roundnumber)
-                continue;
-            for (int n = 0; n < info.spawn[i].number; n++)
-            {
-                EnemySpawn.Add(Enemies[info.spawn[i].index]);
-            }
-            break;
+            EnemySpawn.Add(Enemies[index]);
         }
+
+      
         return true;
     }
     bool create_enemy( )

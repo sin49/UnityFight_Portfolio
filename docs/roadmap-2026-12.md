@@ -20,8 +20,9 @@
 
 ### 2. STEP 4 A·B ([`step4-guide.md`](./step4-guide.md))
 - [x] A-1 `BattleFlow`
-- [ ] 🎯 A-2 `Stage`가 `BattleFlow`로 → A-3 HUD 이벤트 (`LeftTimeText`, `LeftRoundText`)
-- [ ] 🎯 B단 `BattleSetup` + `Stage.Begin(setup)` 입구 하나로
+- [x] 🎯 A-2 `Stage`가 `BattleFlow`로 → A-3 HUD 이벤트 (`LeftTimeText`)
+- [x] 🎯 B단 `BattleSetup` + `Stage.Begin(setup)` 입구 하나로 (12/7 커밋, **Play 확인은 나중에 한꺼번에**)
+  - 같이 함: PvP 로딩 `LoadPvP`/`loadingPvPsceneAsync`, 스테이지·PvP 공통 로딩 `LoadBattleCharacters`
 - 같이 해결되는 버그: 시간 초과가 승리, 웨이브에 적 한 종류, "다시 하기" 지형
 
 ### 2-1. 적 변종·보스 (B단 바로 다음, [`step4-guide.md` B-5](./step4-guide.md))

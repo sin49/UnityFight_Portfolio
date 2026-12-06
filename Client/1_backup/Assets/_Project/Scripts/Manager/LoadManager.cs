@@ -381,78 +381,97 @@ public partial class LoadManager : MonoBehaviour
         
         StartCoroutine(loadingGamesceneAsync(stagedata,info, players));
     }
+    public void LoadPvP(S_PvpOpponent opponent, PlayerData[] players)
+    {
+        SceneManager.LoadScene("Loading");
+        selectstage = "PvP";
 
+        StartCoroutine(loadingPvPsceneAsync(opponent, players));
+    }
+
+    IEnumerator LoadBattleCharacters(PlayerData[] players, IReadOnlyList<CharacterData> enemies, string terrainName,BattleLoadResult result)
+    {
+        var ids=new List<string>();
+        int playerCount = 0;
+        foreach(PlayerData p in players)
+        {
+            if (p == null) break;
+
+            ids.Add(p.id);
+            playerCount++;
+        }
+        foreach(CharacterData e in enemies)
+        {
+            ids.Add(e.id);
+        }
+        List<GameObject> loaded = null;
+
+        PushLoadTerrainRequest(terrainName, (data) => result.Terrain = data);
+        PushCharactersloadrequest(ids, list => loaded = list);
+        PushCharacterdbsLoadRequest(ids, list =>
+        {
+            for (int i = 0; i < playerCount; i++)
+            {
+                loaded[i].GetComponent<GameCharacter>().set_Character(list[i], players[i]);
+
+            }
+            for (int i = playerCount; i < list.Count; i++)
+                loaded[i].GetComponent<GameCharacter>().set_Character(list[i], enemies[i - playerCount]);
+        }
+
+        );
+        PushCharacteranimatorsloadrequest(ids, list =>
+        {
+            for (int i = 0; i < list.Count; i++)    
+                loaded[i].GetComponent<GameCharacter>().setAnimation(list[i]);
+        });
+        PushCharacterSFX("Hit", clip =>
+        {
+            foreach (GameObject obj in loaded)
+                if (obj.TryGetComponent(out Character_Audio_Player audio))
+                    audio.HitClip = clip;
+        });
+        yield return StartCoroutine(processQueueAsync());
+        result.Characters = loaded;
+        result.PlayerCount = playerCount;
+
+    }
+    const string PvpTerrainName = "Main0";   // PvP는 스테이지 정보가 없어 지형을 고정
+    const float PvpTimeLimit = 90f;          // 시간 초과 = 공격 실패
+    IEnumerator loadingPvPsceneAsync(S_PvpOpponent opponent, PlayerData[] players)
+    {
+
+
+        var r = new BattleLoadResult();
+        yield return StartCoroutine(LoadBattleCharacters(players, opponent.Deck, PvpTerrainName, r));
+        yield return StartCoroutine(loadingsceneAsync(StageSceneName));
+        yield return new WaitUntil(() => Stage._stage != null);
+
+        var s = new BattleSetup { PlayerDatas = players, Terrain = r.Terrain, TimeLimit = PvpTimeLimit };
+        s.Players.AddRange(r.Players());
+        s.EnemyTypes.AddRange(r.Enemies());
+        var wave = new BattleWave();
+        for (int i = 0; i < s.EnemyTypes.Count; i++) wave.Enemies.Add(i);
+        s.Waves.Add(wave);
+
+        string opponentUid = opponent.OpponentUID;
+        s.Finished = result => OnPvPFinished(opponentUid, result == BattleResult.Win);
+        Stage._stage.Begin(s);
+    }
+
+    void OnPvPFinished(string opponentUid,bool win)
+    {
+        BackMainMenu(null);
+    }
     IEnumerator loadingGamesceneAsync(StageData stagedata, StageInformation info, PlayerData[] players)
     {
 
-        List<string> CharacterID = new List<string>();
-
-        int playernumber = 0;
-        foreach (PlayerData data in players)
-        {
-            if (data == null)
-                break;
-            else
-            {
-                CharacterID.Add(data.id);
-                playernumber++;
-            }
-        }
-
-        foreach (CharacterData data in info.SpawnCharacterList)
-        {
-            CharacterID.Add(data.id);
-        }
-        List<GameObject> loadedcharacter = new List<GameObject>();
-
-        GameObject Terrain=null;
-        PushLoadTerrainRequest(info.TerrainDataName, (data) => Terrain = data);
-        PushCharactersloadrequest(CharacterID, (list) =>
-        {
-
-            loadedcharacter = list;
-        });
-        PushCharacterdbsLoadRequest(CharacterID,
-                (list) =>
-                {
-                    for (int i = 0; i < playernumber; i++)
-                    {
-                        loadedcharacter[i].GetComponent<GameCharacter>().set_Character(list[i], players[i]);
-                    }
-                    for (int i = playernumber; i < list.Count; i++)
-                    {
-                        loadedcharacter[i].GetComponent<GameCharacter>().set_Character(list[i], info.SpawnCharacterList[i - playernumber]);
-                    }
-                });
-        PushCharacteranimatorsloadrequest(CharacterID, (List) =>
-        {
-            for (int i = 0; i < playernumber; i++)
-            {
-                loadedcharacter[i].GetComponent<GameCharacter>().setAnimation(List[i]);
-            }
-            for (int i = playernumber; i < List.Count; i++)
-            {
-                loadedcharacter[i].GetComponent<GameCharacter>().setAnimation(List[i]);
-            }
-        });
-        PushCharacterSFX("Hit", (Sounds) =>
-        {
-            Character_Audio_Player AudioPlayer;
-            foreach (GameObject obj in loadedcharacter)
-            {
-                if (obj.TryGetComponent<Character_Audio_Player>(out AudioPlayer))
-                {
-                    AudioPlayer.HitClip = Sounds;
-                }
-            }
-        });
-
-        yield return StartCoroutine(processQueueAsync());
-
+        var r = new BattleLoadResult();
+        yield return StartCoroutine(LoadBattleCharacters(players, info.SpawnCharacterList, info.TerrainDataName, r));
         yield return StartCoroutine(loadingsceneAsync(StageSceneName));
+        yield return new WaitUntil(() => Stage._stage != null);
 
-        ; yield return new WaitUntil(() => Stage._stage != null);
-        Stage._stage.setStage(info, loadedcharacter, players, playernumber,Terrain);
+        Stage._stage.Begin(BattleSetup.FromStage(info, r.Players(), r.Enemies(), players, r.Terrain));
 
     }
 
@@ -511,5 +530,16 @@ public partial class LoadManager : MonoBehaviour
         }
        
         selectstage = null;
+    }
+
+    // LoadBattleCharacters 결과: 앞쪽 PlayerCount개 = 내 캐릭터, 나머지 = 적
+    sealed class BattleLoadResult
+    {
+        public List<GameObject> Characters;
+        public int PlayerCount;
+        public GameObject Terrain;
+
+        public List<GameObject> Players()=> Characters.GetRange(0, PlayerCount);
+        public List<GameObject> Enemies() => Characters.GetRange(PlayerCount, Characters.Count - PlayerCount);
     }
 }

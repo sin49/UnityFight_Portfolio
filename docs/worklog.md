@@ -205,3 +205,11 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 ## 2026-12-06 — 스테이지 변종 아이콘, 테스트 중 전체 해금 (Claude)
 - `54121aae` 스테이지 설명 적 아이콘에 변종 반영 (본인이 시작, 나머지 마무리): 초상화 색, 보스는 `BOSS LV`, 팝업 이름은 `displayName` 우선
 - `DevSettings.UnlockAllStages`: 잠긴 스테이지 버튼도 보이게 함 (화면에서만, 계정의 `stagelock`은 그대로라 저장·서버 영향 없음). 에디터는 `Tools > Dev > Unlock All Stages` (기본 켜짐), Development Build는 켜짐, 릴리스는 항상 꺼짐. 영상 촬영 전에 끄고 확인할 것
+
+## 2026-12-07 — STEP 4 B단 (본인), 정리 (Claude)
+- 본인: `Battle/RunTime/BattleSetup.cs` (`BattleSetup`, `BattleWave`, `FromStage`), `Stage.Begin(BattleSetup)` 입구 하나로 (`setStage` 2개 삭제, `ResetStage`는 `Begin` 한 줄), 웨이브 적 목록을 setup에서 → **웨이브에 적 한 종류만 나오던 `break` 버그 해결**, `Finished` 콜백(PvP), `ReTryStage` PvP 가드
+- 본인: `LoadManager.LoadPvP` / `loadingPvPsceneAsync` (상대 덱 → 웨이브 1개, 시간 초과 = 패배), 스테이지와 PvP의 같은 로딩 부분을 `LoadBattleCharacters`로 뺌 (`IReadOnlyList<CharacterData>`로 `List<PlayerData>`를 복사 없이 받음)
+- 체크에서 찾은 것: 공통 함수에 캐릭터 prefab 요청(`loaded = list`)이 빠져 있었음 (컴파일은 되지만 시작하면 NRE) → 본인이 추가
+- Claude: PvP 상수 `PvpTerrainName`/`PvpTimeLimit`, 지역 변수 이름, `BattleLoadResult`를 `LoadManager` 안으로. `.gitignore`에 `Assets/_Recovery`
+- **Play 확인 안 함** (본인 결정: 나중에 한꺼번에). 볼 것: `Main0-0` 정상, `Main0-1` 정예·보스 같은 웨이브, 다시 하기
+- PvP `OnPvPFinished`는 아직 메뉴 복귀만 (결과 보고는 PvP UI 단계)
