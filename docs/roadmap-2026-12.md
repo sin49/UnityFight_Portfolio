@@ -16,7 +16,7 @@
 ## 순서
 
 ### 1. 측정 `struct-target` (Stage를 바꾸기 전에)
-- [ ] 🎯 3회 → 🤖 `tools/measure/compare.py baseline struct-target`
+- [x] 🎯 3회 → 🤖 `tools/measure/compare.py baseline struct-target` (12/4, `worklog.md`)
 
 ### 2. STEP 4 A·B ([`step4-guide.md`](./step4-guide.md))
 - [x] A-1 `BattleFlow`
@@ -27,7 +27,8 @@
 
 ### 2-1. 적 변종·보스 (B단 바로 다음, [`step4-guide.md` B-5](./step4-guide.md))
 - [x] 🤖 `EnemyVariant` 데이터(색·크기·체력/공격 배율·보스), 스테이지 에디터 칸, 예시 `Main0-1` (일반·빨간 정예·보라 보스)
-- [ ] 🎯 풀 재사용 기준을 id → 적 번호로 (안 하면 보스 모습의 일반 적이 나옴), `ApplyVariant`, 상단 보스 HP 바, 보스 등장 연출
+- [x] 🎯 B-5-1 `BattleSetup.Variants`, B-5-2 풀 재사용 기준을 id → 적 번호로 (12/8 `6bb22d33`)
+- [ ] 🎯 B-5-3 `ApplyVariant` → B-5-4 상단 보스 HP 바 → B-5-5 보스 등장 연출 → B-5-6 확인 (B단 Play 확인도 같이)
 - 방식 결정 (12/5): 새 캐릭터 id 대신 데이터 변종(팔레트 스왑). 보스만 크기·HP 바·등장 연출로 강화
 
 ### 3. PvP 클라이언트
