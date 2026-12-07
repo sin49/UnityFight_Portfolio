@@ -16,7 +16,7 @@
 ## 순서
 
 ### 1. 측정 `struct-target` (Stage를 바꾸기 전에)
-- [x] 🎯 3회 → 🤖 `tools/measure/compare.py baseline struct-target` (12/4, `worklog.md`)
+- [x] 🎯 3회 → 🤖 `tools/measure/compare.py baseline struct-target` (12/5, `worklog.md`)
 
 ### 2. STEP 4 A·B ([`step4-guide.md`](./step4-guide.md))
 - [x] A-1 `BattleFlow`
