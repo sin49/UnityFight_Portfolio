@@ -70,6 +70,8 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
     }
     #region 캐릭터
 
+    public int SpawnType=-1;
+
     public string ID;
     public string chr_name;
     public Sprite chr_sprite;

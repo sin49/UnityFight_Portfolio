@@ -213,3 +213,10 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 - Claude: PvP 상수 `PvpTerrainName`/`PvpTimeLimit`, 지역 변수 이름, `BattleLoadResult`를 `LoadManager` 안으로. `.gitignore`에 `Assets/_Recovery`
 - **Play 확인 안 함** (본인 결정: 나중에 한꺼번에). 볼 것: `Main0-0` 정상, `Main0-1` 정예·보스 같은 웨이브, 다시 하기
 - PvP `OnPvPFinished`는 아직 메뉴 복귀만 (결과 보고는 PvP UI 단계)
+
+## 2026-12-08 — B-5-1, B-5-2 (본인), 이름 정리 (Claude)
+- B-5-1: `BattleSetup.Variants` + `VariantOf(type)` (PvP처럼 비어 있으면 기본값), `FromStage`에서 적 번호마다 채움
+- B-5-2: 적 풀 재사용 기준을 id → 적 번호(`GameCharacter.SpawnType`). `EnemySpawn`은 `List<int>`, 새로 만들 때만 `SpawnType` 기록
+  - 같이 고친 기존 버그: `GetCharacterFromPullingList`가 `Pop`하면서 `n < Count`로 돌아 **풀의 절반만 검사**했고, 부를 때마다 임시 List를 할당 → `Stack`을 `List`로 바꾸고 뒤에서부터 찾기 (할당 없음)
+- 체크에서 찾은 것: `create_enemy`에서 `?? Instantiate`가 빠져 첫 적부터 NRE → 본인이 `if (chr == null)` 블록 추가
+- 컴파일 3/3, Core 31/31, Probe 13/13. Play 확인은 B-5 끝나고 한꺼번에

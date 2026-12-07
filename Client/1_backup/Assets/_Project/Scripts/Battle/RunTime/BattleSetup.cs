@@ -18,13 +18,20 @@ public sealed class BattleSetup
     public StageInformation Stage;        
     public System.Action<BattleResult> Finished;   
 
+    public readonly List<EnemyVariant> Variants = new List<EnemyVariant>();   // EnemyTypes와 같은 번호끼리 짝 (PvP는 비어 있음)
 
+    public EnemyVariant VariantOf(int type) => type < Variants.Count ? Variants[type] : EnemyVariant.Default;
     public static BattleSetup FromStage(StageInformation info, List<GameObject> players, List<GameObject> enemyTypes,
                                         PlayerData[] playerDatas, GameObject terrain)
     {
         var s = new BattleSetup { Stage = info, PlayerDatas = playerDatas, Terrain = terrain };
         s.Players.AddRange(players);
         s.EnemyTypes.AddRange(enemyTypes);
+        for(int i=0; i <enemyTypes.Count; i++)
+        {
+            
+            s.Variants.Add(info.VariantOf(i));
+        }
         for (int round = 1; round <= info.waveNumber; round++)
         {
             var wave = new BattleWave();

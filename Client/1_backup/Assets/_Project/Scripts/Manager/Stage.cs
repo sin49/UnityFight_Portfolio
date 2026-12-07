@@ -14,7 +14,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     public TargetSelector Targets { get; set; }
 
     public GameObject PullingChrObjList;
-    public Stack<GameCharacter> PullingChrList = new Stack<GameCharacter>();
+    public List<GameCharacter> PullingChrList = new List<GameCharacter>();
 
     public void Begin(BattleSetup setup)
     {
@@ -44,29 +44,24 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     {
         character.transform.SetParent(Stage._stage.PullingChrObjList.transform);
     
-        PullingChrList.Push(character);
+        PullingChrList.Add(character);
     }
-    public GameCharacter GetCharacterFromPullingList(string uid)
+    public GameCharacter GetCharacterFromPullingList(int type)
     {
-        List<GameCharacter> tmplist=new List<GameCharacter> ();
-        for(int n = 0; n < PullingChrList.Count; n++)
+        
+        for (int i = PullingChrList.Count - 1; i >= 0; i--)
         {
-            var a=PullingChrList.Pop ();
-            if (a.information.id == uid)
+           var c=PullingChrList[i];
+            if (c.SpawnType == type)
             {
-                tmplist.Reverse();
-                foreach(GameCharacter obj in tmplist)
-                    PullingChrList.Push(obj);
-                a.name = a.name + "+";
-                a.gameObject.SetActive(true);
-                return a;
+                PullingChrList.RemoveAt(i);
+                c.name += "+";
+
+                c.gameObject.SetActive(true);
+                return c;
             }
-            else
-                tmplist.Add(a);
         }
-        tmplist.Reverse();
-        foreach (GameCharacter obj in tmplist)
-            PullingChrList.Push(obj);
+
         return null;
 
     }
@@ -393,7 +388,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     #region 캐릭터 생성
 
-    List<GameObject> EnemySpawn;
+    List<int> EnemySpawn;
     public spawn_point Player_spawn_point;
     public spawn_point Enemy_spawn_point;
      List<GameObject> Enemies;
@@ -427,14 +422,11 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     bool create_enemy_List(int roundnumber)
     {
         if (EnemySpawn == null)
-            EnemySpawn = new List<GameObject>();
+            EnemySpawn = new List<int>();
         
             EnemySpawn.Clear();
 
-        foreach(int index in Setup.Waves[roundnumber - 1].Enemies)
-        {
-            EnemySpawn.Add(Enemies[index]);
-        }
+      EnemySpawn.AddRange(Setup.Waves[roundnumber - 1].Enemies);
 
       
         return true;
@@ -451,8 +443,14 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         Enemy_spawn_point.reset_spawn_index();
         for (int n = 0; n < EnemySpawn.Count; n++)
         {
+            int type=EnemySpawn[n];
 
-            GameCharacter chr = GetCharacterFromPullingList(EnemySpawn[n].GetComponent<GameCharacter>().information.id) ?? Instantiate(EnemySpawn[n]).GetComponent<GameCharacter>();
+            GameCharacter chr = GetCharacterFromPullingList(type);
+            if(chr==null)
+            {
+                chr = Instantiate(Enemies[type]).GetComponent<GameCharacter>();
+                chr.SpawnType = type;
+            }
             
             chr.T = Team.Enemy;
             chr.gameObject.layer = 7;
