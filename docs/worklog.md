@@ -220,3 +220,8 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
   - 같이 고친 기존 버그: `GetCharacterFromPullingList`가 `Pop`하면서 `n < Count`로 돌아 **풀의 절반만 검사**했고, 부를 때마다 임시 List를 할당 → `Stack`을 `List`로 바꾸고 뒤에서부터 찾기 (할당 없음)
 - 체크에서 찾은 것: `create_enemy`에서 `?? Instantiate`가 빠져 첫 적부터 NRE → 본인이 `if (chr == null)` 블록 추가
 - 컴파일 3/3, Core 31/31, Probe 13/13. Play 확인은 B-5 끝나고 한꺼번에
+
+## 2026-12-08 — 지원용 완성과 리팩토링 완주를 나눔 (본인 결정), 옛 필살기 클래스 삭제 (Claude)
+- 12/5 "전부 끝내고 지원" → **지원 전: 시연에 보이는 것 + 측정·README·영상 / 지원 후: 남은 구조 분리**. 로드맵 전체를 이 기준으로 다시 씀
+- 필살기 확인: 동작(게이지 → 아이콘 → Core `Ultimate` 단계 → 데미지)과 행동(플레이어 4명의 `LB` 데이터: 단일·3명·범위, 기절·디버프)은 이미 있음. 비어 있는 건 연출(`LimitBurst.on_LB_situaltion`). 지원 전에는 시간을 멈추지 않는 최소 연출만
+- `Object/Character/Player1/` 삭제 (`Player1_LB.cs`, `Player1_Skill1.cs`): 캐릭터마다 클래스를 만들던 옛 방식으로, 코드·프리팹·JSON 어디서도 참조 없음 (JSON의 `action`은 전부 `attack_basic`). 컴파일 3/3
