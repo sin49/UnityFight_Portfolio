@@ -23,6 +23,7 @@
     <Compile Include="$(S)Battle/Core/**/*.cs" Link="Core/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="$(S)Battle/BattleLog.cs" Link="Game/BattleLog.cs" />
     <Compile Include="$(S)Development/DevLog.cs" Link="Game/DevLog.cs" />
+    <Compile Include="$(S)UI/Menu/Stage/EnemyVariant.cs" Link="Game/EnemyVariant.cs" />
     <Compile Include="EngineDoubles.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>

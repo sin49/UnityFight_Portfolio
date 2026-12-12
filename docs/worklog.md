@@ -225,3 +225,11 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 - 12/5 "전부 끝내고 지원" → **지원 전: 시연에 보이는 것 + 측정·README·영상 / 지원 후: 남은 구조 분리**. 로드맵 전체를 이 기준으로 다시 씀
 - 필살기 확인: 동작(게이지 → 아이콘 → Core `Ultimate` 단계 → 데미지)과 행동(플레이어 4명의 `LB` 데이터: 단일·3명·범위, 기절·디버프)은 이미 있음. 비어 있는 건 연출(`LimitBurst.on_LB_situaltion`). 지원 전에는 시간을 멈추지 않는 최소 연출만
 - `Object/Character/Player1/` 삭제 (`Player1_LB.cs`, `Player1_Skill1.cs`): 캐릭터마다 클래스를 만들던 옛 방식으로, 코드·프리팹·JSON 어디서도 참조 없음 (JSON의 `action`은 전부 `attack_basic`). 컴파일 3/3
+
+## 2026-12-13 — B-5-3 `ApplyVariant` (본인), 가이드 오류 수정·Probe (Claude)
+- 본인: `ApplyVariant`는 배율·보스·이름 저장 + 크기 + `ApplyTint`, 체력·공격력은 `Initialized`에서 합계 × 배율 (활성화마다 다시 계산하는 구조에 기댐 → 로드맵 "지원 후" `Setup`/`ResetForSpawn`). `create_enemy`에서 `Instantiate` 다음에 호출
+- **Claude 가이드 오류:** B-5-3에서 색을 `ColorShaderManager.SetBaseColor`로 바꾸라고 썼는데, 캐릭터 프리팹 전부 `isShader: 0`이라 `chr_shader`가 null (NRE), 켜더라도 첫 렌더러의 `_Color` 하나만 바뀜. 모델은 렌더러 여러 개 + Unity Toon Shader(`_BaseColor`, `_1st_ShadeColor`) → 렌더러 직접 순회(`sharedMaterials` 원본 × tint)로 바꿈. `ColorShaderManager`는 원래대로, 가이드 B-5-3 다시 씀
+- 체크에서 찾은 것 (본인이 고침): `Instantiate` 전에 `ApplyVariant` 호출, 배율을 `set_Character`에 넣음, 성장분에만 곱함, 소문자 `scale`(기본 적 크기 0)
+- Claude: 이름 정리 (`hpRate`, `atkRate`, `IsBoss`, `DisplayName` 속성), VS가 넣은 `using UnityEditor.Toolbars;` 삭제 (Player 빌드 깨짐), `EnemyVariant`를 자기 파일로 (Probe가 진짜 파일을 쓰게, `.meta`는 Unity 없이 만듦)
+- Probe 검사 4개 추가: 재활성화 뒤 배율(두 번 불러도 누적 없음), 크기, 색(렌더러·누적 없음·파티클과 원본 머티리얼 안 바뀜), 기본 변종 크기 1. 17/17, Core 31/31, 컴파일 3/3
+- Unity에서 볼 것: 정예·보스 색이 보기 좋은지 (그림자 색 포함)

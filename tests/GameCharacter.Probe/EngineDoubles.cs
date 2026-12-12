@@ -17,6 +17,7 @@ namespace UnityEngine
     {
         public float x=x,y=y,z=z;
         public static Vector3 zero=>new(0,0,0);
+        public static Vector3 one=>new(1,1,1);
         public static Vector3 up=>new(0,1,0);public Vector3 normalized=>this;public static Vector3 ProjectOnPlane(Vector3 v,Vector3 n)=>v;
         public float sqrMagnitude=>x*x+y*y+z*z;
         public float magnitude=>(float)Math.Sqrt(x*x+y*y+z*z);
@@ -33,10 +34,15 @@ namespace UnityEngine
     public struct Quaternion(float x,float y,float z,float w)
     { public static Quaternion identity=>new(0,0,0,1); public static Quaternion LookRotation(Vector3 d)=>identity; }
     public struct Vector4(float x,float y,float z,float w) {}
-    public struct Color {}
+    public struct Color(float r,float g,float b,float a)
+    {
+        public float r=r,g=g,b=b,a=a;
+        public static Color operator *(Color x,Color y)=>new(x.r*y.r,x.g*y.g,x.b*y.b,x.a*y.a);
+        public override string ToString()=>$"({r:0.##},{g:0.##},{b:0.##})";
+    }
     public class Transform
     {
-        public Vector3 position,localPosition;
+        public Vector3 position,localPosition,localScale=new(1,1,1);
         public Vector3 forward=>new(0,0,1);public Vector3 right=>new(1,0,0);
         public Quaternion rotation,localRotation;
         public int childCount=>0;
@@ -52,6 +58,7 @@ namespace UnityEngine
         public T AddComponent<T>() where T:Component,new()
         { var c=new T{gameObject=this};components.Add(c);return c; }
         public T GetComponent<T>() where T:class=>components.OfType<T>().FirstOrDefault();
+        public T[] GetComponentsInChildren<T>(bool includeInactive=false) where T:class=>components.OfType<T>().ToArray();   // 자식 없음: 자기 것만
         public void SetActive(bool active)
         {
             if(activeSelf==active)return;
@@ -75,6 +82,7 @@ namespace UnityEngine
         public string name=>gameObject.name;
         public T GetComponent<T>() where T:class=>gameObject.GetComponent<T>();
         public bool TryGetComponent<T>(out T c) where T:class{c=gameObject.GetComponent<T>();return c!=null;}
+        public T[] GetComponentsInChildren<T>(bool includeInactive=false) where T:class=>gameObject.GetComponentsInChildren<T>(includeInactive);
     }
     public class Coroutine(IEnumerator enumerator)
     { public IEnumerator Enumerator=enumerator; public object Waiting; public float Remaining; public bool Stopped; }
@@ -120,7 +128,21 @@ namespace UnityEngine
     public class Camera {public static Camera main=new();public Transform transform=new();public Vector3 WorldToViewportPoint(Vector3 v)=>v;public Vector3 ViewportToWorldPoint(Vector3 v)=>v;public Ray ViewportPointToRay(Vector3 v)=>new Ray(v,new Vector3(0,-1,0));}
     public struct Ray(Vector3 o,Vector3 d){public Vector3 GetPoint(float t)=>o+d*t;}
     public struct Plane(Vector3 n,Vector3 p){public bool Raycast(Ray r,out float t){t=0;return false;}}
-    public class Material:Object {} public class Sprite:Object {} public class RuntimeAnimatorController:Object {}
+    public class Material:Object
+    {
+        readonly Dictionary<string,Color> colors=new();
+        public Material(){} public Material(Material src){foreach(var kv in src.colors)colors[kv.Key]=kv.Value;}
+        public bool HasProperty(string n)=>colors.ContainsKey(n);
+        public Color GetColor(string n)=>colors[n];
+        public void SetColor(string n,Color c)=>colors[n]=c;
+    }
+    public class Renderer:Component
+    {
+        public Material[] sharedMaterials=[];
+        Material[] instances;
+        public Material[] materials=>instances??=sharedMaterials.Select(m=>new Material(m)).ToArray();   // Unity처럼 첫 접근 때 사본
+    }
+    public class ParticleSystemRenderer:Renderer {} public class Sprite:Object {} public class RuntimeAnimatorController:Object {}
     public class ParticleSystem:Component {}
 }
 namespace UnityEngine.Serialization {}
@@ -143,6 +165,7 @@ public class ColorShaderManager
     public ColorShaderManager(UnityEngine.GameObject o,bool b){}
     public UnityEngine.Material Transparent_Material;
     public void accept_shader_setting(UnityEngine.Color c,UnityEngine.Vector4 v,UnityEngine.Material m){}
+    public UnityEngine.Color BaseColor; public void SetBaseColor(UnityEngine.Color c){BaseColor=c;}
     public void set_original_shader(){}public void active_Transparent_Shader(float n){}
 }
 public class CharacterShader(UnityEngine.GameObject o,bool b):ColorShaderManager(o,b)

@@ -137,9 +137,9 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
         ID = CharacterContentMapping.Canonicalize(ID);
         CharacterContentMapping.NormalizeData(_information);
         base.Initialized();
-       
-        MAX_hp = information.BaseHP + Mathf.RoundToInt(LV * information.HP_Grownth* grade);
-        ATK = information.BaseATK + Mathf.RoundToInt(LV * information.ATK_Grownth*grade);
+
+        MAX_hp = Mathf.RoundToInt((information.BaseHP +LV * information.HP_Grownth * grade) * hpRate);
+        ATK = Mathf.RoundToInt((information.BaseATK + (LV * information.ATK_Grownth * grade)) * atkRate);
         LB_gauge_gain = 10;
         current_hp = MAX_hp;
         current_atk = ATK;
@@ -680,6 +680,43 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
     public void CreateDieEffect()
     {
         Instantiate(DieEffect, this.transform.position, DieEffect.transform.rotation);
+    }
+    #endregion
+    #region 변형처리 보스처리
+    // 변종 배율. 저장만 하고 실제 계산은 Initialized (spawn()이 껐다 켜면서 다시 돎)
+    float hpRate = 1f;
+    float atkRate = 1f;
+    public bool IsBoss { get; private set; }
+    string variantName;
+    public string DisplayName => string.IsNullOrEmpty(variantName) ? chr_name : variantName;   // 보스 HP 바 이름
+    public void ApplyVariant(EnemyVariant variant)
+    {
+        hpRate = variant.HpRate;
+        atkRate = variant.AtkRate;
+        IsBoss = variant.boss;
+
+        transform.localScale = Vector3.one * variant.Scale;
+        variantName = variant.displayName;
+        if (variant.HasTint)
+        {
+            ApplyTint(variant.tint);
+        }
+    }
+    void ApplyTint(Color tint)
+    {
+        foreach (var r in GetComponentsInChildren<Renderer>(true))
+        {
+            if (r is ParticleSystemRenderer) continue;
+            var src = r.sharedMaterials;
+            var mat = r.materials;
+            for (int i = 0; i<mat.Length; i++)
+            {
+                if (mat[i].HasProperty("_BaseColor"))
+                    mat[i].SetColor("_BaseColor", src[i].GetColor("_BaseColor") * tint);
+                if (mat[i].HasProperty("_1st_ShadeColor"))
+                    mat[i].SetColor("_1st_ShadeColor", src[i].GetColor("_1st_ShadeColor") * tint);
+            }
+        }
     }
     #endregion
 }

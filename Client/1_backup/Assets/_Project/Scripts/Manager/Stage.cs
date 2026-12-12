@@ -450,6 +450,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             {
                 chr = Instantiate(Enemies[type]).GetComponent<GameCharacter>();
                 chr.SpawnType = type;
+                chr.ApplyVariant(Setup.VariantOf(type));   // 배율은 spawn()의 재활성화 → Initialized에서 반영
             }
             
             chr.T = Team.Enemy;

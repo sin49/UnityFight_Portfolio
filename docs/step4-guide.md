@@ -327,25 +327,43 @@ public readonly List<EnemyVariant> Variants = new List<EnemyVariant>();   // Ene
 - 새로 `Instantiate`할 때만 `chr.SpawnType = type; chr.ApplyVariant(setup.Variants[type]);` → 풀에서 꺼낸 건 이미 그 변종이라 다시 적용할 필요 없음
 - 플레이어는 풀을 안 쓰니(`set_pulling`은 적만) 그대로
 
-### B-5-3. `GameCharacter.ApplyVariant(EnemyVariant v)`
+### B-5-3. `GameCharacter.ApplyVariant(EnemyVariant v)` (12/13 고침: 실제로 한 방식)
+> ⚠️ 처음 쓴 안(`ColorShaderManager.SetBaseColor`로 색 바꾸기, `ApplyVariant`에서 현재 체력에 곱하기)은 **틀렸어요** (Claude가 코드를 덜 보고 씀).
+> - 모든 캐릭터 프리팹이 `isShader: 0`이라 `chr_shader`가 null → `SetBaseColor` 호출 시 NRE
+> - 켜더라도 `ColorShaderManager`는 첫 자식 렌더러 하나의 `_Color`만 바꿈. 모델은 렌더러 여러 개 + Unity Toon Shader(`_BaseColor`, `_1st_ShadeColor`)
+> - 현재 값에 곱하면 두 번 불릴 때 배율이 누적됨
+
 ```csharp
-float hpRate = 1f, atkRate = 1f;
+float hpRate = 1f, atkRate = 1f;            // 저장만. 계산은 Initialized
 public bool IsBoss { get; private set; }
-public string DisplayName => /* v.displayName이 비었으면 */ chr_name;
+string variantName;
+public string DisplayName => string.IsNullOrEmpty(variantName) ? chr_name : variantName;
 
 public void ApplyVariant(EnemyVariant v)
 {
-    hpRate = v.HpRate; atkRate = v.AtkRate; IsBoss = v.boss;
-    transform.localScale = Vector3.one * v.Scale;
-    if (v.HasTint) chr_shader.SetBaseColor(v.tint);
-    // 지금 체력에 바로 반영 (Initialized가 이미 돈 뒤일 수 있음)
-    MAX_hp = Mathf.RoundToInt(MAX_hp * hpRate); current_hp = MAX_hp;
-    ATK = Mathf.RoundToInt(ATK * atkRate); current_atk = ATK;
+    hpRate = v.HpRate; atkRate = v.AtkRate; IsBoss = v.boss; variantName = v.displayName;
+    transform.localScale = Vector3.one * v.Scale;      // 소문자 scale은 기본 적에서 0 → 안 보임
+    if (v.HasTint) ApplyTint(v.tint);
+}
+void ApplyTint(Color tint)    // 렌더러 전부, 원본(sharedMaterials) × tint → 몇 번 불러도 같은 색
+{
+    foreach (var r in GetComponentsInChildren<Renderer>(true))
+    {
+        if (r is ParticleSystemRenderer) continue;
+        var src = r.sharedMaterials; var mats = r.materials;   // 이 적 전용 사본 (처음 한 번)
+        for (int i = 0; i < mats.Length; i++)
+        {
+            if (mats[i].HasProperty("_BaseColor")) mats[i].SetColor("_BaseColor", src[i].GetColor("_BaseColor") * tint);
+            if (mats[i].HasProperty("_1st_ShadeColor")) mats[i].SetColor("_1st_ShadeColor", src[i].GetColor("_1st_ShadeColor") * tint);
+        }
+    }
 }
 ```
-- **`Initialized()`(128줄 근처)도 배율을 곱하게:** 활성화될 때마다 `MAX_hp`, `ATK`를 다시 계산하거든요. 거기 두 줄 끝에 `* hpRate`, `* atkRate` (`Mathf.RoundToInt`로 감싸기). 안 하면 풀에서 다시 나온 정예·보스가 일반 체력이 됨
-- **색은 `ColorShaderManager`에 함수 하나 추가:** `public void SetBaseColor(Color c) { set_color(c); Original_Color = c; }`
-  - 피격 깜빡임이 끝나면 `Original_Color`로 돌아가요. 그래서 `Original_Color`까지 바꿔야 맞은 뒤에도 빨간색·보라색이 유지돼요 (셰이더 속성은 `_Color`)
+- **`Initialized()`의 체력·공격력은 합계 전체에 배율:** `Mathf.RoundToInt((BaseHP + LV * HP_Grownth * grade) * hpRate)` (공격력도 같음). 성장분에만 곱하면 LV1 적은 거의 안 바뀜
+- **왜 `Initialized`에서 곱해도 되나:** 새 적은 `Instantiate` → `ApplyVariant` → `spawn()`(껐다 켬) → `Initialized` 순서라 배율이 반영됨. 풀에서 나온 적도 `spawn()`을 거침. 이 순서 의존은 로드맵 "지원 후"의 `Setup`/`ResetForSpawn` 분리 때 없앰
+- `create_enemy`에서 `ApplyVariant`는 **`Instantiate` 다음, 새로 만들 때만**
+- 피격 깜빡임도 `isShader`가 꺼져 있어 지금은 안 돎 → "맞은 뒤 원래 색 복귀" 문제는 없음
+- 색이 보기 좋은지(그림자 색까지 바꿀지)는 Unity에서 눈으로 확인
 - 크기: 콜라이더·공격 사거리도 같이 커져요 (`distancenumber`는 그대로라 보스가 조금 멀리서 때리는 느낌이 날 수 있음. 플레이해 보고 조정)
 
 ### B-5-4. 보스 HP 바 (화면 상단)
