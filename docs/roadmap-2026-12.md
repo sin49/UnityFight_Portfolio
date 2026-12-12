@@ -68,6 +68,11 @@
 - `BattleTime`(전투 시간 정지의 단일 소유자) + `UltimateDirector`(요청 큐·게이지 승인) + `UltimatePresentation`. 남은 정책은 가이드 16장
 - 캐릭터 표현·효과 분리: `CharacterPresentation`, 버프·디버프 수명 (`frame_handelr`)
 - 스테이지 쪽 분리 (STEP 4 C단): `CharacterSpawner`/`BattleHud`, 생성·풀 수명, `BattleResultProcessor`, 세션 종료 입구, 지형·디버그 분리, 테스트 씬 `BattleTestBootstrap`
+- **캐릭터 초기화를 "한 번만"과 "등장할 때마다"로 나누기** (12/13 논의): 지금은 `OnEnable` → `Initialized`가 활성화마다 돌고, `spawn()`이 껐다 켜서 적 하나에 2~3번 돎. B-5-3은 이 구조에 기대서 `ApplyVariant`는 배율을 저장만 하고 `Initialized`가 곱함 (본인 결정)
+  - 한 번만 `Setup`: ID·데이터 정규화, 모델 자식 찾기, 셰이더 객체 생성, 핸들러 등록
+  - 등장마다 `ResetForSpawn`: 스탯(배율 포함) → `RecalculateStats()`, 상태 플래그, 셰이더 색 복원, 필살기 게이지, 위치 띄우기
+  - 그다음 `spawn()`의 껐다 켜기 제거. ⚠️ 이걸 먼저 없애면 새 적의 변종 배율이 조용히 1로 돌아감
+  - 핸들러 등록 위치를 옮길 때 11/12의 "다시 켤 때마다 핸들러가 쌓이는" 버그 재발 주의
 - 작은 것들: UI 매 프레임 할당 (`todo-2026-11-30.md` 맨 아래), 오프라인 스태미나 (`GameManager.calculatebydate`가 안 불림), `UserAccountData` 인벤토리 분리, DB 연결 풀 (A2), 재화 32비트 (A4)
 - 적 필살기 (지금은 플레이어 아이콘 클릭으로만 발동, `E00`의 `LB`는 비어 있음)
 
