@@ -366,27 +366,30 @@ void ApplyTint(Color tint)    // 렌더러 전부, 원본(sharedMaterials) × ti
 - 색이 보기 좋은지(그림자 색까지 바꿀지)는 Unity에서 눈으로 확인
 - 크기: 콜라이더·공격 사거리도 같이 커져요 (`distancenumber`는 그대로라 보스가 조금 멀리서 때리는 느낌이 날 수 있음. 플레이해 보고 조정)
 
-### B-5-4. 보스 HP 바 (화면 상단)
-`UI/Game/BossHpBar.cs` (새로): 체력바는 이미 `Character_observer`(`update_information(hp, chr)`) 방식이라 같은 걸 구현하면 돼요.
+### B-5-4. 보스 HP 바 (화면 상단) (12/13 고침: 기존 체력바 컴포넌트 재사용)
+하단 플레이어 UI(`CharacterGameStatusUI : character_status_ui`)의 `HP_slider`가 이미 `status_slider`(Unity `Slider` + 매 프레임 `current/max`)라서, **슬라이더 오브젝트를 컴포넌트째 복제**하고 `character_status_ui`를 상속하면 갱신 로직을 다시 안 써도 돼요.
 ```csharp
-public class BossHpBar : MonoBehaviour, Character_observer
+public class BossHpBar : character_status_ui      // HP_slider 갱신은 부모가 함. LB_slider는 비워 둠
 {
-    public Image Fill;  public TextMeshProUGUI NameText;
+    public TextMeshProUGUI NameText;
     GameCharacter boss;
     public void Bind(GameCharacter chr)
     {
-        boss = chr; NameText.SetText(chr.DisplayName); gameObject.SetActive(true);
-        chr.AddObserver(this); update_information(chr.current_hp, chr);
+        if (boss != chr) { boss = chr; chr.AddObserver(this); }   // 풀에서 다시 나온 보스에 중복 연결 방지
+        NameText.SetText(chr.DisplayName);
+        gameObject.SetActive(true);
+        update_information(chr.current_hp, chr);
     }
-    public void update_information(int hp, GameCharacter chr)
+    public override void update_information(int hp, GameCharacter chr)
     {
-        Fill.fillAmount = (float)hp / chr.MAX_hp;
-        if (hp <= 0) gameObject.SetActive(false);   // (연출을 넣으면 여기서 사라지는 애니메이션)
+        if (hp <= 0) { gameObject.SetActive(false); return; }
+        base.update_information(hp, chr);
     }
 }
 ```
-- `Stage`에 `public BossHpBar BossBar;` (씬의 UICanvas 위쪽에 배치), `create_enemy`에서 `if (chr.IsBoss) BossBar.Bind(chr);`
-- 기존 머리 위 체력바(`create_slider`)는 보스한테는 안 만들어도 돼요 (`if (!chr.IsBoss) create_slider(chr);`)
+- UI: `UICanvas` 아래 `BossHpBar`(비활성) → 자식으로 플레이어 HP 슬라이더 **오브젝트만** 복제 (부모의 Animator·아이콘은 복제하지 않음), 상단 중앙·가로만 넓힘, 이름용 TMP 하나
+- `Stage`에 `public BossHpBar BossBar;`, `create_enemy`에서 `spawn` 다음 `if (chr.IsBoss) BossBar.Bind(chr);`, 보스는 머리 위 체력바 생략 `if (!chr.IsBoss) create_slider(chr);`
+- 배치·연결은 에디터 스크립트로 자동화 가능 (12/13 코덱스가 `Tools > Unity Fighter > Create Boss HP Bar` 임시 스크립트 작성). 스크립트 실행 전에 `BossHpBar.cs`와 `Stage.BossBar`가 있어야 함
 
 ### B-5-5. 보스 등장 연출 (강화)
 보스가 있는 웨이브에서만. `OnWaveRequested`에서 그 웨이브에 보스가 있는지 보고(`setup.Waves[wave-1].Enemies` 중 `Variants[i].boss`) 연출 코루틴을 돌려요. 후보 (골라서):
