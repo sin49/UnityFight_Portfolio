@@ -82,11 +82,13 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     public Canvas font_Canvas;
     public Canvas Pause_Canvas;
     public GameObject CHRslider;
+    
     List<character_slider> CHRslider_create = new List<character_slider>();
     public GameObject Damage_font_Enemy;
     public GameObject Damage_font_Player;
     List<GameObject> Damage_font_pulling_Enemy = new List<GameObject>();
     List<GameObject> Damage_font_pulling_Player = new List<GameObject>();
+    public BossHpBar bossHpBar;
     void create_slider(GameCharacter gc)
     {
         character_slider h = Instantiate(CHRslider, slider_Canvas.transform).GetComponent<character_slider>();
@@ -459,9 +461,11 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
             chr.set_pulling();
             EnemyCreated.Add(chr); roster.Add(chr, Team.Enemy);
             Enemy_spawn_point.spawn(chr);
-
+            if(chr.IsBoss)
+               bossHpBar.Bind(chr);
             chr.AddObserver(this);
-            create_slider(chr);  
+            if (!chr.IsBoss)
+                create_slider(chr);  
         }
         return true;
     }

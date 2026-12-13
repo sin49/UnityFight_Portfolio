@@ -233,3 +233,10 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 - Claude: 이름 정리 (`hpRate`, `atkRate`, `IsBoss`, `DisplayName` 속성), VS가 넣은 `using UnityEditor.Toolbars;` 삭제 (Player 빌드 깨짐), `EnemyVariant`를 자기 파일로 (Probe가 진짜 파일을 쓰게, `.meta`는 Unity 없이 만듦)
 - Probe 검사 4개 추가: 재활성화 뒤 배율(두 번 불러도 누적 없음), 크기, 색(렌더러·누적 없음·파티클과 원본 머티리얼 안 바뀜), 기본 변종 크기 1. 17/17, Core 31/31, 컴파일 3/3
 - Unity에서 볼 것: 정예·보스 색이 보기 좋은지 (그림자 색 포함)
+
+## 2026-12-14 — B-5-4 보스 HP 바 (본인), 파일 분리·연결 확인 (Claude)
+- 본인: `BossHpBar : character_status_ui` (`Bind`에서 중복 연결 방지, 0 이하면 숨김), `Stage.bossHpBar`, 보스는 `Bind`, 일반 적만 머리 위 체력바
+- UI는 2023년에 만들어 두고 안 쓰던 `Boss_Ui.prefab`(슬라이더에 `status_slider` 이미 붙음)을 `StageTest`의 `UI_Canvas`에 배치. 슬라이더 Interactable 끔, `Handle Slide Area` 끔, 루트 비활성
+- Claude: 클래스가 `character_status_ui.cs` 안에 있어 Unity가 컴포넌트로 못 붙이는 문제 → `BossHpBar.cs`로 분리, 이름 `BossHpBar`/`NameText`로 맞춤. 씬 YAML로 연결 확인 (`HP_slider` → `HP (1)`의 `status_slider`, `NameText` → `Text (TMP)`, `Stage.bossHpBar` → `Boss_Ui`)
+- 구조 점검에서 찾은 것 (아직 안 고침): `LeftRoundText`가 PvP(`info` null)에서 매 프레임 NRE, 풀에서 다시 나온 적에 `AddObserver`/`create_slider` 중복 (`pulling_HPbar`는 미사용)
+- 남은 확인: `Main0-1` Play에서 보스 바 이름·감소·사망 시 숨김
