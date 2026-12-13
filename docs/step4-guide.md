@@ -392,6 +392,12 @@ public class BossHpBar : character_status_ui      // HP_slider 갱신은 부모�
 - 배치·연결은 에디터 스크립트로 자동화 가능 (12/13 코덱스가 `Tools > Unity Fighter > Create Boss HP Bar` 임시 스크립트 작성). 스크립트 실행 전에 `BossHpBar.cs`와 `Stage.BossBar`가 있어야 함
 
 ### B-5-5. 보스 등장 연출 (강화)
+> **12/14 결정:** 경고 배너 + 보스 HP 바 차오르기만. 카메라·등장 크기는 뺌 (크기 연출은 등장 파티클이 있어야 어울림).
+> - 배너: 씬의 `RoundText`를 복제해 `BossWarningText` ("WARNING\nBOSS", 빨강). `TextAutoDisableByTransparent`가 붙어 있어 켜기만 하면 2초 뒤 사라짐 → 코드 불필요
+> - 시점: `OnWaveCleared(wave)`가 다음 웨이브(`wave+1`) 대기 시간에 라운드 글자를 띄우는 자리. 다음 웨이브에 보스가 있으면 라운드 글자 대신 배너. `WaveCleared`는 마지막 웨이브에선 안 불리고, 1웨이브 보스는 `StageStarter`의 `StartText` 자리라 따로
+> - 보스 판별: `BattleSetup.WaveHasBoss(int wave) => Waves[wave - 1].Enemies.Exists(t => VariantOf(t).boss)` (웨이브 번호는 1부터)
+> - HP 바: `Bind`에서 코루틴으로 표시값을 0→현재 체력까지 0.6초. 도중에 맞으면 `Mathf.Min(채우는 값, 실제 hp)`
+
 보스가 있는 웨이브에서만. `OnWaveRequested`에서 그 웨이브에 보스가 있는지 보고(`setup.Waves[wave-1].Enemies` 중 `Variants[i].boss`) 연출 코루틴을 돌려요. 후보 (골라서):
 - **경고 배너:** 라운드 글자 대신 "WARNING / BOSS" 배너 (빨간 띠가 좌우로 들어왔다 나감). `RoundText`와 같은 방식이라 쉬움
 - **보스 HP 바 등장:** 위에서 내려오거나 게이지가 0→가득 차오르는 애니메이션
