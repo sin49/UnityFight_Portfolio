@@ -18,6 +18,8 @@ public sealed class BattleSetup
     public StageInformation Stage;        
     public System.Action<BattleResult> Finished;   
 
+    public bool WaveHasBoss(int Wave) => Waves[Wave- 1].Enemies.Exists(i => VariantOf(i).boss);
+
     public readonly List<EnemyVariant> Variants = new List<EnemyVariant>();   // EnemyTypes와 같은 번호끼리 짝 (PvP는 비어 있음)
 
     public EnemyVariant VariantOf(int type) => type < Variants.Count ? Variants[type] : EnemyVariant.Default;

@@ -240,3 +240,10 @@ Editor, Main0-0, 자동 재시도 3회 (기준선과 같은 조건). `python too
 - Claude: 클래스가 `character_status_ui.cs` 안에 있어 Unity가 컴포넌트로 못 붙이는 문제 → `BossHpBar.cs`로 분리, 이름 `BossHpBar`/`NameText`로 맞춤. 씬 YAML로 연결 확인 (`HP_slider` → `HP (1)`의 `status_slider`, `NameText` → `Text (TMP)`, `Stage.bossHpBar` → `Boss_Ui`)
 - 구조 점검에서 찾은 것 (아직 안 고침): `LeftRoundText`가 PvP(`info` null)에서 매 프레임 NRE, 풀에서 다시 나온 적에 `AddObserver`/`create_slider` 중복 (`pulling_HPbar`는 미사용)
 - 남은 확인: `Main0-1` Play에서 보스 바 이름·감소·사망 시 숨김
+
+## 2026-12-14 — B-5-5 보스 등장 연출: 경고 배너 + HP 바 차오르기 (본인), 체크 (Claude)
+- 범위 결정: 배너와 바 차오르기만. 카메라는 뺌, 등장 크기 연출은 파티클이 생기면 (로드맵 5. 리소스)
+- 본인: `BattleSetup.WaveHasBoss(wave)`, `OnWaveCleared`에서 다음 웨이브(`wave+1`)에 보스가 있으면 `RoundText` 대신 `BossWarning`(`RoundText` 복제, `TextAutoDisableByTransparent`로 자동 소멸). `BossHpBar`는 `Bind` 때 0.7초 동안 0→최대 체력으로 차오르고, 끝나면 실제 체력으로 맞춤
+- 체크에서 찾은 것 (본인이 고침): 채우기 플래그가 안 꺼짐(바가 멈춤), 프레임당 1씩(20초) → `MaxHp` 안 곱함(14분) → 시간 기준, 채우는 중 사망 시 안 숨김, 방금 깬 웨이브로 판별(`wave` → `wave+1`), PvP에서 null인 `Stage.VariantOf`, 배너가 켜진 채 저장·`Stage` 연결 빠짐
+- Claude: VS가 넣은 `using UnityEditor.SceneManagement;` 삭제 (Player 빌드 깨짐, 이번이 두 번째)
+- 남은 확인: `Main0-1` Play에서 배너 시점, 바 차오르기, 감소, 사망 시 숨김

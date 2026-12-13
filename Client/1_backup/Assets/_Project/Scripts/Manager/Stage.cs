@@ -5,7 +5,7 @@ using UnityEngine;
 
 
 
-public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
+public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
 {
 
 
@@ -23,7 +23,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         Players = setup.Players;
         Enemies = setup.EnemyTypes;
         PlayerDatas = setup.PlayerDatas;
-        if(setup.Terrain != null)
+        if (setup.Terrain != null)
         {
             Terrain = setup.Terrain;
         }
@@ -34,7 +34,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     private void Update()
     {
-        if(battlerunnig)
+        if (battlerunnig)
         {
             flow.Tick(Time.deltaTime, PlayerCreated.Count, EnemyCreated.Count);
             TerrainGenerate();
@@ -43,15 +43,15 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     public void AddPullingChrList(GameCharacter character)
     {
         character.transform.SetParent(Stage._stage.PullingChrObjList.transform);
-    
+
         PullingChrList.Add(character);
     }
     public GameCharacter GetCharacterFromPullingList(int type)
     {
-        
+
         for (int i = PullingChrList.Count - 1; i >= 0; i--)
         {
-           var c=PullingChrList[i];
+            var c = PullingChrList[i];
             if (c.SpawnType == type)
             {
                 PullingChrList.RemoveAt(i);
@@ -69,7 +69,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     private void Awake()
     {
         _stage = this;
-       Targets = new TargetSelector(roster);
+        Targets = new TargetSelector(roster);
         BackGroundAudioPlayer.instance.PlaystageBG();
         WinCanvas.transform.parent.gameObject.SetActive(false);
         LoseCanvas.SetActive(false);
@@ -77,12 +77,12 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     #region UI
     //icon
-   public CharacterGameStatusUI[] icon_ui_list = new CharacterGameStatusUI[5];
+    public CharacterGameStatusUI[] icon_ui_list = new CharacterGameStatusUI[5];
     public Canvas slider_Canvas;
     public Canvas font_Canvas;
     public Canvas Pause_Canvas;
     public GameObject CHRslider;
-    
+
     List<character_slider> CHRslider_create = new List<character_slider>();
     public GameObject Damage_font_Enemy;
     public GameObject Damage_font_Player;
@@ -149,7 +149,7 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
 
     public event System.Action<int> SecondsLeftChanged;
 
-    public float left_time => flow != null ? flow.TimeLeft : Setup!=null? Setup.TimeLimit:MaxLeftTime;
+    public float left_time => flow != null ? flow.TimeLeft : Setup != null ? Setup.TimeLimit : MaxLeftTime;
     float MaxLeftTime = 180;
     public GameObject UICanvas;
     public GameObject StartText;
@@ -185,13 +185,13 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         Time.timeScale = 1;
         LoadManager.instance.BackMainMenu(info);
     }
-    public void ResetStage(StageInformation info,List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdata,GameObject Terrain)
+    public void ResetStage(StageInformation info, List<GameObject> characters, List<GameObject> Players, PlayerData[] playerdata, GameObject Terrain)
     {
         Begin(BattleSetup.FromStage(info, Players, characters, playerdata, Terrain));
     }
 
-  
-    
+
+
     void initializeStage()
     {
         StartText.gameObject.SetActive(true);
@@ -225,17 +225,26 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
         current_round_number = wave;
         create_enemy_List(wave);
         create_enemy();
-        if(wave> 1)
+        if (wave > 1)
         {
-        active_enemy();
+            active_enemy();
         }
     }
+
     void OnWaveCleared(int wave)
     {
+
         current_round_number=wave+ 1;
         notifyObserver();
-        RoundText.text="Round "+(wave+ 1) + "/" + Setup.Waves.Count;
-        RoundText.gameObject.SetActive(true);
+        if (Setup.WaveHasBoss(wave+1))
+        {
+            BossWarningText.gameObject.SetActive(true);
+        }
+        else
+        {
+            RoundText.text = "Round " + (wave + 1) + "/" + Setup.Waves.Count;
+            RoundText.gameObject.SetActive(true);
+        }
     }
     void OnBattleEnded(BattleResult result)
     {
@@ -393,6 +402,8 @@ public class Stage : MonoBehaviour, Character_observer,StageBroadCaster
     List<int> EnemySpawn;
     public spawn_point Player_spawn_point;
     public spawn_point Enemy_spawn_point;
+
+    public TextMeshProUGUI BossWarningText;
      List<GameObject> Enemies;
  
      List<GameObject> Players;
