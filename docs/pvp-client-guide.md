@@ -1,0 +1,104 @@
+# PvP 클라이언트 가이드: 한 판이 결과 화면까지 (12/14)
+
+> 서버 패킷 6개, 봇 덱, `PvpClientHandler` 이벤트, `LoadManager.LoadPvP` 로딩은 이미 있음. 남은 건 **메뉴 → 덱 고르기 → 전투 → 결과 보고 → 결과 화면**.
+> 🎯 = 본인, 🤖 = Claude (체크·테스트).
+
+## 먼저 알아 둘 숨은 연결
+| 무엇 | 어디 | 왜 신경 써야 하나 |
+|---|---|---|
+| 싱글 모드 | `GameManager.singlemode` (`TitleScreen`에서 서버 연결 실패 시 true) | `NetworkManager.Send`가 **조용히 아무것도 안 함**. PvP 버튼은 싱글 모드면 막고 "서버 연결 필요" 안내 |
+| 정적 이벤트 | `PvpClientHandler.OpponentFound`/`RecordUpdated`/`DefenseSaved` (static) | 메뉴 UI가 `+=` 하고 씬을 떠나면 파괴된 오브젝트가 계속 구독 → 다음 응답 때 `MissingReferenceException`. **`OnEnable`에서 `+=`, `OnDisable`에서 `-=`** |
+| 응답 스레드 | `NetworkManager.Update`가 큐를 메인 스레드에서 처리 | 이벤트 안에서 UI·씬을 바로 만져도 됨 |
+| `LoadManager` 수명 | Title 씬의 `GameManager` 오브젝트(`DontDestroyOnLoad`) | 전투 씬에서도 살아 있음 → 결과 보고·응답 대기를 `LoadManager`가 맡아도 됨 |
+| 전투 끝 처리 | `Stage.OnBattleEnded`: `Setup.Finished`가 있으면 **`UICanvas` 등을 끄고 바로 넘김** (`WinCanvas`/`LoseCanvas` 안 씀) | PvP 결과 UI는 `UICanvas` **밖**의 별도 캔버스에 둬야 보임 |
+| 덱 고르기 UI | `CharactersSelectUI.StartButtonInput` → `LoadManager.loadgame(selectStage, info, …)` | 스테이지 전용. `ActiveSelectUI(StageData, StageInformation)`도 `selectStage.name`을 씀 → PvP 모드 분기 필요 |
+| 봇 | 서버 `PvpStores.RandomBot` (p01~p04 중 3명, LV5) | 방어 덱을 저장한 사람이 없어도 상대가 나옴 → **방어 덱 저장은 마지막에 해도 시연 가능** |
+
+## P-1. 보내기 입구 (작음)
+`GameManager.network`(`UnityNetWorkHandler`)가 private이라 PvP 패킷을 보낼 길이 없음.
+```csharp
+// UnityNetWorkHandler
+public void Send(IPacket packet) => network.Send(packet.Write());
+// GameManager (partial 아무 데나)
+public void SendPacket(IPacket packet) => network.Send(packet);
+public string UID => Account.uid;
+```
+
+## P-2. 덱 고르기 화면을 PvP에서도 쓰기
+`CharactersSelectUI`에 "확인을 누르면 무엇을 할지"를 밖에서 넘기는 모드 하나:
+```csharp
+System.Action<PlayerData[]> onConfirm;   // null이면 기존 스테이지 동작
+public void ActiveSelectUI(string title, System.Action<PlayerData[]> confirm)
+{
+    selectStage = null; info = null; onConfirm = confirm;
+    staginfoText.text = title;
+    if (!gameObject.activeSelf) gameObject.SetActive(true);
+    sortNCreateCharacterList();
+}
+// 기존 ActiveSelectUI(StageData, StageInformation) 첫 줄에 onConfirm = null;
+// StartButtonInput 마지막:
+if (onConfirm != null) onConfirm((PlayerData[])list.Clone());
+else LoadManager.instance.loadgame(selectStage, info, (PlayerData[])list.Clone());
+```
+- 기존 오버로드에서 `onConfirm = null`을 꼭 넣기. 안 넣으면 PvP 한 번 연 뒤 스테이지 시작 버튼이 PvP로 감
+
+## P-3. PvP 메뉴 (최소)
+메인 메뉴에 PvP 버튼 → 작은 패널 `PvpMenuUI`: **상대 찾기**, **방어 덱 저장**, 전적 글자.
+```csharp
+public class PvpMenuUI : MonoBehaviour
+{
+    public CharactersSelectUI SelectUI;
+    public TextMeshProUGUI RecordText;
+    PlayerData[] attackDeck;
+
+    void OnEnable()  { PvpClientHandler.OpponentFound += OnOpponent; PvpClientHandler.DefenseSaved += OnSaved; }
+    void OnDisable() { PvpClientHandler.OpponentFound -= OnOpponent; PvpClientHandler.DefenseSaved -= OnSaved; }
+
+    public void FindOpponentButton()   // 공격 덱 고르고 → 상대 요청
+    {
+        if (GameManager.instance.singlemode) { GameManager.instance.ActiveWarning("PvP는 서버 연결이 필요합니다."); return; }
+        SelectUI.ActiveSelectUI("PvP 공격 덱", deck =>
+        {
+            attackDeck = deck;
+            GameManager.instance.SendPacket(PvpClientHandler.RequestOpponent(GameManager.instance.UID));
+        });
+    }
+    void OnOpponent(S_PvpOpponent o)
+    {
+        if (attackDeck == null || o.Deck.Count == 0) return;
+        LoadManager.instance.LoadPvP(o, attackDeck);
+    }
+    public void SaveDefenseButton() =>
+        SelectUI.ActiveSelectUI("PvP 방어 덱", deck =>
+            GameManager.instance.SendPacket(PvpClientHandler.SaveDefense(GameManager.instance.UID, new List<PlayerData>(deck))));
+    void OnSaved(bool ok, string msg) => GameManager.instance.ActiveWarning(ok ? "방어 덱 저장 완료" : msg);
+}
+```
+- 상대 찾기를 두 번 누르면 응답이 두 번 와서 로딩이 두 번 걸릴 수 있음 → 요청 중 플래그 하나(`OnOpponent`에서 `attackDeck = null`로 소비)
+- `ActiveWarning(string, Action a = null)`이라 두 번째 인자는 생략 가능
+
+## P-4. 결과 보고 + 결과 화면
+`LoadManager.OnPvPFinished`(지금은 바로 메뉴로 감):
+```csharp
+public PvpResultUI PvpResultPrefab;   // 또는 StageTest 씬에 미리 배치하고 찾아 쓰기
+void OnPvPFinished(string opponentUid, bool win)
+{
+    var ui = Stage._stage.PvpResult;                 // StageTest에 배치한 결과 캔버스 (UICanvas 밖)
+    ui.Show(win);                                    // "승리"/"패배", 전적은 "갱신 중..."
+    PvpClientHandler.RecordUpdated += OnRecord;
+    GameManager.instance.SendPacket(PvpClientHandler.ReportResult(GameManager.instance.UID, opponentUid, win));
+    void OnRecord(int w, int l) { PvpClientHandler.RecordUpdated -= OnRecord; ui.ShowRecord(w, l); }
+}
+```
+- `PvpResultUI`: 승패 글자, 전적 글자, **메뉴로** 버튼(`LoadManager.instance.BackMainMenu(null)`)
+- 결과 캔버스는 `LoseCanvas`를 복제해서 글자·버튼만 바꾸면 빠름. `UICanvas` 밖에 둘 것 (전투 끝에 꺼짐)
+- 응답이 안 오면(서버 끊김) "전적 갱신 실패"를 띄우고 메뉴 버튼은 그대로 쓰게. 메뉴로 나갈 때 `RecordUpdated -= OnRecord` 남아 있으면 해제
+- `BackMainMenusceneAsync`가 `selectstage.Contains("Main")`으로 분기함 → PvP는 `selectstage = "PvP"`라 스테이지 화면으로 안 감. 메뉴에서 PvP 패널을 다시 열지는 선택
+
+## P-5. 확인 (Unity, 서버 켜고)
+1. 서버 실행 → 로그인 → PvP → 상대 찾기 → 공격 덱 → 봇 상대로 전투 (적이 플레이어 캐릭터 3명, 한 웨이브)
+2. 이기기/지기/시간 초과(90초 = 패배) 각각 결과 화면, 서버 콘솔 `[PvP] … → N승 M패`
+3. 메뉴로 → 다시 상대 찾기 (정적 이벤트 해제 확인: 콘솔 에러 없음)
+4. 방어 덱 저장 → 다른 계정에서 상대 찾기 → 내 덱이 나오는지
+5. 싱글 모드에서 PvP 버튼 → 안내만 뜨는지
+- 🤖: 컴파일, 서버 왕복 테스트(8/8, 결과 보고 포함) 다시 돌리기, `LeftRoundText` PvP NRE(구조 점검에서 찾은 것)는 이때 같이 고치기

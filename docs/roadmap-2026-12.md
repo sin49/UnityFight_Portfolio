@@ -26,8 +26,8 @@
 ### 1. 적 변종·보스 마무리 ([`step4-guide.md` B-5](./step4-guide.md))
 - [x] 🤖 `EnemyVariant` 데이터, 스테이지 에디터 칸, 예시 `Main0-1`
 - [x] 🎯 B-5-1 `BattleSetup.Variants`, B-5-2 풀 재사용 기준 (12/8 `6bb22d33`)
-- [ ] 🎯 **B-5-3 `ApplyVariant`** (VS에서 가능) → 🤖 컴파일·Probe 가짜 클래스 맞추기, 원하면 "풀에서 다시 나와도 배율 유지" 테스트
-- [ ] 🎯 (Unity) B-5-4 상단 보스 HP 바, B-5-5 보스 등장 연출
+- [x] 🎯 B-5-3 `ApplyVariant` (12/13 `7e10fc6c`, Probe 17/17)
+- [x] 🎯 B-5-4 상단 보스 HP 바 (`f35a7881`), B-5-5 경고 배너 + 바 차오르기 (`4bc7fcbd`)
 
 ### 2. Unity Play 확인 (한꺼번에)
 - [ ] `Main0-0` 정상 진행, `Main0-1` 정예·보스가 같은 웨이브에 나오고 색·크기·체력 적용
@@ -37,6 +37,7 @@
 - [ ] 스테이지 설명 화면 아이콘 (변종 색, `BOSS LV`, 외곽선 글자)
 
 ### 3. PvP 한 판이 결과 화면까지 (서버·로딩은 완료)
+> 가이드: [`pvp-client-guide.md`](./pvp-client-guide.md) P-1 보내기 입구 → P-2 덱 고르기 재사용 → P-3 메뉴 → P-4 결과. 봇 덱이 있어 방어 덱 저장은 마지막에 해도 됨
 - [ ] 🎯 방어 덱 저장 (최소 UI)
 - [ ] 🎯 상대 찾기 버튼 → `LoadManager.LoadPvP`
 - [ ] 🎯 `OnPvPFinished`: 결과 보고 `C_ReportPvpResult` + 결과 화면 (승패, 전적 `S_PvpRecord`)
