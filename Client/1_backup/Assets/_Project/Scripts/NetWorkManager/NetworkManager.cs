@@ -138,7 +138,8 @@ namespace network
                 }
             }
         }
-
+        public void Send(IPacket packet) => network.Send(packet.Write());
+       
         public void DisConnectServer()
         {
             network.DisconnectSession();
@@ -354,6 +355,8 @@ namespace network
         {
 
         }
+
+        
 
     }
 }

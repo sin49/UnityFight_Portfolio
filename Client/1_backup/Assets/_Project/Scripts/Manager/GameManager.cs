@@ -50,5 +50,7 @@ public partial class GameManager : MonoBehaviour
             Application.Quit();
 
     }
+    public void SendPacket(IPacket packet) => network.Send(packet);
+    public string UID => Account.uid;
 
 }

@@ -1,10 +1,12 @@
+﻿using DataExecute;
+
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using TMPro;
-using DataExecute;
-using UnityEngine.UI;
 using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace menu
 {
@@ -15,9 +17,21 @@ namespace menu
 
         StageData selectStage;
         StageInformation info;
-
+        Action<PlayerData[]> OnConfirm;
+        public void ActiveSelectUI(string title, Action<PlayerData[]> confirm)
+        {
+            selectStage = null;
+            info = null;
+            OnConfirm = confirm;
+            staginfoText.text = title;
+            if (!this.gameObject.activeSelf)
+                gameObject.SetActive(true);
+            sortNCreateCharacterList();
+        }
+   
         public void ActiveSelectUI(StageData d,StageInformation info)
         {
+            OnConfirm = null;
             selectStage = d;
             this.info =info;
             staginfoText.text = selectStage.name;
@@ -26,6 +40,9 @@ namespace menu
                 this.gameObject.SetActive(true);
             }
             sortNCreateCharacterList();
+
+          
+
         }
         public TextMeshProUGUI staginfoText;
 
@@ -139,8 +156,9 @@ namespace menu
                     break;
             }
             PlayerData[] list=selectedPlayerlist.ToArray();
-            LoadManager.instance.loadgame(selectStage,info, (PlayerData[])list.Clone());
-            
+           
+            if (OnConfirm != null) OnConfirm((PlayerData[])list.Clone());
+            else LoadManager.instance.loadgame(selectStage, info, (PlayerData[])list.Clone());
         }
 
     }
