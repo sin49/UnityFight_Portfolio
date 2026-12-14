@@ -95,10 +95,55 @@ void OnPvPFinished(string opponentUid, bool win)
 - 응답이 안 오면(서버 끊김) "전적 갱신 실패"를 띄우고 메뉴 버튼은 그대로 쓰게. 메뉴로 나갈 때 `RecordUpdated -= OnRecord` 남아 있으면 해제
 - `BackMainMenusceneAsync`가 `selectstage.Contains("Main")`으로 분기함 → PvP는 `selectstage = "PvP"`라 스테이지 화면으로 안 감. 메뉴에서 PvP 패널을 다시 열지는 선택
 
+## P-4.5. P-5 전에 고칠 것 2개 (12/15 점검)
+
+### ① 상대 덱이 내 캐릭터 프리팹을 덮어씀 (중요)
+- **원인:** `LoadBattleCharacters`는 Addressables로 불러온 **프리팹 에셋 자체**에 `set_Character`를 함. 같은 주소를 두 번 불러오면 **같은 에셋 객체**가 나옴
+  - 봇 덱은 p01~p04 중 3명이라 내 덱과 겹침 → 겹친 캐릭터는 나중에 실행되는 적 쪽 `set_Character`가 이김. 내 캐릭터가 상대의 LV·정보로 덮어써짐
+  - 덮어쓰는 필드(`LV`, `_information` 등)는 직렬화 필드라 `Instantiate`가 그대로 복사함
+  - 스테이지에서는 플레이어(p..)와 적(E..)이 겹치지 않아서 지금까지 드러나지 않았음
+- **고치는 방법:** 프리팹에 넣는 건 그대로 두고, 슬롯마다 데이터를 따로 들고 가서 **복제본에 한 번 더** `set_Character`
+  - 이렇게 하면 스테이지·다시 하기 경로는 안 바뀜
+  - 복제본은 `spawn()`이 껐다 켜면서 `Initialized`가 다시 도니까 새 LV로 체력·공격력이 다시 계산됨. `ApplyVariant`와 같은 방식
+```csharp
+// LoadManager.BattleLoadResult
+public List<CharacterInformation> Infos;   // loaded와 같은 순서
+public List<CharacterData> Datas;
+// LoadBattleCharacters의 PushCharacterdbsLoadRequest 콜백: 기존 set_Character 두 줄은 두고
+result.Infos = list;
+result.Datas = 플레이어 PlayerData들 + enemies 를 이어 붙인 리스트;   // PlayerData는 CharacterData라서 그대로 들어감
+
+// BattleSetup: null이면 지금처럼 프리팹 값 사용 (스테이지)
+public List<(CharacterInformation Info, CharacterData Data)> PlayerStats, EnemyStats;
+
+// loadingPvPsceneAsync에서만 채움 (앞 PlayerCount개 = 내 편, 나머지 = 상대)
+
+// Stage.create_player: Instantiate 바로 다음, spawn 전에
+if (Setup.PlayerStats != null) chr.set_Character(Setup.PlayerStats[n].Info, Setup.PlayerStats[n].Data);
+// Stage.create_enemy: 새로 만든 경우(ApplyVariant 옆)에만
+if (Setup.EnemyStats != null) chr.set_Character(Setup.EnemyStats[type].Info, Setup.EnemyStats[type].Data);
+```
+- 확인: PvP에서 내 캐릭터 LV가 덱 선택 화면의 LV와 같고, 상대는 LV5 (봇)
+
+### ② `LeftRoundText` PvP에서 매 프레임 NRE
+- **원인:** `Update`가 매 프레임 `Stage._stage.info.waveNumber`를 읽는데, PvP는 `info`가 null. 매 프레임 문자열을 만드는 것도 측정에서 잡힌 할당
+- `Stage`는 시작할 때와 웨이브 넘어갈 때 이미 `notifyObserver()`를 부름 → 글자 갱신을 `UpdateInformation(int n)`으로 옮기고 `Update`는 지움
+```csharp
+// Stage (Setup은 private이라 하나 열기)
+public int WaveCount => Setup.Waves.Count;
+// LeftRoundText
+public void UpdateInformation(int n)
+{
+    s.text = n + "/" + Stage._stage.WaveCount;
+    StartCoroutine(RoundTextColorChanged());
+}
+```
+
 ## P-5. 확인 (Unity, 서버 켜고)
 1. 서버 실행 → 로그인 → PvP → 상대 찾기 → 공격 덱 → 봇 상대로 전투 (적이 플레이어 캐릭터 3명, 한 웨이브)
 2. 이기기/지기/시간 초과(90초 = 패배) 각각 결과 화면, 서버 콘솔 `[PvP] … → N승 M패`
 3. 메뉴로 → 다시 상대 찾기 (정적 이벤트 해제 확인: 콘솔 에러 없음)
 4. 방어 덱 저장 → 다른 계정에서 상대 찾기 → 내 덱이 나오는지
 5. 싱글 모드에서 PvP 버튼 → 안내만 뜨는지
-- 🤖: 컴파일, 서버 왕복 테스트(8/8, 결과 보고 포함) 다시 돌리기, `LeftRoundText` PvP NRE(구조 점검에서 찾은 것)는 이때 같이 고치기
+6. 내 캐릭터 LV가 덱 선택 화면과 같은지 (P-4.5 ①), 라운드 글자 `1/1`이 나오고 콘솔에 NRE가 없는지 (②)
+- 🤖: 컴파일, 서버 왕복 테스트(8/8, 결과 보고 포함) 다시 돌리기
