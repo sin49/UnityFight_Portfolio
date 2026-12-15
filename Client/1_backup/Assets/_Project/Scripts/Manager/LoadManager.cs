@@ -35,6 +35,19 @@ public partial class LoadManager : MonoBehaviour
         }
     }
     Dictionary<string, ItemData> itemDictionary;
+
+   
+
+    void OnPvPFinished(string oppUID,bool win)
+    {
+        var ui = Stage._stage.PvpResult;
+        ui.show(win);
+
+        GameManager.instance.SendPacket(
+            PvpClientHandler.ReportResult(
+            GameManager.instance.UID, oppUID, win));
+
+    }
     public ItemData getitem(string s)
     {
 
@@ -459,10 +472,7 @@ public partial class LoadManager : MonoBehaviour
         Stage._stage.Begin(s);
     }
 
-    void OnPvPFinished(string opponentUid,bool win)
-    {
-        BackMainMenu(null);
-    }
+  
     IEnumerator loadingGamesceneAsync(StageData stagedata, StageInformation info, PlayerData[] players)
     {
 

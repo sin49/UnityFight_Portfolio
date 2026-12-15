@@ -66,6 +66,8 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
 
     }
     public static Stage _stage = null;
+
+    public PvpResultUI PvpResult;
     private void Awake()
     {
         _stage = this;
