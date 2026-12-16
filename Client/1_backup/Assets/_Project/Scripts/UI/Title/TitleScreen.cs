@@ -197,7 +197,7 @@ public class TitleScreen : MonoBehaviour
         accountChecker.text = "리소스 확인 중..";
         yield return StartCoroutine(GameManager.instance.TryCheckAppVer());
         
-        if (cache == null)
+        if (cache == null || cache.UID == "singlemode")   // 싱글용 템플릿 UID는 서버에 없는 계정 → 새로 만듦
         {
        
             StartCoroutine(CreateAccount());
