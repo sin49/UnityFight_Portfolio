@@ -75,6 +75,7 @@ static class PvpPacketHandler
         catch (Exception e)
         {
             Console.WriteLine($"[PvP] 결과 저장 실패 {pkt.UID}: {e.GetType().Name} {e.Message}");
+            return;   // 답을 보내지 않음 → 클라이언트가 5초 뒤 "전송 실패"를 표시 (0승 0패로 답하면 저장된 것처럼 보임)
         }
         session.Send(reply.Write());
     }

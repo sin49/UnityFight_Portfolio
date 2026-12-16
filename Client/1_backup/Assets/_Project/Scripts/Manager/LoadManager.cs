@@ -522,7 +522,7 @@ public partial class LoadManager : MonoBehaviour
      IEnumerator BackMainMenusceneAsync(StageInformation info)
     {
         yield return StartCoroutine(loadingsceneAsync("MainMenu"));
-        yield return Menu.instance;
+        yield return new WaitUntil(()=> Menu.instance!=null);
         if (selectstage.Contains("Main"))
         {
             Menu.instance.ActiveUI(Menu.instance.MainUI.gameObject);
@@ -532,12 +532,12 @@ public partial class LoadManager : MonoBehaviour
             int n = int.Parse(selectstage.Substring(4, 1));
             Menu.instance.StageUI.MainStageSelectedUI.GetComponent<MainStageSelectedUI>().getStageinfo("Main", n);
         }
-
-        if (Menu.instance.LastestUI.Count == 0)
+        else
         {
-            Menu.instance.LastestUI.Push(Menu.instance.MainUI.gameObject);
-           Menu.instance.LastestUI.Push(Menu.instance.StageUI.gameObject);
+            Menu.instance.ActiveMainMenu();
         }
+
+      
        
         selectstage = null;
     }

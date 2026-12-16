@@ -6,7 +6,7 @@
 ## 먼저 알아 둘 숨은 연결
 | 무엇 | 어디 | 왜 신경 써야 하나 |
 |---|---|---|
-| 싱글 모드 | `GameManager.singlemode` (`TitleScreen`에서 서버 연결 실패 시 true) | `NetworkManager.Send`가 **조용히 아무것도 안 함**. PvP 버튼은 싱글 모드면 막고 "서버 연결 필요" 안내 |
+| 싱글 모드 | `GameManager.singlemode` (`TitleScreen`에서 서버 연결 실패 시 true) | `NetworkManager.Send`가 **예외를 던짐** (12/17 정정: "조용히 무시"는 틀린 설명이었음). 싱글 모드뿐 아니라 연결이 끊긴 경우도 같음 → PvP 입구에서 `singlemode \|\| !OnServerConnect`로 막고 "서버 연결 필요" 안내 |
 | 정적 이벤트 | `PvpClientHandler.OpponentFound`/`RecordUpdated`/`DefenseSaved` (static) | 메뉴 UI가 `+=` 하고 씬을 떠나면 파괴된 오브젝트가 계속 구독 → 다음 응답 때 `MissingReferenceException`. **`OnEnable`에서 `+=`, `OnDisable`에서 `-=`** |
 | 응답 스레드 | `NetworkManager.Update`가 큐를 메인 스레드에서 처리 | 이벤트 안에서 UI·씬을 바로 만져도 됨 |
 | `LoadManager` 수명 | Title 씬의 `GameManager` 오브젝트(`DontDestroyOnLoad`) | 전투 씬에서도 살아 있음 → 결과 보고·응답 대기를 `LoadManager`가 맡아도 됨 |
