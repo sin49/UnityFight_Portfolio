@@ -35,6 +35,11 @@ public class Damage_font : MonoBehaviour
         damage_font.text ="-"+ a.ToString();
         character = chr.transform.position;
     }
+    public void set_text(string text, Transform chr)
+    {
+        damage_font.text = text;
+        character = chr.position + Vector3.up * 0.5f;
+    }
     // Update is called once per frame
     void Update()
     {

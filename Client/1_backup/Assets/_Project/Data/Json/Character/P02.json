@@ -91,7 +91,7 @@
         }
     ],
     "LB": {
-        "skillname": "미드 특수기",
+        "skillname": "필살기!",
         "skilldescription": "무작위 적에게 자신의 공격력의 figure0%만큼 피해를 준다. 3번 반복한다.",
         "AtkPercent": 100.0,
         "ATKUpgPer": 0.0,

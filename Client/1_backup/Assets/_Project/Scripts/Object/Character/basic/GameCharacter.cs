@@ -107,6 +107,7 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
     {
         CharacterContentMapping.NormalizeData(c);
         CharacterContentMapping.NormalizeData(d);
+        if (d is PlayerData p) c.getSkillLV(p);
         chr_name = c.name;
         LV = d.LV;
         ID = CharacterContentMapping.Canonicalize(d.id);
@@ -376,6 +377,8 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
     public float LB_gauge { get; set; }
     
     public readonly float LB_gauge_max = 100;
+    public event Action<GameCharacter, string> UltimateStarted;
+
     float LB_gauge_gain;
     bool on_LB;
     bool start_lb;
@@ -407,7 +410,9 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
         if (!action.TryStartUltimate(LimitBurst))
             return;
         if (is_animation)
-            C_ani.stop_current_animation();
+            C_ani.active_action_animation(LimitBurst);
+
+        UltimateStarted?.Invoke(this, LimitBurst.skillname);
 
         LB_gauge = 0;
         notifyObserver();
@@ -420,6 +425,8 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
     List<Action<int>> Hitted_Handler = new List<Action<int>>();
     List<Action<int>> Healed_Handler = new List<Action<int>>();
     List<Func<bool>> frame_handelr = new List<Func<bool>>();
+
+
 
    
 

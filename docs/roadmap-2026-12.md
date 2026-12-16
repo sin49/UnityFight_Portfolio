@@ -54,12 +54,14 @@
 > 가이드: [`pvp-client-guide.md`](./pvp-client-guide.md) P-1 보내기 입구 → P-2 덱 고르기 재사용 → P-3 메뉴 → P-4 결과. 봇 덱이 있어 방어 덱 저장은 마지막에 해도 됨
 - [x] 🎯 방어 덱 저장 (최소 UI) — 12/17 코드·씬 연결, Play 확인 전
 - [x] 🎯 상대 찾기 버튼 → `LoadManager.LoadPvP` — 12/17 코드·씬 연결, Play 확인 전
-- [ ] 🎯 `OnPvPFinished`: 결과 보고 `C_ReportPvpResult` + 결과 화면 (승패, 전적 `S_PvpRecord`)
+- [x] 🎯 `OnPvPFinished`: 결과 보고 `C_ReportPvpResult` + 결과 화면 (승패, 전적 `S_PvpRecord`)
+- [x] 🎯 P-4.5: PvP 레벨 덮어쓰기(복제 직전에 자리별 값 다시 넣기), 라운드 글자 (12/17, Play 확인 전)
+- [x] 🎯 전투에 강화한 스킬 레벨 적용 — `set_Character`에서 `getSkillLV` 호출 (12/17 발견·수정, 데미지 체감 확인 필요)
 
 ### 4. 필살기 최소 연출 (시간은 멈추지 않음)
-- [ ] 🎯 모션은 일반 공격 애니메이션을 다시 씀
-- [ ] 🎯 "필살기를 썼다"는 **글자 연출**로 표현: 캐릭터 이름·스킬명(`LB.skillname`) 배너. 보스 경고 배너처럼 기존 UI 재활용
-- [ ] 🎯 `use_LB`에서 `TryStartUltimate` 성공 직후 이벤트 하나
+- [x] 🎯 모션은 일반 공격 애니메이션을 다시 씀 (`Special` 상태가 이미 같은 클립)
+- [x] 🎯 캐릭터 머리 위에 "필살기!" 글자 (데미지 글자 풀 재사용, 12/17, Play 확인 전)
+- [x] 🎯 `use_LB`에서 `TryStartUltimate` 성공 직후 이벤트 하나
 - `Time.timeScale` 금지: 일시정지 메뉴와 서로 덮어씀. 시간 정지는 지원 후 `BattleTime`으로
 
 ### 5. 리소스
@@ -71,7 +73,7 @@
 - [ ] 메뉴 `LeftItemUI` 아이콘 클릭 시 재화 1만 지급하는 디버그 버튼 처리 (삭제 또는 `DevSettings`로)
 - [ ] `Tools > Dev > Unlock All Stages` 끄고 잠금 정상 확인, 측정기 꺼져 있는지 확인
 - [ ] 시연을 막는 버그만 수정 (다시 하기·나가기, 필살기 등)
-- [ ] 🎯 풀에서 다시 나온 적에게 `AddObserver(this)`·`create_slider`가 또 붙는 문제 (`Stage.create_enemy`)
+- [x] 🎯 (12/17) 풀에서 다시 나온 적에게 `AddObserver(this)`·`create_slider`가 또 붙는 문제 (`Stage.create_enemy`)
   - 새로 만든 적에게만 붙임
   - 재사용한 적은 지금 안 쓰이는 `pulling_HPbar`로 기존 바를 다시 켬
 - [ ] 🎯 PvP: 공유 프리팹에 `set_Character`를 해서, 상대 덱(p01~p04)이 내 캐릭터의 LV·정보를 덮어씀

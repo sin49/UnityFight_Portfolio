@@ -426,10 +426,13 @@ public partial class LoadManager : MonoBehaviour
             for (int i = 0; i < playerCount; i++)
             {
                 loaded[i].GetComponent<GameCharacter>().set_Character(list[i], players[i]);
-
+                result.Stats.Add((list[i], players[i]));
             }
             for (int i = playerCount; i < list.Count; i++)
+            {
                 loaded[i].GetComponent<GameCharacter>().set_Character(list[i], enemies[i - playerCount]);
+                result.Stats.Add((list[i], enemies[i - playerCount]));
+            }
         }
 
         );
@@ -469,6 +472,9 @@ public partial class LoadManager : MonoBehaviour
 
         string opponentUid = opponent.OpponentUID;
         s.Finished = result => OnPvPFinished(opponentUid, result == BattleResult.Win);
+
+        s.PlayerStats = r.Stats.GetRange(0, r.PlayerCount);
+        s.EnemyStats = r.Stats.GetRange(r.PlayerCount, r.Stats.Count - r.PlayerCount);
         Stage._stage.Begin(s);
     }
 
@@ -546,6 +552,8 @@ public partial class LoadManager : MonoBehaviour
     sealed class BattleLoadResult
     {
         public List<GameObject> Characters;
+
+        public List<(CharacterInformation Info, CharacterData Data)> Stats = new();
         public int PlayerCount;
         public GameObject Terrain;
 

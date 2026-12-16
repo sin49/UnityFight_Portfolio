@@ -13,6 +13,8 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
     public readonly CharacterRoster roster = new CharacterRoster();
     public TargetSelector Targets { get; set; }
 
+
+    public int WaveCount => Setup.Waves.Count;
     public GameObject PullingChrObjList;
     public List<GameCharacter> PullingChrList = new List<GameCharacter>();
 
@@ -164,6 +166,11 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
     public TextMeshProUGUI RoundText;
     public int current_round_number = 0;
     public float WaveChangeWaitTIme = 3.5f;
+
+    void ShowUltimate(GameCharacter c, string skill)
+    {
+        pulling_damage_font(Team.Player).set_text("<size=150%>" + skill + "</size>", c.transform);
+    }
 
     public void ReTryStage()
     {
@@ -419,10 +426,13 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
 
         for (int n = 0; n < Players.Count; n++)
         {
+            if (Setup.PlayerStats != null)
+                Players[n].GetComponent<GameCharacter>().set_Character(Setup.PlayerStats[n].Info, Setup.PlayerStats[n].Data);
             GameCharacter chr =Instantiate(Players[n]).GetComponent<GameCharacter>();
             PlayerCreated.Add(chr); roster.Add(chr, Team.Player);
             Player_spawn_point.spawn(chr);
             chr.gameObject.layer = 6;
+            chr.UltimateStarted += ShowUltimate;
             chr.T = Team.Player;
             var a = icon_ui_list[4 - n];
             chr.AddObserver(this);
@@ -461,8 +471,11 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
             int type=EnemySpawn[n];
 
             GameCharacter chr = GetCharacterFromPullingList(type);
-            if(chr==null)
+            bool isNew = chr == null;   // 아래에서 chr가 채워지므로 미리 기억
+            if (isNew)
             {
+                if(Setup.EnemyStats != null)
+                    Enemies[type].GetComponent<GameCharacter>().set_Character(Setup.EnemyStats[type].Info, Setup.EnemyStats[type].Data);
                 chr = Instantiate(Enemies[type]).GetComponent<GameCharacter>();
                 chr.SpawnType = type;
                 chr.ApplyVariant(Setup.VariantOf(type));   // 배율은 spawn()의 재활성화 → Initialized에서 반영
@@ -476,9 +489,13 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
             Enemy_spawn_point.spawn(chr);
             if(chr.IsBoss)
                bossHpBar.Bind(chr);
-            chr.AddObserver(this);
+            if (isNew) chr.AddObserver(this);
             if (!chr.IsBoss)
-                create_slider(chr);  
+            {
+                if (isNew) create_slider(chr);
+                else pulling_HPbar(chr);
+            }
+
         }
         return true;
     }

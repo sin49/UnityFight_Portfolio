@@ -91,7 +91,7 @@
         }
     ],
     "LB": {
-        "skillname": "탱커 특수기",
+        "skillname": "필살기!",
         "skilldescription": "대상과 주변 적들에게 자신의 공격력의 figure0%만큼 피해를 주고\n duraition0 초 동안 figure1%만큼의 피해를 더 받는다.",
         "AtkPercent": 100.0,
         "ATKUpgPer": 0.0,

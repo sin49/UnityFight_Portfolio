@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -9,7 +9,10 @@ public class LeftRoundText : MonoBehaviour,StageObserver
 
     public void UpdateInformation(int n)
     {
+        s.text= n + "/" + Stage._stage.WaveCount;
+
         StartCoroutine(RoundTextColorChanged());
+
     }
     IEnumerator RoundTextColorChanged()
     {
@@ -27,8 +30,5 @@ public class LeftRoundText : MonoBehaviour,StageObserver
     {
         Stage._stage.AddObserver(this);
     }
-    void Update()
-    {
-        s.text = Stage._stage.current_round_number.ToString()+"/"+ Stage._stage.info.waveNumber.ToString();
-    }
+  
 }

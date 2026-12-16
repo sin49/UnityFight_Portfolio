@@ -150,7 +150,7 @@ namespace UnityEngine.Serialization {}
 // Collaborator doubles. Target selection is deterministic and action effects
 // record calls only. These are excluded from claims about target/damage systems.
 public class CharacterData{public int LV;public string id;public UnityEngine.Sprite charactersprite;}
-public class PlayerData{public int[] skillLV;public int SpecialLV;}
+public class PlayerData:CharacterData{public int[] skillLV;public int SpecialLV;}
 public static class CharacterContentMapping
 {public static void NormalizeData(object _){}public static string Canonicalize(string s)=>s;}
 public class Stage

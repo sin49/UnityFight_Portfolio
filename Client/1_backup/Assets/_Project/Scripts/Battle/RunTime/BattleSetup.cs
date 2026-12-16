@@ -10,6 +10,8 @@ public sealed class BattleSetup
 {
     public readonly List<GameObject> Players = new List<GameObject>();
     public readonly List<GameObject> EnemyTypes = new List<GameObject>();
+
+    public List<(CharacterInformation Info, CharacterData Data)> PlayerStats, EnemyStats;
     public GameObject Terrain;
     public readonly List<BattleWave> Waves = new List<BattleWave>();
     public float TimeLimit=180f;

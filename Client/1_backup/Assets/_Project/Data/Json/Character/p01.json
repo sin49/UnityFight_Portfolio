@@ -91,7 +91,7 @@
         }
     ],
     "LB": {
-        "skillname": "필살기",
+        "skillname": "필살기!",
         "skilldescription": "테스트용 특수기 \n가장 가까운 적에게 자신의 공격력의 figure0%만큼 피해를 주고 duration0 초 동안 기절시킨다.",
         "AtkPercent": 300.0,
         "ATKUpgPer": 200.0,
