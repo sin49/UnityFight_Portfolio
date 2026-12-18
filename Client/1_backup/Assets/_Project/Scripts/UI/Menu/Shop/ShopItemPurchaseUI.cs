@@ -70,6 +70,7 @@ namespace menu
 
                     GameManager.instance.DeactiveInvisibleBG();
                     DevLog.Log("구매 왼료");
+                    Sfx.Play("purchase");
                 }));
 
             //StartCoroutine(GameManager.instance.saveAccountcorutine(() =>
@@ -95,7 +96,7 @@ namespace menu
                 NeedItemImage.GetComponent<RectTransform>().position +
                new Vector3(-15 * (n - 1), 0);
 
-            ItemLeftText.text = "X" + i.Amount;
+            ItemLeftText.text = "재고 " + i.Amount;
 
             slider.maxValue = MaxCount;
             slider.minValue = 1;
@@ -118,13 +119,14 @@ namespace menu
         {
             base.Update();
             PriceText.text = (Amount - (Price * count)).ToString();
-            CountText.text = "X" + count;
+            CountText.text = count + "개";
             CurrentAmount.text = Amount.ToString();
 
         }
         protected override void OnEnable()
         {
             base.OnEnable();
+            transform.SetAsLastSibling();   // 상점 위 재화 표시까지 어둡게 덮이게
         }
 
         protected override void Awake()

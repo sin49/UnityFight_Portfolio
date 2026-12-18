@@ -27,6 +27,7 @@ public class PvpResultUI : MonoBehaviour
         if (opponentScore >= 0) Opponent.ScoreText.text = opponentScore.ToString();   // 봇은 점수가 안 바뀜
         ScoreText.text = $"{score - change} → {score} ({change:+0;-0;0})";
         ScoreText.color = change >= 0 ? new Color(1f, 0.82f, 0.3f) : new Color(1f, 0.4f, 0.4f);
+        Sfx.Play(change >= 0 ? "score_up" : "score_down");
     }
     public void show(bool win, S_PvpOpponent mine, S_PvpOpponent opponent)
     {

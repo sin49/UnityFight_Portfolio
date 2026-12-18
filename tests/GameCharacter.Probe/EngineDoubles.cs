@@ -196,3 +196,6 @@ public class ProbeAction:iAct
 namespace Unity.VisualScripting { }
 
 public static class BattleMetricsRecorder { public static void CountAction() { } }
+// 효과음·이펙트는 연출만 하므로 검사에서는 아무것도 안 함
+public static class Sfx { public static void Play(string name, float volume = 1f) { } }
+public static class Fx { public static UnityEngine.GameObject Spawn(string name, UnityEngine.Vector3 p, float life = 2f, float scale = 1f) => null; public static UnityEngine.GameObject SpawnFor(string name, string id, UnityEngine.Vector3 p, float life = 2f, float scale = 1f) => null; }

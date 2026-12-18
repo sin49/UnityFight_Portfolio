@@ -7,14 +7,7 @@ public class SwitchClickAudioClipUser : AudioClipUser
    
          public override void PlayClickSound()
     {
-        if (instance != null)
-        {
-            instance.PlaySwitchClickSound();
-        }
-        else
-        {
-            DevLog.Log("Can't find UISoundPlayer");
-        }
+        Sfx.Play("ui_toggle", 0.6f);
     
 }
 }

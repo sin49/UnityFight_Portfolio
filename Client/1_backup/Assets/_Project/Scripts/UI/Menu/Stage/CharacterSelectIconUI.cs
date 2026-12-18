@@ -10,6 +10,15 @@ namespace menu
         public  GameObject selectedshadow;
 
        bool selected;
+        LongPress longPress;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            // 짧게 누르면 편성 추가·해제, 길게 누르면 그 캐릭터 강화 화면
+            longPress = gameObject.AddComponent<LongPress>();
+            longPress.Held += () => { if (data != null && characterSelectUI != null) characterSelectUI.OpenUpgrade(data); };
+        }
 
         public override void setData(PlayerData d, Transform t)
         {
@@ -43,6 +52,7 @@ namespace menu
         }
         protected override void buttoninput()
         {
+            if (longPress != null && longPress.ConsumeClick()) return;
 
             if (!selected)
             {

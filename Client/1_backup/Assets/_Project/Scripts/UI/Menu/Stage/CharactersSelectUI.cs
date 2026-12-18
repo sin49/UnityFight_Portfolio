@@ -19,7 +19,7 @@ namespace menu
         StageInformation info;
         Action<PlayerData[]> OnConfirm;
         public PvPOpponentRow Opponent;   // PvP 도전할 때만 켜는 상대 방어 덱
-        const float OpponentSpace = 255;  // 상대 덱 칸이 쓰는 높이. 그만큼 캐릭터 목록을 위로 줄임
+        const float OpponentSpace = 165;  // 출전/도전 버튼 위 상대 덱 칸 높이. 그만큼 캐릭터 목록 아래를 줄임
         ScrollRect list;
         float listBottom, barBottom;
 
@@ -95,6 +95,37 @@ namespace menu
         }
 
         public TextMeshProUGUI staginfoText;
+
+        // ── 편성에서 강화로 바로 가기 ──
+        // 강화 화면은 캐릭터 메뉴(CharacterUIs) 안에 있음. 그 묶음을 잠깐 켜되 캐릭터 목록은 숨기고 강화 화면만 보여 줌
+        // 뒤로 가면 Menu가 편성 화면을 다시 켜고, 편성·상대 정보·저장 전 덱은 숨겨져 있던 그대로 남음
+        bool backFromUpgrade;
+        public void OpenUpgrade(PlayerData d)
+        {
+            CharacterUI chr = Menu.instance.CharacterUI;
+            if (chr == null || chr.CharacterUpgrade == null) return;
+            GameObject group = chr.CharacterUpgrade.transform.parent.gameObject;
+            bool groupWasOn = group.activeSelf;
+            bool listWasOn = chr.gameObject.activeSelf;
+            group.SetActive(true);            // 처음 켤 때 CharacterUI.Awake가 돌아서 강화 화면 준비가 됨
+            chr.gameObject.SetActive(false);  // 목록은 숨김
+            RestoreOnDisable.Add(chr.CharacterUpgrade, () =>
+            {
+                chr.gameObject.SetActive(listWasOn);
+                group.SetActive(groupWasOn);
+            });
+            backFromUpgrade = true;
+            chr.selecteCharacter(d);
+        }
+        void OnEnable()
+        {
+            if (!backFromUpgrade) return;
+            backFromUpgrade = false;
+            // 레벨 등 바뀐 값만 다시 그림. 덱은 그대로 두고 저장하지 않음
+            for (int i = 0; i < 5; i++)
+                if (SelectedPlayerUI[i].Data != null) SelectedPlayerUI[i].setData(SelectedPlayerUI[i].Data, transform);
+            sortNCreateCharacterList();
+        }
 
         public SelectedCharacterIconUI[] SelectedPlayerUI = new SelectedCharacterIconUI[5];
 

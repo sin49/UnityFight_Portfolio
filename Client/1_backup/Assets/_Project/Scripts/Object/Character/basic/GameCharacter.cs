@@ -203,6 +203,7 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
  
         isDie = true;
           action.Reset(); 
+        Sfx.Play("die", 0.5f);
         if (is_pulling)
             Stage._stage.AddPullingChrList(this);
 
@@ -355,16 +356,21 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
         }
      if(chasing_target != null)
         {
-            particle_System.CreateHitEffect(
-                this.transform.position + (this.transform.position -
-                chasing_target.transform.position) / 2 * -1);
+            Vector3 hitPos = this.transform.position + (this.transform.position -
+                chasing_target.transform.position) / 2 * -1;
+            particle_System.CreateHitEffect(hitPos);
+            if (act.action_name != "normal") Fx.Spawn("HitSkill", hitPos + Vector3.up * 0.5f, 1.5f);   // 스킬은 이펙트 하나 더
         }
         gain_LBgauge();
         notifyObserver();
     }
     void OnUltimateExecuted(IBattleAction a)
     {
-        ((Character_action)a).Invoke(current_atk, this);
+        var act = (Character_action)a;
+        act.Invoke(current_atk, this);
+        if (AudioPlayer != null) AudioPlayer.PlayHitClip(act);
+        if (chasing_target != null)   // 캐릭터마다 다른 필살기 타격 (Resources/Fx/Ultimate_<id>)
+            Fx.SpawnFor("Ultimate", ID, chasing_target.transform.position + Vector3.up, 2f);
         notifyObserver();
     }
 
@@ -413,6 +419,8 @@ public class GameCharacter : _GameOBj, Character,ITargetable {
             C_ani.active_action_animation(LimitBurst);
 
         UltimateStarted?.Invoke(this, LimitBurst.skillname);
+        Sfx.Play("ultimate_cast");
+        Fx.Spawn("UltimateCast", transform.position, 1.5f);
 
         LB_gauge = 0;
         notifyObserver();

@@ -127,6 +127,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1422613078929398658}
     m_Modifications:
+    - target: {fileID: 755067644005079389, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 755067644005079389, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 755067644005079389, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 1099630516749436520, guid: 775ec143f92c179429e055051d04c13c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -226,6 +241,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042158696679816981, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042158696679816981, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042158696679816981, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.87
       objectReference: {fileID: 0}
     - target: {fileID: 4656625452574104884, guid: 775ec143f92c179429e055051d04c13c,
         type: 3}
@@ -871,7 +901,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_fontColor: {r: 0.13, g: 0.16, b: 0.22, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4079,16 +4109,18 @@ MonoBehaviour:
   m_mixer: {fileID: -978021405218922164, guid: 69066923ab050994aac162a804b66b82, type: 2}
   TitleLoop_Time: 0
   TitleLoopLength: 0
-  TitleBackGroundVolume: 0
-  TitleBGAudioClip: {fileID: 8300000, guid: 9c73f875beb97de408b44f9374f95bdc, type: 3}
+  TitleBackGroundVolume: 0.5
+  TitleBGAudioClip: {fileID: 8300000, guid: 4d911041a72a467f90385111045ab5f9, type: 3}
   mainLoop_Time: 0
   mainLoopLength: 0
-  mainBackGroundVolume: 0
-  mainBGAudioClip: {fileID: 8300000, guid: 33cf60f0b59326f4aad46f983d08f12f, type: 3}
+  mainBackGroundVolume: 0.45
+  mainBGAudioClip: {fileID: 8300000, guid: 83f50188bf294ac6bcec81e8d56d7b07, type: 3}
   stageLoop_Time: 0
   stageLoopLength: 0
-  stageBackGroundVolume: 0
-  stageBGAudioClip: {fileID: 8300000, guid: 3c356bede98892e43af3999828ab284f, type: 3}
+  stageBackGroundVolume: 0.4
+  stageBGAudioClip: {fileID: 8300000, guid: 5bb89a7777994c43a21d4eaf24575a30, type: 3}
+  bossBackGroundVolume: 0.45
+  bossBGAudioClip: {fileID: 8300000, guid: 064c576fb2784812a20946e67a8c17d1, type: 3}
 --- !u!1001 &1204433792
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4097,6 +4129,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1639366233}
     m_Modifications:
+    - target: {fileID: 755067644005079389, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 755067644005079389, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 755067644005079389, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 1099630516749436520, guid: 775ec143f92c179429e055051d04c13c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -4196,6 +4243,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042158696679816981, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042158696679816981, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042158696679816981, guid: 775ec143f92c179429e055051d04c13c,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.87
       objectReference: {fileID: 0}
     - target: {fileID: 4656625452574104884, guid: 775ec143f92c179429e055051d04c13c,
         type: 3}
@@ -5011,7 +5073,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278233087
-  m_fontColor: {r: 1, g: 0.6541592, b: 0, a: 1}
+  m_fontColor: {r: 0.85, g: 0.25, b: 0.28, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6148,7 +6210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.59607846, g: 0.59607846, b: 0.59607846, a: 1}
+  m_Color: {r: 0.96, g: 0.97, b: 0.99, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6926,6 +6988,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ca1a751a6b3b464aa4016efe0d1d260, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ServerMessage: 
+  OnServerConnect: 0
+  runMode: 0
+  ChasingLOG: {fileID: 1638802316}
+  LoadingImg: {fileID: 843085378}
+  SingleModeText: {fileID: 2141193180}
+  grayBG: {fileID: 2797134325335597928}
+  invisibleBG: {fileID: 1737977337}
+  OnError: 0
+  ITemPopUp: {fileID: 2055427517}
+  ChrPopUP: {fileID: 1325612898952345662}
+  ItemDescription: {fileID: 1881209367}
+  LVUpUI: {fileID: 2045316794}
+  error: {fileID: 1422613078373979744}
+  Warning: {fileID: 1355226813}
+  audiomixer: {fileID: 24100000, guid: 69066923ab050994aac162a804b66b82, type: 2}
+  GraphicSettingindex: 2
   Account:
     _uid: 
     username: 
@@ -6945,23 +7024,6 @@ MonoBehaviour:
     BasciGamePlayTutorialComplete2: 0
     CharacterSortOption1: 0
     CharacterSortOption2: 0
-  ChasingLOG: {fileID: 1638802316}
-  LoadingImg: {fileID: 843085378}
-  SingleModeText: {fileID: 2141193180}
-  grayBG: {fileID: 2797134325335597928}
-  invisibleBG: {fileID: 1737977337}
-  OnError: 0
-  ITemPopUp: {fileID: 2055427517}
-  ChrPopUP: {fileID: 1325612898952345662}
-  ItemDescription: {fileID: 1881209367}
-  LVUpUI: {fileID: 2045316794}
-  error: {fileID: 1422613078373979744}
-  Warning: {fileID: 1355226813}
-  audiomixer: {fileID: 24100000, guid: 69066923ab050994aac162a804b66b82, type: 2}
-  GraphicSettingindex: 2
-  ServerMessage: 
-  OnServerConnect: 0
-  runMode: 0
 --- !u!4 &1778493397
 Transform:
   m_ObjectHideFlags: 0
@@ -14094,7 +14156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.59607846, g: 0.59607846, b: 0.59607846, a: 1}
+  m_Color: {r: 0.96, g: 0.97, b: 0.99, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14158,7 +14220,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_fontColor: {r: 0.13, g: 0.16, b: 0.22, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

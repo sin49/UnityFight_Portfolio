@@ -9,10 +9,10 @@ public class Character_Particle_System : MonoBehaviour
    
     public void CreateHitEffect(Vector3 Position)
     {
-        Instantiate(HitEffect, Position, HitEffect.transform.rotation);
+        Fx.Track(Instantiate(HitEffect, Position, HitEffect.transform.rotation).gameObject);
     }
     public void CreateDieEffect()
     {
-        Instantiate(DieEffect,this.transform.position,DieEffect.transform.rotation);
+        Fx.Track(Instantiate(DieEffect,this.transform.position,DieEffect.transform.rotation).gameObject);
     }
 }

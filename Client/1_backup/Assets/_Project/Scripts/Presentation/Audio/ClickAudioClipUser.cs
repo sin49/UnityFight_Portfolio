@@ -8,13 +8,6 @@ public class ClickAudioClipUser : AudioClipUser
 
     public override void PlayClickSound()
     {
-        if(instance != null)
-        {
-            instance.PlayClickSound();
-        }
-        else
-        {
-            DevLog.Log("Can't find UISoundPlayer");
-        }
+        Sfx.Play("ui_click", 0.6f);
     }
 }

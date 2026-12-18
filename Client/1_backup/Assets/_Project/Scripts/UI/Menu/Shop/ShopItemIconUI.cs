@@ -50,7 +50,7 @@ namespace menu
             }
             else
             {
-                amountText.text = "X"+item.Amount;
+                amountText.text = "재고 " + item.Amount;   // 보유 수량과 헷갈리지 않게
             }
         }
        
@@ -59,7 +59,7 @@ namespace menu
             base.UpdateItemInfo();
             UpdateInformation(item);
             NameText.text = item.data.Name;
-            amountText.text = "X" + item.Amount;
+            amountText.text = item.Amount <= 0 ? "<color=#FF0000>품절됨</color>" : "재고 " + item.Amount;
             PriceText.text = item.price.ToString();
             if (item.price > GameManager.instance.Account.GetMoney().Amount)
             {

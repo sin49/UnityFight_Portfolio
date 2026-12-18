@@ -14,7 +14,8 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
     public TargetSelector Targets { get; set; }
 
 
-    public int WaveCount => Setup.Waves.Count;
+    public int WaveCount => Setup != null ? Setup.Waves.Count : 0;   // 전투 시작 전엔 0
+    public string OpponentName => Setup != null ? Setup.OpponentName : null;   // null이면 PvE
     public GameObject PullingChrObjList;
     public List<GameCharacter> PullingChrList = new List<GameCharacter>();
 
@@ -29,7 +30,9 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
         {
             Terrain = setup.Terrain;
         }
+        Fx.Open();
         initializeStage();
+        Began?.Invoke();   // HUD가 씬에 적힌 예전 값 대신 이 전투 값으로 바로 바뀌게
         StartCoroutine(StageStarter());
 
     }
@@ -156,6 +159,7 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
     bool battlerunnig;
 
     public event System.Action<int> SecondsLeftChanged;
+    public event System.Action Began;
 
     public float left_time => flow != null ? flow.TimeLeft : Setup != null ? Setup.TimeLimit : MaxLeftTime;
     float MaxLeftTime = 180;
@@ -207,6 +211,9 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
 
     void initializeStage()
     {
+        var startLabel = StartText.GetComponent<TMPro.TextMeshProUGUI>();
+        if (startLabel != null)
+            startLabel.text = OpponentName != null ? "<size=60%>VS</size>\n" + OpponentName : "GAME START";
         StartText.gameObject.SetActive(true);
 
         current_round_number = 1;
@@ -251,7 +258,10 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
         notifyObserver();
         if (Setup.WaveHasBoss(wave+1))
         {
+            BossWarningBanner.Ensure(BossWarningText);
             BossWarningText.gameObject.SetActive(true);
+            Sfx.Play("boss_warning");
+            BackGroundAudioPlayer.instance.PlayBossBG();
         }
         else
         {
@@ -262,6 +272,8 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
     void OnBattleEnded(BattleResult result)
     {
         battlerunnig = false;
+        Sfx.Play(result == BattleResult.Win ? "victory" : "defeat");
+        Fx.ClearAll();
         DeActiveCharacter();
         UICanvas.SetActive(false);
         font_Canvas.gameObject.SetActive(false);
@@ -492,7 +504,10 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
             EnemyCreated.Add(chr); roster.Add(chr, Team.Enemy);
             Enemy_spawn_point.spawn(chr);
             if(chr.IsBoss)
+            {
                bossHpBar.Bind(chr);
+               Fx.Attach("BossAura", chr.transform, Vector3.zero);   // 보스인 걸 계속 알 수 있게 몸에 붙는 오라
+            }
             if (isNew) chr.AddObserver(this);
             if (!chr.IsBoss)
             {

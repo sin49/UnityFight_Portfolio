@@ -19,6 +19,7 @@ public sealed class BattleSetup
     public PlayerData[] PlayerDatas;        
     public StageInformation Stage;        
     public System.Action<BattleResult> Finished;   
+    public string OpponentName;   // PvP일 때만: 화면에 VS 상대 이름 표시
 
     public bool WaveHasBoss(int Wave) => Waves[Wave- 1].Enemies.Exists(i => VariantOf(i).boss);
 

@@ -64,6 +64,7 @@ public partial class GameManager
         int CurrentStamina)
     {
         ActiveGrayBG();
+        Sfx.Play("level_up");
         LVUpUI.ActiveLVUpUI(LV.ToString(),
             PastStamina.ToString(), CurrentStamina.ToString());
     }

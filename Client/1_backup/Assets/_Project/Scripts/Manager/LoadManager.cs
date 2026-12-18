@@ -475,7 +475,7 @@ public partial class LoadManager : MonoBehaviour
         yield return StartCoroutine(loadingsceneAsync(StageSceneName));
         yield return new WaitUntil(() => Stage._stage != null);
 
-        var s = new BattleSetup { PlayerDatas = players, Terrain = r.Terrain, TimeLimit = PvpTimeLimit };
+        var s = new BattleSetup { PlayerDatas = players, Terrain = r.Terrain, TimeLimit = PvpTimeLimit, OpponentName = opponent.OpponentName };
         s.Players.AddRange(r.Players());
         s.EnemyTypes.AddRange(r.Enemies());
         var wave = new BattleWave();
@@ -487,6 +487,7 @@ public partial class LoadManager : MonoBehaviour
         s.PlayerStats = r.Stats.GetRange(0, r.PlayerCount);
         s.EnemyStats = r.Stats.GetRange(r.PlayerCount, r.Stats.Count - r.PlayerCount);
         Stage._stage.set_spawn_position_meter_by_viewport = 0.85f;   // PvP는 상대가 처음부터 화면 안에 보이게
+        BackGroundAudioPlayer.instance.PlayBossBG();   // PvP는 보스전 곡
         Stage._stage.Begin(s);
     }
 
