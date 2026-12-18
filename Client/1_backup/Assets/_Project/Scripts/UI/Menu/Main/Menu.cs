@@ -17,7 +17,6 @@ namespace menu
         public Button SettingButton;
         public Button BackButton;
         public GameObject SettingUI;
-        public Tutorial tutorialUI;
         public static Menu instance;
         public MenuUIHeader header;
 
@@ -87,6 +86,9 @@ namespace menu
             MainCanvas.gameObject.SetActive(true);
             BackButton.onClick.AddListener(BackButttonInput);
         }
+        // 처음 하는 계정이면 튜토리얼 시작 (전투에서 돌아올 때는 이미 실행 중이라 무시됨)
+        private void Start() => TutorialRunner.StartIfNew();
+
         public void ActiveMainMenu()
         {
             ItemUI.gameObject.SetActive(false);

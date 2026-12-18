@@ -26,6 +26,8 @@ public class CharacterGameStatusUI : character_status_ui
         }
        
         base.update_information(a, character);
+        // 게이지가 다 차면 필살기 버튼을 누를 수 있게 (정리하다 주석과 함께 빠졌던 부분)
+        iconUI.btn.interactable = character.LB_gauge >= character.LB_gauge_max;
 
     }
     public void enable_icon_ui(GameCharacter chr)

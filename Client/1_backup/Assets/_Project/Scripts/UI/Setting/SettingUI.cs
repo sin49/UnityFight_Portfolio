@@ -63,6 +63,23 @@ public class SettingUI : MonoBehaviour
         });
     }
 
+    // 튜토리얼 다시 보기: 타이틀 버튼을 복제해서 아래에 붙임 (씬은 그대로)
+    void AddReplayTutorialButton()
+    {
+        var replay = Instantiate(GoTitleButton, GoTitleButton.transform.parent);
+        replay.name = "ReplayTutorial";
+        replay.onClick = new Button.ButtonClickedEvent();
+        var rt = (RectTransform)replay.transform;
+        rt.anchoredPosition = new Vector2(0, -465);
+        rt.sizeDelta = new Vector2(750, 90);
+        replay.GetComponentInChildren<TMP_Text>().text = "튜토리얼 다시 보기";
+        replay.onClick.AddListener(() =>
+        {
+            menu.Menu.instance.ActiveMainMenu();
+            TutorialRunner.Begin();
+        });
+    }
+
     private void Awake()
     {
 
@@ -81,6 +98,7 @@ public class SettingUI : MonoBehaviour
                 break;
         }
         AccountUIDText.text = "UID:" + GameManager.instance.Account.uid;
+        AddReplayTutorialButton();
         BackButton.onClick.AddListener(() =>
         {
             BackButtonInput();

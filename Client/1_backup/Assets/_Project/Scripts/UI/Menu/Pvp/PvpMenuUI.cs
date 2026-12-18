@@ -60,6 +60,8 @@ public class PvpMenuUI : MonoBehaviour
         for (int i = 0; i < Rows.Length; i++)
             Rows[i].Show(l.Opponents[i], Challenge);
 
+        TutorialRunner.StartPvpIfNew();   // 처음 들어온 계정이면 PvP 소개
+
            
     }
 

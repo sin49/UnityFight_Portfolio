@@ -22,8 +22,27 @@ namespace menu
          
             this.index = index;
             d = item as item;
+            CoverCardWithButton();
             ItemButton.onClick.AddListener(()=>t.ActivePurchaseUI(this,this.index));
 
+        }
+
+        // 아래 작은 '구매' 버튼 대신 상품 카드(아이콘) 어디를 눌러도 구매 창이 열리게:
+        // 구매 버튼을 카드 전체를 덮는 투명 버튼으로 바꿈
+        bool covered;
+        void CoverCardWithButton()
+        {
+            if (covered) return;
+            covered = true;
+            var rt = (RectTransform)ItemButton.transform;
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            rt.SetAsLastSibling();   // 맨 위에서 클릭을 받음
+            if (ItemButton.targetGraphic != null)
+                ItemButton.targetGraphic.color = new Color(1, 1, 1, 0);   // 보이지 않지만 클릭은 받음
+            ItemButton.transition = Selectable.Transition.None;
+            foreach (var label in ItemButton.GetComponentsInChildren<TMP_Text>(true))
+                label.gameObject.SetActive(false);
         }
       public void UpdateItemDatas(ShopItem item)
         {
