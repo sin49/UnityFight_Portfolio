@@ -56,7 +56,6 @@ public class TutorialRunner : MonoBehaviour
             if (step.Delay > 0) yield return new WaitForSecondsRealtime(step.Delay);
             if (step.If != null && !Check(step.If))
             {
-                DevLog.Log("튜토리얼 단계 건너뜀: " + step.Text);   // 조건이 안 맞아 넘긴 단계를 콘솔에서 확인
                 continue;
             }
             Try(step.Enter);
@@ -126,7 +125,7 @@ public class TutorialRunner : MonoBehaviour
     static void Try(Action action)
     {
         try { action?.Invoke(); }
-        catch (Exception e) { DevLog.Log("튜토리얼 단계 시작 실패: " + e.Message); }
+        catch (Exception e) { UnityEngine.Debug.LogWarning("튜토리얼 단계 시작 실패: " + e.Message); }
     }
 
     void OnDestroy()

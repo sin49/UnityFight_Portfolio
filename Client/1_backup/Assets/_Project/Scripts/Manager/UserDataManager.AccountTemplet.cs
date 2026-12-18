@@ -19,7 +19,6 @@ namespace DataExecute
             
             if (!new FileInfo(filepath).Exists)
             {
-                DevLog.Log("생성");
                 CreateUserAccountTemplet(filepath);
             }
           
@@ -31,7 +30,6 @@ namespace DataExecute
 
             if (!new FileInfo(filepath).Exists)
             {
-                DevLog.Log("생성");
                 CreateUserAccountTemplet(filepath, version);
             }
             var a= JsonToObject<UserAccountDataNetworkMember>(ReadFile(filepath));
@@ -107,7 +105,6 @@ namespace DataExecute
             server.Characterlist = clientTemplet.Characterlist;
             server.Stagelist = clientTemplet.Stagelist;
             createFile(serverPath, DataTojson(server));
-            DevLog.Log("서버 계정 템플릿 동기화: " + serverPath);
         }
         public void UpdateUserAccountTemplet( StageData Sdata, string version)
         {

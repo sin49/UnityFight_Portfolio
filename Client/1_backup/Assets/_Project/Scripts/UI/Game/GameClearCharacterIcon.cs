@@ -43,10 +43,8 @@ public class GameClearCharacterIcon : CharacterIconUI
 
    public IEnumerator ExpUpdate()
     {
-        DevLog.Log("Expupdate...");
         if (data == null)
         {
-            DevLog.Log("no data");
             AnimCheck = true;
             yield break;
         }

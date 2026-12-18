@@ -123,7 +123,7 @@ public class UserAccountData
         d.itemid = ItemId.Canonicalize(d.itemid);
         if (LoadManager.instance.getitem(d.itemid) == null)
         {
-            DevLog.Log("비정상적인 데이터 입력을 발견, 입력을 종료합니다.");
+            UnityEngine.Debug.LogWarning("비정상적인 데이터 입력을 발견, 입력을 종료합니다.");
             return false;
         }
     
@@ -156,7 +156,7 @@ public class UserAccountData
         }
         if (invalid != null)
         {
-            DevLog.Log("비정상적인 데이터를 발견, 데이터를 삭제합니다.");
+            UnityEngine.Debug.LogWarning("비정상적인 데이터를 발견, 데이터를 삭제합니다.");
             foreach (string key in invalid)
                 itemlist.Remove(key);
         }
@@ -212,7 +212,6 @@ public class UserAccountData
         {
             Clist.Add(d);
             Characterlist.Add(d.id, d);
-            DevLog.Log("캐릭터 넣음");
         }
 
     }
@@ -270,13 +269,11 @@ public class UserAccountData
 
         if (Stagelist.ContainsKey(d.ID))
         {
-            DevLog.Log(d.ID + "변경됨");
             Stagelist[d.ID] = d;
            
         }
         else
         {
-            DevLog.Log(d.ID+ "추가됨");
             Stagelist.Add(d.ID, d);
            
         }

@@ -26,6 +26,9 @@ public static class MenuPolishBuilder
     static readonly Color Red = new Color(0.85f, 0.25f, 0.28f);
     static readonly Color PriceGold = new Color(0.8f, 0.52f, 0.02f);
     // 어두운 테마 (전투 위 일시정지)
+    // 목록 칸(카드를 늘어놓는 영역): 흰 바탕과 구분되는 옅은 청회색 + 테두리
+    static readonly Color ListBg = new Color(0.78f, 0.84f, 0.94f);
+    static readonly Color ListEdge = new Color(0.45f, 0.53f, 0.68f);
     static readonly Color DarkPanel = new Color(0.12f, 0.15f, 0.22f, 0.96f);
 
     // 1차 정리 때 넣었던 남색들 (다시 실행하면 밝은 색으로 바꾸려고 알아봄)
@@ -61,6 +64,27 @@ public static class MenuPolishBuilder
         HeaderBar(Find("Home/Menu/Shop/List"), "Home/Menu/Shop/Panel (3)", scene, "상점", Orange, 200f, true);
         HeaderBar(Find("Home/Menu/Item/List"), "Home/Menu/Item/Panel (4)", scene, "아이템", Teal, 150f, true);
         HeaderBar(Find("Home/Menu/CharacterUIs/Character_List"), "Home/Menu/CharacterUIs/Character_List/Panel (1)", scene, "캐릭터", Sky, 120f);
+        // 목록 칸이 바탕과 같은 흰색이라 경계가 안 보임 → 목록 칸만 색과 테두리
+        foreach (string path in new[] { "Home/Menu/Shop/List", "Home/Menu/Item/List", "Home/Menu/CharacterUIs/Character_List" })
+        {
+            Transform t = Find(path);
+            if (t != null) ListPanel(t);
+        }
+        // 편성 화면은 패널이 화면 전체(목록+편성 슬롯+출전)라 패널 대신 목록이 보이는 영역만 색칠. '편성' 글자 위에서 끝남
+        var formationView = Find("Home/Menu/StageUIs/Characterselect/Viewport");
+        if (formationView != null)
+        {
+            var img = formationView.GetComponent<Image>();
+            var mask = formationView.GetComponent<Mask>();
+            var r = (RectTransform)formationView;
+            Undo.RecordObject(img, "list"); if (mask != null) Undo.RecordObject(mask, "list"); Undo.RecordObject(r, "list");
+            // 원래 이미지가 꺼져 있어 마스크가 자르지 않던 목록 → 이미지만 켜고 마스크는 꺼서 카드 표시는 전과 같게
+            img.enabled = true;
+            img.color = ListBg;
+            if (mask != null) { mask.showMaskGraphic = false; mask.enabled = false; }
+            r.offsetMin = new Vector2(0, 80);
+            r.offsetMax = new Vector2(-17, 0);
+        }
 
         // 편성: 출전 버튼은 눈에 띄는 주황, 빈 슬롯은 옅은 하늘색
         var select = Find("Home/Menu/StageUIs/Characterselect");
@@ -204,6 +228,20 @@ public static class MenuPolishBuilder
             return img.color;
         }
         return Color.white;
+    }
+
+    static void ListPanel(Transform t)
+    {
+        var img = t.GetComponent<Image>();
+        if (img == null) return;
+        Undo.RecordObject(img, "list");
+        img.enabled = true;
+        img.color = ListBg;
+        var edge = t.GetComponent<Outline>();
+        if (edge == null) edge = Undo.AddComponent<Outline>(t.gameObject);
+        Undo.RecordObject(edge, "list");
+        edge.effectColor = ListEdge;
+        edge.effectDistance = new Vector2(3, -3);
     }
 
     static void Button(Transform t, Color bg, Color text)

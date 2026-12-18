@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using MySqlConnector;
 using Newtonsoft.Json;
 using ServerCore;
@@ -42,19 +43,31 @@ namespace Server.script
 
         // 시연 때 상대가 없으면 안 되므로 서버가 기본으로 가진 봇 덱
         // p04는 아직 만들지 않은 캐릭터라 넣지 않음
-        static readonly (string name, int lv, int score, string[] ids)[] Bots =
+        static readonly (int lv, int score, string[] ids)[] Bots =
         {
-            ("연습 상대 (하)", 1, 950, new[] { "p01", "p02" }),
-            ("연습 상대 (중)", 3, 1000, new[] { "p01", "p03" }),
-            ("연습 상대 (상)", 5, 1100, new[] { "p01", "p02", "p03" }),
+            (1, 950, new[] { "p01", "p02" }),
+            (3, 1000, new[] { "p01", "p03" }),
+            (5, 1100, new[] { "p01", "p02", "p03" }),
         };
+        // 봇 이름: 형용사 + 명사를 서버가 켜질 때 한 번 골라 둠 (로비와 결과 화면에서 같은 봇은 같은 이름)
+        static readonly string[] Adjectives = { "졸린", "용감한", "배고픈", "수상한", "느긋한", "날쌘", "까칠한", "반짝이는", "조용한", "엉뚱한", "씩씩한", "심술궂은" };
+        static readonly string[] Nouns = { "고양이", "너구리", "펭귄", "다람쥐", "여우", "수달", "부엉이", "판다", "고슴도치", "햄스터", "늑대", "두더지" };
+        static readonly string[] BotNames = PickNames(Bots.Length);
+        static string[] PickNames(int count)
+        {
+            var random = new Random();
+            var names = new HashSet<string>();
+            while (names.Count < count)
+                names.Add(Adjectives[random.Next(Adjectives.Length)] + " " + Nouns[random.Next(Nouns.Length)]);
+            return names.ToArray();
+        }
         public static PvpOpponent Bot(int index)
         {
             var b = Bots[index];
             var deck = new List<PlayerData>();
             foreach (string id in b.ids)
                 deck.Add(new PlayerData { id = id, LV = b.lv, Grade = 1, EXP = 0, skillLV = new[] { 1 }, SpecialLV = 1, characterlock = false });
-            return new PvpOpponent { IsBot = true, Uid = "bot" + index, Name = b.name, Deck = deck, Score = b.score };
+            return new PvpOpponent { IsBot = true, Uid = "bot" + index, Name = BotNames[index], Deck = deck, Score = b.score };
         }
         public static PvpOpponent RandomBot(Random random) => Bot(random.Next(Bots.Length));
     }

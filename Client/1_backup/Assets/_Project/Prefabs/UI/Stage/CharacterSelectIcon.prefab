@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 692028368186887264}
   - component: {fileID: 6755188808290057513}
   - component: {fileID: 2770854418863150318}
+  - component: {fileID: 2123309722374480084}
   m_Layer: 5
   m_Name: Image (1)
   m_TagString: Untagged
@@ -750,3 +751,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2123309722374480084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692028368186887266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0.24, g: 0.31, b: 0.45, a: 1}
+  m_EffectDistance: {x: 3, y: 3}
+  m_UseGraphicAlpha: 1

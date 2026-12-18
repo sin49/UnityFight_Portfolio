@@ -64,44 +64,6 @@ namespace Server.script
             }
         }
 
-        public static List<ShopItemListforsql> getshopdb(MySqlConnection conn)
-        {
-            var list = new List<ShopItemListforsql>();
-            lock (_lock)
-            {
-                if (conn.State != ConnectionState.Open) conn.Open();
-                try
-                {
-                    using var command = new MySqlCommand("SELECT itemid, needitemID, Amount, price, weight FROM dailyshopdb;", conn);
-                    using var reader = command.ExecuteReader();
-                    while (reader.Read())
-                    {
-                        list.Add(new ShopItemListforsql()
-                        {
-                            Item = new ShopItem() { Itemid = reader.GetString("itemid"), NeedItemid = reader.GetString("needitemID"), Amount = reader.GetInt32("Amount"), price = reader.GetInt32("price") },
-                            weight = reader.GetSByte("weight")
-                        });
-                    }
-                }
-                finally { conn.Close(); }
-            }
-            return list;
-        }
-        public static void insertDailyshopplayerdb(string uid, ShopListCache shoplist, MySqlConnection conn)
-        {
-            lock (_lock)
-            {
-                if (conn.State != ConnectionState.Open) conn.Open();
-                try
-                {
-                    using var command = new MySqlCommand("INSERT INTO accountdailyshopdb(UID,ShopListjson) VALUES(@uid,@json);", conn);
-                    command.Parameters.AddWithValue("@uid", uid);
-                    command.Parameters.AddWithValue("@json", JsonConvert.SerializeObject(shoplist));
-                    command.ExecuteNonQuery();
-                }
-                finally { conn.Close(); }
-            }
-        }
         public static ShopListCache LoadDailyshopplayerdb(string uid, MySqlConnection conn)
         {
             object value;
@@ -135,7 +97,10 @@ namespace Server.script
                 try
                 {
                     // 기존 쿼리는 SET ShopListjson='{1}; 로 따옴표가 닫히지 않아 항상 실패했음
-                    using var command = new MySqlCommand("UPDATE accountdailyshopdb SET ShopListjson=@json WHERE UID=@uid;", conn);
+                    // 처음 저장하는 계정은 행이 없으므로 INSERT, 있으면 갱신 (UID가 기본 키)
+                    using var command = new MySqlCommand(
+                        "INSERT INTO accountdailyshopdb (UID, ShopListjson) VALUES (@uid, @json) " +
+                        "ON DUPLICATE KEY UPDATE ShopListjson = VALUES(ShopListjson);", conn);
                     command.Parameters.AddWithValue("@uid", uid);
                     command.Parameters.AddWithValue("@json", JsonConvert.SerializeObject(shoplist));
                     command.ExecuteNonQuery();

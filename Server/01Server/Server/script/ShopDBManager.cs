@@ -1,147 +1,36 @@
-﻿using MySqlConnector;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using ServerCore;
 using System;
-using System.Collections.Generic;
-using System.Data;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Security.Principal;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Server.script
 {
-
+    // 파일 모드의 상점 재고 저장소: 계정 파일과 같은 data root 아래 shopitemDB/Daily/{uid}.json
+    // (예전에는 작업 폴더 경로에서 "\\Server\\"를 찾아 위치를 정해서 저장소 루트에서 실행하면 터졌고,
+    //  저장은 "Daily{uid}.json", 읽기는 "Daily\\{uid}.json"을 봐서 저장한 재고를 다시 읽지 못했음)
     class ShopDBManager
     {
-        static string UpdateFilePath;
-        static DateTime UpDateDayTmp;
-        static TimeSpan ServerDateChecker;
-
-        public static void UpdateShopDBFile()
+        static string FileOf(Shopid n, string uid)
         {
-            #region DailyShop
-            UpdateFilePath = CreateDailyShopFolder();
-
-            UpDateDayTmp = DateTime.Parse(File.ReadAllText(UpdateFilePath + "\\ExpDate.txt"));
-            ServerDateChecker = UpDateDayTmp - DateTime.Now;
-            if (ServerDateChecker.TotalSeconds < 0)
-            {
-           
-                Directory.Delete(UpdateFilePath, true);
-                CreateDailyShopFolder();
-            }
-            #endregion
-        }
-        DateTime GetShopDBDirectoryCreateTime(string FileName)
-        {
-            string FilePath = getDBDirectory + $"\\{FileName}";
-            return File.GetCreationTime(FilePath);
-        }
-        static string getDBDirectory
-        {
-            get
-            {
-                string s = Directory.GetCurrentDirectory();
-                int n = s.IndexOf("\\Server\\");
-                return s.Substring(0, n) + "\\shopitemDB";
-            }
-        }
-        static string CreateDailyShopFolder()
-        {
-            string FilePath = getDBDirectory + $"\\Daily";
-
-            if (!Directory.Exists(FilePath))
-            {
-                Directory.CreateDirectory(FilePath);
-                
-                string s = new DateTime(DateTime.Today.Year, DateTime.Today.Month, DateTime.Today.Day, 23, 59, 59).ToString();
-
-                File.WriteAllText(FilePath + "\\ExpDate.txt", s);
-            }
-            return FilePath;
-        }
-
-        static string CreateShopFolder(Shopid n)
-        {
-            switch (n)
-            {
-                case Shopid.Daily:
-                    return CreateDailyShopFolder();
-                default:
-                    return null;
-
-            }
+            if (string.IsNullOrEmpty(uid) || !uid.All(char.IsLetterOrDigit))
+                throw new ArgumentException("invalid uid");   // 파일 경로로 쓰므로 영문·숫자만
+            string dir = Path.Combine(ServerPaths.Root, "shopitemDB", n.ToString());
+            Directory.CreateDirectory(dir);
+            return Path.Combine(dir, uid + ".json");
         }
 
         public static ShopListCache SaveShopCacheFile(Shopid n, ShopListCache cache, string uid)
         {
-            string FilePath = CreateShopFolder(n);
-            FilePath += $"{uid}.json";
-            string json = JsonConvert.SerializeObject(cache, Formatting.Indented);
-
-            File.WriteAllText(FilePath, json);
+            File.WriteAllText(FileOf(n, uid), JsonConvert.SerializeObject(cache, Formatting.Indented));
             return cache;
-
         }
+
+        // 저장된 재고가 없으면 null (클라이언트가 기본 상품 목록으로 시작해서 저장함)
         public static ShopListCache LoadShopCacheFile(Shopid n, string uid)
         {
-            string FilePath = CreateShopFolder(n);
-            FilePath += $"\\{uid}.json";
-            ShopListCache data;
-
-            if (File.Exists(FilePath))
-            {
-
-                using (StreamReader r = new StreamReader(FilePath))
-                {
-                    string json = r.ReadToEnd();
-                    data = JsonConvert.DeserializeObject<ShopListCache>(json);
-                }
-
-                return data;
-            }
-            else
-            {
-                data = new ShopListCache();
-                data.rerollCount = 1;
-                data.shoplist = LoadShopList(n);
-                string json = JsonConvert.SerializeObject(data, Formatting.Indented);
-
-                File.WriteAllText(FilePath, json);
-
-                return data;
-            }
+            string path = FileOf(n, uid);
+            return File.Exists(path) ? JsonConvert.DeserializeObject<ShopListCache>(File.ReadAllText(path)) : null;
         }
-
-        static List<ShopItem> LoadShopList(Shopid id)
-        {
-            string FilePath = "";
-            switch (id)
-            {
-                case Shopid.Daily:
-                    FilePath = getDBDirectory + $"\\json\\Daily.json";
-                    break;
-            }
-
-            ShopItemDictionary data;
-            using (StreamReader r = new StreamReader(FilePath))
-            {
-                string json = r.ReadToEnd();
-                data = JsonConvert.DeserializeObject<ShopItemDictionary>(json);
-            }
-            Random ran = new Random();
-            List<ShopItem> list = new List<ShopItem>();
-            foreach (ShopItemList n in data.ItemDictionary)
-            {
-                int num = ran.Next(0, n.List.Count);
-                list.Add(n.List[num]);
-            }
-            return list;
-        }
-
     }
 }

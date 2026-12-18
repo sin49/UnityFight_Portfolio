@@ -27,7 +27,7 @@ public static class Sfx
         {
             clips = Resources.LoadAll<AudioClip>(Root + name);
             cache[name] = clips;
-            if (clips.Length == 0) DevLog.Log("[Sfx] 소리 없음: " + name);
+            if (clips.Length == 0) UnityEngine.Debug.LogWarning("[Sfx] 소리 없음: " + name);
         }
         return clips.Length == 0 ? null : clips[Random.Range(0, clips.Length)];
     }

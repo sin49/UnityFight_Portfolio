@@ -63,7 +63,7 @@ namespace DataExecute
             }
             catch
             {
-                DevLog.Log("맵 불려오기 에러");
+                UnityEngine.Debug.LogWarning("맵 불려오기 에러");
                 return null;
             }
         }

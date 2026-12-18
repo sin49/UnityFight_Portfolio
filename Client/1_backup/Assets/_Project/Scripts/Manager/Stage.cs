@@ -347,7 +347,6 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
     }
     void StageClear()
     {
-        DevLog.Log("라운드 종료");
 
         font_Canvas.gameObject.SetActive(false);
         slider_Canvas.gameObject.SetActive(false);
@@ -364,7 +363,6 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
             {
 
                 litemist.Add(reward.item);
-                DevLog.Log("Reward+=" + reward.item.itemid);
             }
         }
         WinCanvas.getStageReward(litemist);

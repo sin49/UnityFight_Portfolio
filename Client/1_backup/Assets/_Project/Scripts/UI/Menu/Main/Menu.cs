@@ -71,7 +71,7 @@ namespace menu
             }
             else
             {
-                DevLog.Log("스택 크기 오류");
+                UnityEngine.Debug.LogWarning("스택 크기 오류");
             }
         }
         public readonly float backbuttonbuffer = 0.1f;

@@ -39,65 +39,22 @@ partial class PacketHandler
         pkt.message = "ShopList Save Compete";
         session.Send(pkt.Write());
     }
+    // 이 계정에 저장된 상점 재고를 보냄. 저장된 게 없으면 빈 목록 → 클라이언트가 기본 상품 목록으로 시작해서 저장함
+    // (예전엔 MariaDB 모드에서 dailyshopdb로 무작위 12개를 만들었는데, 클라이언트 상품 목록과 달라서 쓰지 않음)
     public static void C_RequestShopListHandler(PacketSession session, IPacket packet)
     {
         C_RequestShopList d = packet as C_RequestShopList;
-        ShopListCache a=null;
+        ShopListCache a = null;
         if (ServerSetting.Instance.DBSaveSetting == DBsavesetting.Directory)
-        {
-
-           a = ShopDBManager.LoadShopCacheFile((Shopid)d.shopid, d.UID);
-
-        }
+            a = ShopDBManager.LoadShopCacheFile((Shopid)d.shopid, d.UID);
         else if (ServerSetting.Instance.DBSaveSetting == DBsavesetting.Mysql)
-        {
-            Console.WriteLine(d.UID + "의 상점 데이터 발견 되지 않음 상점 데이터 생성 중");
-            if ((a= SqlTask.LoadDailyshopplayerdb(d.UID, ServerSetting.Instance.sqlSetting.conn)) == null){
-                var shoplist= SqlTask.getshopdb(ServerSetting.Instance.sqlSetting.conn);
-   
-                //가중치 만큼 데이터 추가 생성
-                int count = shoplist.Count;
-                for(int n = 0; n < count; n++)
-                {
-                    for(int i = 0; i < shoplist[n].weight; i++)
-                    {
-                        shoplist.Add(shoplist[n]);
-                    }
-                }
-                //리스트 섞기
-                Random r = new Random();
-              count= shoplist.Count;
-                while (count > 1)
-                {
-                    count--;
-                    int tmp = r.Next(count + 1);
-                    ShopItemListforsql value = shoplist[tmp];
-                    shoplist[tmp] = shoplist[count];
-                    shoplist[count] = value;
-                }//피셔-에이츠 셔플 참조 https://stackoverflow.com/questions/273313/randomize-a-listt
-                 //리스트 생성
-                a = new ShopListCache();
-                a.shoplist = new List<ShopItem>();
-                for(int n = 0; n < 12; n++)
-                {
-                    int rng = r.Next(shoplist.Count);
-                    a.shoplist.Add(shoplist[rng].Item);
-                }
-                SqlTask.insertDailyshopplayerdb(d.UID, a, ServerSetting.Instance.sqlSetting.conn);
-            }
-            else
-            {
-                Console.WriteLine(d.UID + "의 상점 데이터 발견 됨");
-            }
-
-        }
+            a = SqlTask.LoadDailyshopplayerdb(d.UID, ServerSetting.Instance.sqlSetting.conn);
 
         S_LoadShopList pkt = new S_LoadShopList();
         pkt.shopid = d.shopid;
-        pkt.itemlist = a.shoplist;
-        pkt.rerollcount = a.rerollCount;
+        pkt.itemlist = a?.shoplist ?? new List<ShopItem>();
+        pkt.rerollcount = a?.rerollCount ?? 0;
         pkt.message = "ShopList Load Complete";
         session.Send(pkt.Write());
-
     }
 }

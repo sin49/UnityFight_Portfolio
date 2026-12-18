@@ -92,7 +92,6 @@ public class UIDInputUI : MonoBehaviour
         }
         else
         {
-            DevLog.Log("계정 없");
             checktext.text = "UID와 일치한 계정을 찿을 수 없습니다.";
             checktext.transform.parent.gameObject.SetActive(true);
         }

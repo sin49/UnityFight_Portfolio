@@ -59,6 +59,9 @@ namespace menu
         }
         private void Awake()
         {
+            // LV·EXP는 어두운 패널 위에 있어서 흰색 (메뉴 색 정리 도구가 어둡게 바꿔도 실행 중엔 흰색)
+            LvText.color = Color.white;
+            ExpText.color = Color.white;
             UpgradeOperator = false;
             SkillUpgradeUI.gameObject.SetActive(false);
             LVUpgradeUI.gameObject.SetActive(false);
@@ -79,7 +82,7 @@ namespace menu
                 upgrademodeling.CreateModel(o as GameObject);
             else
             {
-                DevLog.Log("Find Error");
+                UnityEngine.Debug.LogWarning("Find Error");
             }
         }
         public void set_data(PlayerData d)

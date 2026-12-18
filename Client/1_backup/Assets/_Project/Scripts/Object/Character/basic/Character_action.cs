@@ -142,7 +142,7 @@ public class Character_action : IBattleAction
         }
         catch
         {
-            DevLog.Log($"불려오기 실패: 시도 함수{action}");
+            UnityEngine.Debug.LogWarning($"불려오기 실패: 시도 함수{action}");
             return;
         }
        

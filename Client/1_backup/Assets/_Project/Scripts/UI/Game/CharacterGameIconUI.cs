@@ -10,7 +10,6 @@ public class CharacterGameIconUI : CharacterIconUI
     LBAct a;
     protected override void buttoninput()
     {
-        DevLog.Log("delegate 실행" + a.ToString());
         a();
     }
     protected override void Awake()

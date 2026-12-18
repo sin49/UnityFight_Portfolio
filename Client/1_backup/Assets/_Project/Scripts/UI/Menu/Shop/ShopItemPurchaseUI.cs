@@ -48,7 +48,6 @@ namespace menu
         }
         void PurchaseButtonInput()
         {
-            DevLog.Log("구매 시작");
 
            GameManager.instance. CurrentShopList[index].Amount -= count;
             StartCoroutine(GameManager.instance.SaveShopList(GameManager.instance.CurrentShopList,
@@ -69,7 +68,6 @@ namespace menu
                     this.gameObject.SetActive(false);
 
                     GameManager.instance.DeactiveInvisibleBG();
-                    DevLog.Log("구매 왼료");
                     Sfx.Play("purchase");
                 }));
 

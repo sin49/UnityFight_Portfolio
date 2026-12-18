@@ -42,11 +42,9 @@ public static class TutorialScript
         Tap("필살기 게이지가 가득 찼어요!\n캐릭터 버튼을 눌러 필살기를 써 보세요.", UltimateButton,
             () => S.PlayerCreated.Any(p => p.LB_gauge < p.LB_gauge_max), pause: true)
             .OnEnter(() => S.allPlayerSpFull()),
-        Tip("필살기는 강하고 넓게 공격해요.\n게이지가 다시 차면 버튼이 밝아져요.", 4f, FirstBattleIcon),
+        Tip("필살기는 강력한 공격이에요.\n게이지가 다시 차면 또 쓸 수 있어요.", 4f, FirstBattleIcon),
         Wait(() => S.current_round_number >= 2 || Ended()),
         Tip("다음 웨이브가 몰려와요!\n남은 시간을 보면서 끝까지 버텨 보세요.", 3.5f, () => Object.FindAnyObjectByType<LeftTimeText>())
-            .When(() => !Ended()),
-        Say("오른쪽 위 버튼으로 전투를 잠시 멈추거나\n처음부터 다시 할 수 있어요.", PauseButton, pause: true)
             .When(() => !Ended()),
         Wait(Ended),
         Say("클리어하면 경험치와 아이템, 골드를 얻어요.", () => S.WinCanvas)
@@ -125,7 +123,6 @@ public static class TutorialScript
 
     // 캐릭터가 들어 있는 칸만 (빈 칸은 아이콘 버튼이 꺼져 있음)
     static Component FirstBattleIcon() => S.icon_ui_list.FirstOrDefault(i => i != null && i.iconUI != null && i.iconUI.btn.gameObject.activeInHierarchy);
-    static Component PauseButton() => Object.FindAnyObjectByType<Pause_UI>().PauseButton;
 
     // 지금 골드로 살 수 있는 첫 상품
     static Component FirstShopItem() =>

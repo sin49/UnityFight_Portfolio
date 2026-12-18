@@ -70,7 +70,6 @@ namespace network
                 if (GameManager.instance.singlemode || !ReferenceEquals(received.Session, _session)) continue;
                 try
                 {
-                    DevLog.Log("[Online] RECV " + received.Packet.Protocol);
                     PacketManager.Instance.HandlePacket(received.Session, received.Packet);
                 }
                 catch (Exception exception)
@@ -96,7 +95,7 @@ namespace network
             }
             catch
             {
-                DevLog.Log("Crtical Error Can't find NetworkController");
+                UnityEngine.Debug.LogWarning("Crtical Error Can't find NetworkController");
             }
         }
  
@@ -129,7 +128,7 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        DevLog.Log("대기 시간 초과");
+                        UnityEngine.Debug.LogWarning("대기 시간 초과");
                         GameManager.instance.ActiveError("서버와의 연결이 " +
                                 "원활하지 않습니다.");
                         yield break;
@@ -156,7 +155,7 @@ namespace network
             catch (Exception exception) { failure = exception.Message; }
             if (failure != null)
             {
-                DevLog.Log("[Online] connect failed: " + failure);
+                UnityEngine.Debug.LogWarning("[Online] connect failed: " + failure);
                 if (showError) GameManager.instance.ActiveError("서버에 연결할 수 없습니다.");
                 yield break;
             }
@@ -167,13 +166,12 @@ namespace network
             {
                 string reason = network.ConnectionError ?? "Connection timeout";
                 network.DisconnectSession();
-                DevLog.Log("[Online] connect failed: " + reason);
+                UnityEngine.Debug.LogWarning("[Online] connect failed: " + reason);
                 if (showError) GameManager.instance.ActiveError("서버에 연결할 수 없습니다.");
             }
             else
             {
                 GameManager.instance.OnServerConnect = true;
-                DevLog.Log("[Online] TCP connected");
             }
         }
 
@@ -185,7 +183,7 @@ namespace network
                 if (GameManager.instance.ServerMessage == expected &&
                     (!needsAccount || GameManager.instance.Account != null))
                 {
-                    DevLog.Log("[Online] " + expected);
+                    UnityEngine.Debug.LogWarning("[Online] " + expected);
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -205,7 +203,6 @@ namespace network
             if (!network.IsConnected) yield break;
             GameManager.instance.ServerMessage = null;
             GameManager.instance.Account = null;
-            DevLog.Log("[Online] SEND C_ConnectRequest");
             network.Send(new C_ConnectRequest { UID = UID }.Write());
             yield return WaitForAccountResponse("account Load Complete", true);
         }
@@ -232,7 +229,7 @@ namespace network
                         timer += Time.fixedDeltaTime;
                         if (timer > ServerRespondWaitingTime)
                         {
-                            DevLog.Log("대기 시간 초과 통신 오류");
+                            UnityEngine.Debug.LogWarning("대기 시간 초과 통신 오류");
                             GameManager.instance.ActiveError("서버와의 연결이 " +
                                 "원활하지 않습니다.");
 
@@ -252,7 +249,6 @@ namespace network
             {
                 if (GameManager.instance.ServerMessage == "ShopList Save Compete")
                 {
-                    DevLog.Log("상점 저장 성공");
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -261,7 +257,7 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        DevLog.Log("대기 시간 초과 통신 오류");
+                        UnityEngine.Debug.LogWarning("대기 시간 초과 통신 오류");
                         GameManager.instance.ActiveError("서버와의 연결이 " +
                             "원활하지 않습니다.");
                         
@@ -292,7 +288,7 @@ namespace network
                         timer += Time.fixedDeltaTime;
                         if (timer > ServerRespondWaitingTime)
                         {
-                            DevLog.Log("대기 시간 초과 통신 오류");
+                            UnityEngine.Debug.LogWarning("대기 시간 초과 통신 오류");
                             GameManager.instance.ActiveError("서버와의 연결이 " +
                                 "원활하지 않습니다.");
 
@@ -312,7 +308,6 @@ namespace network
             {
                 if (GameManager.instance.ServerMessage == "ShopList Load Complete")
                 {
-                    DevLog.Log("상점 불려오기 성공");
                     GameManager.instance.ServerMessage = null;
                     yield break;
                 }
@@ -321,7 +316,7 @@ namespace network
                     timer += Time.fixedDeltaTime;
                     if (timer > ServerRespondWaitingTime)
                     {
-                        DevLog.Log("대기 시간 초과 통신 오류");
+                        UnityEngine.Debug.LogWarning("대기 시간 초과 통신 오류");
                         GameManager.instance.ActiveError("서버와의 연결이 " +
                             "원활하지 않습니다.");
                         yield break;
@@ -338,7 +333,6 @@ namespace network
             if (act != null) act();
             GameManager.instance.ServerMessage = null;
             accountpacket.d = data.ReturnNetworkMember();
-            DevLog.Log("[Online] SEND C_SaveAccountData");
             network.Send(accountpacket.Write());
             yield return WaitForAccountResponse("account Save Complete", true);
         }
@@ -350,7 +344,6 @@ namespace network
             if (!network.IsConnected) yield break;
             GameManager.instance.ServerMessage = null;
             GameManager.instance.Account = null;
-            DevLog.Log("[Online] SEND C_CreateAccountData");
             network.Send(new C_CreateAccountData { name = name }.Write());
             yield return WaitForAccountResponse("account create Complete", true);
         }

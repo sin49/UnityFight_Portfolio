@@ -77,7 +77,6 @@ public class BackGroundAudioPlayer : Audio_Player
     }
     public void PauseBG()
     {
-        DevLog.Log("BG is Pause");
         m_AudioSource.Pause();
     }
 

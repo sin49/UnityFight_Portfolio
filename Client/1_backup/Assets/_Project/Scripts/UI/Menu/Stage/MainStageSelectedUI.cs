@@ -25,7 +25,6 @@ namespace menu
             }
                 //k
                 selectstage = s + stagenumber;
-            DevLog.Log(selectstage);
                 dictionary = GameManager.instance.Account.get_StageList(selectstage+"-");
 
                 StageData d;
@@ -42,7 +41,6 @@ namespace menu
                             if (d.stagelock)
                             {
                                 dictionary[key].stagelock = false;
-                            DevLog.Log($"{key} lock's is unlock");
                                 GameManager.instance.Account.get_Stage(key).stagelock = false;
                             }
                         }
@@ -66,7 +64,6 @@ namespace menu
                                 if (d.stagelock)
                                 {
                                     dictionary[key].stagelock = false;
-                                DevLog.Log($"{key} lock's is unlock");
                                 GameManager.instance.Account.get_Stage(key).stagelock = false;
                                 }
                                 break;
@@ -77,7 +74,6 @@ namespace menu
                     }
                     else
                     {
-                        DevLog.Log(key + "is null");
                     }
 
                 }
@@ -108,7 +104,6 @@ namespace menu
         {
             foreach (KeyValuePair<string,StageData> d in GameManager.instance.Account.get_StageList())
             {
-                DevLog.Log($"{d.Value.ID} is {d.Value.stagelock}");
             }
         }
         private void Awake()

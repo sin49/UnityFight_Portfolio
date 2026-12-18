@@ -120,7 +120,7 @@ namespace UnityEngine
     public static class Mathf
     { public static int RoundToInt(float f)=>(int)MathF.Round(f); public static float Round(float f)=>MathF.Round(f); public static float Abs(float f)=>MathF.Abs(f); }
     public static class Debug
-    { public static void Log(object _){} }
+    { public static void Log(object _){} public static void LogWarning(object _){} }
     public class Rigidbody:Component
     { public Vector3 linearVelocity;public RigidbodyConstraints constraints; public bool freezeRotation;public void AddForce(Vector3 v,ForceMode mode){linearVelocity=v;} }
     public enum RigidbodyConstraints{FreezeRotation} public enum ForceMode{Impulse}

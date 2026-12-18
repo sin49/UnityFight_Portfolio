@@ -182,7 +182,7 @@ namespace ServerCore
 					}
 					catch (Exception e)
 					{
-						DevLog.Log("SendError...");
+						UnityEngine.Debug.LogWarning("SendError...");
 						Console.WriteLine($"OnSendCompleted Failed {e}");
 					}
 				}

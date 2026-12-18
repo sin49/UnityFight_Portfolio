@@ -102,9 +102,7 @@ public class TitleScreen : MonoBehaviour
         yield return new WaitUntil(() => !inputField.gameObject.activeSelf);
         if(inputField.inputField.text != null)
         {
-            DevLog.Log("체크1");
             string username = inputField.getName();
-            DevLog.Log("입력된 이름" + username);
             accountChecker.gameObject.SetActive(true);
             accountChecker.text = "계정 생성 중";
             if(!GameManager.instance.singlemode)
@@ -119,7 +117,6 @@ public class TitleScreen : MonoBehaviour
                
                 accountChecker.gameObject.SetActive(false);
 
-                    DevLog.Log(GameManager.instance.Account.uid + "계졍 생성됨");
 
                     StartCoroutine(LoadGame());
            
