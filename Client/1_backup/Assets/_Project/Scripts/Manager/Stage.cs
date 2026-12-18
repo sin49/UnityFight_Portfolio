@@ -98,6 +98,10 @@ public class Stage : MonoBehaviour, Character_observer, StageBroadCaster
         character_slider h = Instantiate(CHRslider, slider_Canvas.transform).GetComponent<character_slider>();
         CHRslider_create.Add(h);
         gc.AddObserver(h);
+        // 같은 모델끼리 싸우는 PvP에서도 팀이 바로 보이게: 아군 청록, 적 주황
+        var fill = h.HP_slider != null ? h.HP_slider.GetComponent<UnityEngine.UI.Slider>()?.fillRect : null;
+        var img = fill != null ? fill.GetComponent<UnityEngine.UI.Image>() : null;
+        if (img != null) img.color = gc.T == Team.Player ? new Color(0.25f, 0.85f, 0.75f) : new Color(1f, 0.55f, 0.2f);
 
     }
     void pulling_HPbar(GameCharacter gc)

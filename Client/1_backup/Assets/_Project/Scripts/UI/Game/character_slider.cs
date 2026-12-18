@@ -24,6 +24,6 @@ public class character_slider : character_status_ui
     void Update()
     {
         if (Character_transform != null)
-            this.transform.position = Camera.main.WorldToScreenPoint(Character_transform.transform.position + new Vector3(0, 1, 0.5f));
+            this.transform.position = Camera.main.WorldToScreenPoint(Character_transform.transform.position + new Vector3(0, 1, 0));
     }
 }

@@ -146,7 +146,8 @@ namespace network
 
         }
         float ServerRespondWaitingTime = 20;
-        public IEnumerator WaitForConnection()
+        // showError=false: 타이틀처럼 실패를 호출한 쪽에서 직접 안내할 때 (팝업 중복 방지)
+        public IEnumerator WaitForConnection(bool showError = true)
         {
             if (GameManager.instance.singlemode) yield break;
             if (network.IsConnected) yield break;
@@ -155,7 +156,8 @@ namespace network
             catch (Exception exception) { failure = exception.Message; }
             if (failure != null)
             {
-                GameManager.instance.ActiveError("Connect failed: " + failure);
+                DevLog.Log("[Online] connect failed: " + failure);
+                if (showError) GameManager.instance.ActiveError("서버에 연결할 수 없습니다.");
                 yield break;
             }
             float deadline = Time.realtimeSinceStartup + ServerRespondWaitingTime;
@@ -165,7 +167,8 @@ namespace network
             {
                 string reason = network.ConnectionError ?? "Connection timeout";
                 network.DisconnectSession();
-                GameManager.instance.ActiveError("Connect failed: " + reason);
+                DevLog.Log("[Online] connect failed: " + reason);
+                if (showError) GameManager.instance.ActiveError("서버에 연결할 수 없습니다.");
             }
             else
             {

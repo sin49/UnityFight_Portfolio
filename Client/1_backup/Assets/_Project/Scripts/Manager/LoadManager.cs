@@ -38,15 +38,27 @@ public partial class LoadManager : MonoBehaviour
 
    
 
-    void OnPvPFinished(string oppUID,bool win)
+    void OnPvPFinished(S_PvpOpponent opponent, PlayerData[] players, bool win)
     {
+        var account = GameManager.instance.Account;
+        var mine = new S_PvpOpponent
+        {
+            OpponentName = string.IsNullOrEmpty(account.username) ? account.uid : account.username,
+            Deck = new List<PlayerData>(players),
+        };
         var ui = Stage._stage.PvpResult;
-        ui.show(win);
+        ui.show(win, mine, opponent);
 
-        GameManager.instance.SendPacket(
-            PvpClientHandler.ReportResult(
-            GameManager.instance.UID, oppUID, win));
-
+        try
+        {
+            GameManager.instance.SendPacket(
+                PvpClientHandler.ReportResult(
+                GameManager.instance.UID, opponent.OpponentUID, win));
+        }
+        catch (InvalidOperationException)   // 전투 중에 연결이 끊김
+        {
+            ui.ShowFailed();
+        }
     }
     public ItemData getitem(string s)
     {
@@ -470,11 +482,11 @@ public partial class LoadManager : MonoBehaviour
         for (int i = 0; i < s.EnemyTypes.Count; i++) wave.Enemies.Add(i);
         s.Waves.Add(wave);
 
-        string opponentUid = opponent.OpponentUID;
-        s.Finished = result => OnPvPFinished(opponentUid, result == BattleResult.Win);
+        s.Finished = result => OnPvPFinished(opponent, players, result == BattleResult.Win);
 
         s.PlayerStats = r.Stats.GetRange(0, r.PlayerCount);
         s.EnemyStats = r.Stats.GetRange(r.PlayerCount, r.Stats.Count - r.PlayerCount);
+        Stage._stage.set_spawn_position_meter_by_viewport = 0.85f;   // PvP는 상대가 처음부터 화면 안에 보이게
         Stage._stage.Begin(s);
     }
 
@@ -537,6 +549,14 @@ public partial class LoadManager : MonoBehaviour
             Menu.instance.ActiveUI(Menu.instance.StageUI.MainStageSelectedUI);
             int n = int.Parse(selectstage.Substring(4, 1));
             Menu.instance.StageUI.MainStageSelectedUI.GetComponent<MainStageSelectedUI>().getStageinfo("Main", n);
+        }
+        else if (selectstage == "PvP")
+        {
+            // PvP 로비로 복귀. OpenButton이 로비를 다시 받아서 바뀐 점수가 바로 보임
+            Menu.instance.ActiveUI(Menu.instance.MainUI.gameObject);
+            Menu.instance.StageUI.transform.parent.gameObject.SetActive(true);
+            Menu.instance.ActiveUI(Menu.instance.StageUI.gameObject);
+            Menu.instance.StageUI.GetComponentInParent<PvpMenuUI>(true).OpenButton();
         }
         else
         {

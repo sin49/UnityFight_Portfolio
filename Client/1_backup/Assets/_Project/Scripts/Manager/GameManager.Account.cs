@@ -55,7 +55,7 @@ public partial class GameManager
             yield break;
         }
         OnError = false;
-        yield return network.WaitForConnection();
+        yield return network.WaitForConnection(false);   // 실패 안내는 타이틀이 함
     }
   
     public void Deleteaccountcorutine()

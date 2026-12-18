@@ -155,6 +155,7 @@ public class TitleScreen : MonoBehaviour
         StartCoroutine(TryStartGame());
     }
     public float TouchedAnimationTime;
+    const string SingleModeNotice = "싱글모드는 진행 상황이 저장되지 않습니다.";
     IEnumerator TryStartGame()//서버 연결
     {
         yield return new WaitForSeconds(TouchedAnimationTime);
@@ -165,7 +166,7 @@ public class TitleScreen : MonoBehaviour
         if (GameManager.instance.singlemode)
         {
             accountChecker.gameObject.SetActive(false);
-            StartCoroutine(CreateAccount());
+            GameManager.instance.ActiveWarning(SingleModeNotice, () => StartCoroutine(CreateAccount()));
             yield break;
         }
         yield return StartCoroutine(GameManager.instance.TryConnectServer());
@@ -177,7 +178,7 @@ public class TitleScreen : MonoBehaviour
         }
         else
         {
-            GameManager.instance.ActiveWarning("서버와의 연결이 원활하지 않습니다.\n싱글모드로 전환"
+            GameManager.instance.ActiveWarning("서버와의 연결이 원활하지 않습니다.\n싱글모드로 전환합니다.\n" + SingleModeNotice
              , () =>
              {
                  GameManager.instance.ActiveSignleModeText();

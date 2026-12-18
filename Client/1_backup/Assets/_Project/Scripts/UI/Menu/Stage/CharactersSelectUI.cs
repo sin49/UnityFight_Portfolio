@@ -18,32 +18,82 @@ namespace menu
         StageData selectStage;
         StageInformation info;
         Action<PlayerData[]> OnConfirm;
-        public void ActiveSelectUI(string title, Action<PlayerData[]> confirm)
+        public PvPOpponentRow Opponent;   // PvP 도전할 때만 켜는 상대 방어 덱
+        const float OpponentSpace = 255;  // 상대 덱 칸이 쓰는 높이. 그만큼 캐릭터 목록을 위로 줄임
+        ScrollRect list;
+        float listBottom, barBottom;
+
+        public void ShowOpponent(S_PvpOpponent o)
+        {
+            Opponent.gameObject.SetActive(true);
+            Opponent.Show(o, null);
+            SetListBottom(OpponentSpace);
+        }
+        void SetListBottom(float space)
+        {
+            if (list == null) return;
+            RectTransform v = list.viewport;
+            v.offsetMin = new Vector2(v.offsetMin.x, listBottom + space);
+            if (list.verticalScrollbar != null)
+            {
+                var bar = (RectTransform)list.verticalScrollbar.transform;
+                bar.offsetMin = new Vector2(bar.offsetMin.x, barBottom + space);
+            }
+        }
+
+        // 편성 기억: "stage" / "attack" / "defense" 따로. static이라 전투 후 씬이 바뀌어도 남음
+        static readonly Dictionary<string, string[]> lastDeck = new();
+        string deckKey;
+
+        public static void Remember(string key, IEnumerable<PlayerData> deck) =>
+            lastDeck[key] = deck.Select(d => d.id).ToArray();
+
+        public void ActiveSelectUI(string key, string title, string button, Action<PlayerData[]> confirm)
         {
             selectStage = null;
             info = null;
             OnConfirm = confirm;
-            staginfoText.text = title;
-            if (!this.gameObject.activeSelf)
-                gameObject.SetActive(true);
-            sortNCreateCharacterList();
+            Open(key, title, button);
         }
-   
-        public void ActiveSelectUI(StageData d,StageInformation info)
+
+        public void ActiveSelectUI(StageData d, StageInformation info)
         {
             OnConfirm = null;
             selectStage = d;
-            this.info =info;
-            staginfoText.text = selectStage.name;
-            if (!this.gameObject.activeSelf)
-            {
-                this.gameObject.SetActive(true);
-            }
-            sortNCreateCharacterList();
-
-          
-
+            this.info = info;
+            Open("stage", d.name, "출전");
         }
+
+        void Open(string key, string title, string button)
+        {
+            deckKey = key;
+            staginfoText.text = title;
+            StartButton.GetComponentInChildren<TextMeshProUGUI>().text = button;
+            if (Opponent != null) Opponent.gameObject.SetActive(false);
+            SetListBottom(0);
+            if (!gameObject.activeSelf) gameObject.SetActive(true);
+            LoadDeck();   // 목록보다 먼저 채워야 목록의 선택 표시가 맞음
+            sortNCreateCharacterList();
+        }
+
+        void LoadDeck()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                SelectedPlayerUI[i].resetData();
+                selectedplayerbuttons[i] = null;
+            }
+            if (!lastDeck.TryGetValue(deckKey, out var ids)) return;
+
+            var owned = GameManager.instance.Account.get_CharacterList().Values;
+            int n = 0;
+            foreach (string id in ids)
+            {
+                PlayerData d = owned.FirstOrDefault(p => p.id == id && !p.characterlock);
+                if (d != null && n < 5) SelectedPlayerUI[n++].setData(d, transform);
+            }
+        }
+
         public TextMeshProUGUI staginfoText;
 
         public SelectedCharacterIconUI[] SelectedPlayerUI = new SelectedCharacterIconUI[5];
@@ -105,6 +155,12 @@ namespace menu
         {
   
             StartButton.onClick.AddListener(StartButtonInput);
+            list = GetComponent<ScrollRect>();
+            if (list != null)
+            {
+                listBottom = list.viewport.offsetMin.y;
+                if (list.verticalScrollbar != null) barBottom = ((RectTransform)list.verticalScrollbar.transform).offsetMin.y;
+            }
             listcreater.ScrollListHandlerUI = this;
         }
         private void Update()
@@ -156,6 +212,7 @@ namespace menu
                     break;
             }
             PlayerData[] list=selectedPlayerlist.ToArray();
+            Remember(deckKey, list);
            
             if (OnConfirm != null) OnConfirm((PlayerData[])list.Clone());
             else LoadManager.instance.loadgame(selectStage, info, (PlayerData[])list.Clone());

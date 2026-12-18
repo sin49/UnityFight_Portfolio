@@ -16,13 +16,22 @@ namespace Server.script
         public string Uid;
         public string Name;
         public List<PlayerData> Deck;
+        public int Score;
+    }
+
+    // 점수는 따로 저장하지 않고 승패로 계산 → 공식을 바꿔도 DB는 그대로. 공격 승패와 방어 승패를 합친 값
+    public static class PvpScore
+    {
+        public static int Of(int win, int lose) => Math.Max(0, 1000 + win * 20 - lose * 10);
+        public static int Before(int win, int lose, bool lastWin) => lastWin ? Of(win - 1, lose) : Of(win, lose - 1);
     }
 
     public interface IPvpStore
     {
         void SaveDefense(string uid, List<PlayerData> deck);
-        PvpOpponent FindOpponent(string uid, Random random);     // 내 덱 제외 무작위. 없으면 null
-        (int win, int lose) AddResult(string uid, bool win);     // 공격한 쪽 전적만 갱신
+        List<PvpOpponent> FindOpponents(string uid, int count, Random random);   // 나를 뺀 무작위. 모자라면 있는 만큼만
+        (List<PlayerData> deck, int score) GetMine(string uid);
+        (int win, int lose) AddResult(string uid, string opponentUid, bool win); // 공격한 쪽과 방어한 쪽 전적을 같이 갱신. 봇은 기록 없음
     }
 
     public static class PvpStores
@@ -32,15 +41,22 @@ namespace Server.script
             _store ??= ServerSetting.Instance.DBSaveSetting == DBsavesetting.Mysql ? new SqlPvpStore() : new FilePvpStore();
 
         // 시연 때 상대가 없으면 안 되므로 서버가 기본으로 가진 봇 덱
-        public static PvpOpponent RandomBot(Random random)
+        // p04는 아직 만들지 않은 캐릭터라 넣지 않음
+        static readonly (string name, int lv, int score, string[] ids)[] Bots =
         {
-            string[][] decks = { new[] { "p01", "p02", "p03" }, new[] { "p02", "p03", "p04" }, new[] { "p01", "p03", "p04" } };
-            string[] pick = decks[random.Next(decks.Length)];
+            ("연습 상대 (하)", 1, 950, new[] { "p01", "p02" }),
+            ("연습 상대 (중)", 3, 1000, new[] { "p01", "p03" }),
+            ("연습 상대 (상)", 5, 1100, new[] { "p01", "p02", "p03" }),
+        };
+        public static PvpOpponent Bot(int index)
+        {
+            var b = Bots[index];
             var deck = new List<PlayerData>();
-            foreach (string id in pick)
-                deck.Add(new PlayerData { id = id, LV = 5, Grade = 1, EXP = 0, skillLV = new[] { 1 }, SpecialLV = 1, characterlock = false });
-            return new PvpOpponent { IsBot = true, Uid = "bot", Name = "연습 상대", Deck = deck };
+            foreach (string id in b.ids)
+                deck.Add(new PlayerData { id = id, LV = b.lv, Grade = 1, EXP = 0, skillLV = new[] { 1 }, SpecialLV = 1, characterlock = false });
+            return new PvpOpponent { IsBot = true, Uid = "bot" + index, Name = b.name, Deck = deck, Score = b.score };
         }
+        public static PvpOpponent RandomBot(Random random) => Bot(random.Next(Bots.Length));
     }
 
     // ---------------- mysql (v2 테이블) ----------------
@@ -92,30 +108,47 @@ namespace Server.script
             tx.Commit();
         }
 
-        public PvpOpponent FindOpponent(string uid, Random random)
+        public List<PvpOpponent> FindOpponents(string uid, int count, Random random)
         {
             using var conn = Open();
             // 빈 덱('[]', 전적만 있는 행)은 제외
             using var cmd = new MySqlCommand(
-                "SELECT p.uid, a.username, p.deck FROM pvp_defense p JOIN account a ON a.uid = p.uid " +
-                "WHERE p.uid <> @uid AND JSON_LENGTH(p.deck) > 0 ORDER BY RAND() LIMIT 1;", conn);
+                "SELECT p.uid, a.username, p.deck, p.win, p.lose FROM pvp_defense p JOIN account a ON a.uid = p.uid " +
+                "WHERE p.uid <> @uid AND JSON_LENGTH(p.deck) > 0 ORDER BY RAND() LIMIT @count;", conn);
+            cmd.Parameters.AddWithValue("@uid", uid);
+            cmd.Parameters.AddWithValue("@count", count);
+            var list = new List<PvpOpponent>();
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+                list.Add(new PvpOpponent
+                {
+                    Uid = r.GetString(0),
+                    Name = r.GetString(1),
+                    Deck = JsonConvert.DeserializeObject<List<PlayerData>>(r.GetString(2)),
+                    Score = PvpScore.Of(r.GetInt32(3), r.GetInt32(4)),
+                });
+            return list;
+        }
+
+        public (List<PlayerData> deck, int score) GetMine(string uid)
+        {
+            using var conn = Open();
+            using var cmd = new MySqlCommand("SELECT deck, win, lose FROM pvp_defense WHERE uid=@uid;", conn);
             cmd.Parameters.AddWithValue("@uid", uid);
             using var r = cmd.ExecuteReader();
             if (!r.Read())
-                return null;
-            return new PvpOpponent
-            {
-                Uid = r.GetString(0),
-                Name = r.GetString(1),
-                Deck = JsonConvert.DeserializeObject<List<PlayerData>>(r.GetString(2)),
-            };
+                return (new List<PlayerData>(), PvpScore.Of(0, 0));
+            return (JsonConvert.DeserializeObject<List<PlayerData>>(r.GetString(0)), PvpScore.Of(r.GetInt32(1), r.GetInt32(2)));
         }
 
-        public (int win, int lose) AddResult(string uid, bool win)
+        public (int win, int lose) AddResult(string uid, string opponentUid, bool win)
         {
             using var conn = Open();
-            using var tx = conn.BeginTransaction();
+            using var tx = conn.BeginTransaction();          // 둘 다 반영되거나 둘 다 취소
             EnsureAccountRow(conn, tx, uid);
+            // 서로 동시에 공격해도 교착이 안 생기게 항상 uid 순서로 갱신
+            bool meFirst = string.CompareOrdinal(uid, opponentUid) < 0;
+            if (!meFirst) AddDefenderResult(conn, tx, uid, opponentUid, !win);
             using (var cmd = new MySqlCommand(
                 "INSERT INTO pvp_defense (uid, deck, win, lose) VALUES (@uid, '[]', @w, @l) " +
                 "ON DUPLICATE KEY UPDATE win = win + @w, lose = lose + @l;", conn, tx))
@@ -125,6 +158,7 @@ namespace Server.script
                 cmd.Parameters.AddWithValue("@l", win ? 0 : 1);
                 cmd.ExecuteNonQuery();
             }
+            if (meFirst) AddDefenderResult(conn, tx, uid, opponentUid, !win);
             using var read = new MySqlCommand("SELECT win, lose FROM pvp_defense WHERE uid=@uid;", conn, tx);
             read.Parameters.AddWithValue("@uid", uid);
             using (var r = read.ExecuteReader())
@@ -136,6 +170,17 @@ namespace Server.script
                 return result;
             }
         }
+        // 봇은 행이 없어서 0행 갱신으로 끝남
+        static void AddDefenderResult(MySqlConnection conn, MySqlTransaction tx, string uid, string opponentUid, bool defended)
+        {
+            using var cmd = new MySqlCommand(
+                "UPDATE pvp_defense SET win = win + @w, lose = lose + @l WHERE uid=@opp AND uid <> @uid;", conn, tx);
+            cmd.Parameters.AddWithValue("@opp", opponentUid);
+            cmd.Parameters.AddWithValue("@uid", uid);
+            cmd.Parameters.AddWithValue("@w", defended ? 1 : 0);
+            cmd.Parameters.AddWithValue("@l", defended ? 0 : 1);
+            cmd.ExecuteNonQuery();
+        }
     }
 
     // ---------------- file 모드 ----------------
@@ -144,7 +189,12 @@ namespace Server.script
         class Record { public string Name; public List<PlayerData> Deck = new List<PlayerData>(); public int Win; public int Lose; }
         static readonly object _lock = new object();
         static string Dir => Path.Combine(ServerPaths.AccountDirectory, "pvp");
-        static string PathOf(string uid) => Path.Combine(Dir, uid + ".json");
+        static string PathOf(string uid)
+        {
+            foreach (char c in uid)                      // 클라이언트가 보낸 값이 파일 경로가 되므로 글자·숫자만 허용
+                if (!char.IsLetterOrDigit(c)) throw new ArgumentException("Invalid uid");
+            return Path.Combine(Dir, uid + ".json");
+        }
 
         static Record Load(string uid)
         {
@@ -171,12 +221,13 @@ namespace Server.script
             }
         }
 
-        public PvpOpponent FindOpponent(string uid, Random random)
+        public List<PvpOpponent> FindOpponents(string uid, int count, Random random)
         {
             lock (_lock)
             {
+                var list = new List<PvpOpponent>();
                 if (!Directory.Exists(Dir))
-                    return null;
+                    return list;
                 var candidates = new List<string>();
                 foreach (string f in Directory.GetFiles(Dir, "*.json"))
                 {
@@ -184,27 +235,42 @@ namespace Server.script
                     if (other != uid)
                         candidates.Add(other);
                 }
-                // 무작위 순서로 보면서 덱이 비어 있지 않은 첫 상대
-                while (candidates.Count > 0)
+                // 무작위 순서로 보면서 덱이 비어 있지 않은 상대를 count명까지
+                while (candidates.Count > 0 && list.Count < count)
                 {
                     int i = random.Next(candidates.Count);
                     string other = candidates[i];
                     candidates.RemoveAt(i);
                     Record rec = Load(other);
                     if (rec?.Deck != null && rec.Deck.Count > 0)
-                        return new PvpOpponent { Uid = other, Name = rec.Name, Deck = rec.Deck };
+                        list.Add(new PvpOpponent { Uid = other, Name = rec.Name, Deck = rec.Deck, Score = PvpScore.Of(rec.Win, rec.Lose) });
                 }
-                return null;
+                return list;
             }
         }
 
-        public (int win, int lose) AddResult(string uid, bool win)
+        public (List<PlayerData> deck, int score) GetMine(string uid)
+        {
+            lock (_lock)
+            {
+                Record rec = Load(uid) ?? new Record();
+                return (rec.Deck, PvpScore.Of(rec.Win, rec.Lose));
+            }
+        }
+
+        public (int win, int lose) AddResult(string uid, string opponentUid, bool win)
         {
             lock (_lock)
             {
                 Record rec = Load(uid) ?? new Record { Name = NameOf(uid) };
+                Record opp = opponentUid != uid ? Load(opponentUid) : null;      // 봇은 파일이 없어서 null
                 if (win) rec.Win++; else rec.Lose++;
                 Save(uid, rec);
+                if (opp != null)
+                {
+                    if (win) opp.Lose++; else opp.Win++;
+                    Save(opponentUid, opp);
+                }
                 return (rec.Win, rec.Lose);
             }
         }

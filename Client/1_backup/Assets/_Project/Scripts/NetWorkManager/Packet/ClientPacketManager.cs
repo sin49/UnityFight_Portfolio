@@ -38,6 +38,8 @@ class PacketManager
         _handler.Add(PvpPacketId.S_PvpOpponent, PvpClientHandler.S_PvpOpponentHandler);
         _makeFunc.Add(PvpPacketId.S_PvpRecord, MakePacket<S_PvpRecord>);
         _handler.Add(PvpPacketId.S_PvpRecord, PvpClientHandler.S_PvpRecordHandler);
+        _makeFunc.Add(PvpPacketId.S_PvpLobby, MakePacket<S_PvpLobby>);
+        _handler.Add(PvpPacketId.S_PvpLobby, PvpClientHandler.S_PvpLobbyHandler);
     }
     public void OnRecvPacket(PacketSession session, ArraySegment<byte> buffer, Action<PacketSession, IPacket> onRecvCallback = null)
     {

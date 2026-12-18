@@ -6,7 +6,7 @@
     "BaseATK": 7,
     "HP_Grownth": 2.0,
     "ATK_Grownth": 2.0,
-    "distancenumber": 20,
+    "distancenumber": 14,
     "BaseGrade": 1,
     "position": 2,
     "normalattack": {

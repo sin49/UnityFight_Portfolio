@@ -43,6 +43,8 @@ class PacketManager
         _handler.Add(PvpPacketId.C_RequestPvpOpponent, PvpPacketHandler.C_RequestPvpOpponentHandler);
         _makeFunc.Add(PvpPacketId.C_ReportPvpResult, MakePacket<C_ReportPvpResult>);
         _handler.Add(PvpPacketId.C_ReportPvpResult, PvpPacketHandler.C_ReportPvpResultHandler);
+        _makeFunc.Add(PvpPacketId.C_RequestPvpLobby, MakePacket<C_RequestPvpLobby>);
+        _handler.Add(PvpPacketId.C_RequestPvpLobby, PvpPacketHandler.C_RequestPvpLobbyHandler);
     }
     public void OnRecvPacket(PacketSession session, ArraySegment<byte> buffer, Action<PacketSession, IPacket> onRecvCallback = null)
     {

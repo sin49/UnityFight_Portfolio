@@ -1,6 +1,7 @@
 """Async PvP round trip against a real server (AI-written test tool).
 Two test accounts: B saves a defense deck, A finds B, A reports win/lose; B gets a bot
-because A has no deck; an empty deck is rejected. Deletes its accounts afterwards.
+because A has no deck; an empty deck is rejected. Lobby: own deck/score + 3 opponents,
+and a result moves both scores (+20 winner / -10 loser). Deletes its accounts afterwards.
 
   python test_pvp_roundtrip.py --storage mysql [--server-dll path\\to\\Server.dll]
   (mysql mode needs UNITYFIGHT_DB_PASSWORD in the environment)
@@ -16,7 +17,7 @@ import time
 
 from test_file_roundtrip import ROOT, SERVER, text, take_text
 
-C_SAVE, S_SAVED, C_FIND, S_OPP, C_REPORT, S_RECORD = 12, 13, 14, 15, 16, 17
+C_SAVE, S_SAVED, C_FIND, S_OPP, C_REPORT, S_RECORD, C_LOBBY, S_LOBBY = 12, 13, 14, 15, 16, 17, 18, 19
 
 def recv_packet(sock):
     def exact(n):
@@ -48,6 +49,31 @@ def read_player(buf, off):
 
 def deck(ids):
     return struct.pack("<H", len(ids)) + b"".join(player(i) for i in ids)
+
+def read_deck(buf, off):
+    n, = struct.unpack_from("<H", buf, off); off += 2
+    out = []
+    for _ in range(n):
+        m, off = read_player(buf, off); out.append(m)
+    return out, off
+
+def lobby(sock, uid):
+    send(sock, C_LOBBY, text(uid))
+    pid, b = recv_packet(sock)
+    assert pid == S_LOBBY, pid
+    ok, score = struct.unpack_from("<?i", b); off = 5
+    mine, off = read_deck(b, off)
+    n, = struct.unpack_from("<i", b, off); off += 4
+    opps = {}
+    for _ in range(n):
+        bot = b[off + 1] == 1; off += 2
+        ouid, off = take_text(b, off)
+        name, off = take_text(b, off)
+        d, off = read_deck(b, off)
+        oscore, = struct.unpack_from("<i", b, off); off += 4
+        opps[ouid] = (bot, name, [m[0] for m in d], oscore)
+    assert off == len(b), "trailing bytes in lobby packet"
+    return ok, score, [m[0] for m in mine], opps
 
 def create(port, name):
     s = socket.create_connection(("127.0.0.1", port), timeout=5)
@@ -124,13 +150,29 @@ def main():
         ok &= check([m[0] for m in members] == ["p01", "p02", "p03"] and all(m[1] == 3 for m in members),
                     "opponent deck keeps ids and levels (snapshot)")
 
+        # 3-1) lobby before any battle
+        good, score, mine, opps = lobby(sa, uid_a)
+        ok &= check(good and score == 1000 and mine == [] and len(opps) == 3 and uid_a not in opps,
+                    f"A lobby: score {score}, no deck, 3 opponents {[(v[1], v[3]) for v in opps.values()]}")
+        ok &= check(a.storage != "file" or opps[uid_b][3] == 1000, "B is listed with score 1000")
+        ok &= check(all("p04" not in v[2] for v in opps.values()), "no p04 in any opponent deck")
+        good, score, mine, opps = lobby(sb, uid_b)
+        ok &= check(good and mine == ["p01", "p02", "p03"] and uid_b not in opps, "B lobby shows its own defense deck")
+
         # 4) A reports win then lose -> record 1-0 then 1-1
         send(sa, C_REPORT, text(uid_a) + text(uid_b) + b"\x01")
         pid, pl = recv_packet(sa)
         ok &= check(pid == S_RECORD and struct.unpack("<ii", pl[:8]) == (1, 0), f"A record after win {struct.unpack('<ii', pl[:8])}")
+        ok &= check(struct.unpack("<iii", pl[8:]) == (1020, 20, 990), f"A score after win, with opponent score {struct.unpack('<iii', pl[8:])}")
+        ok &= check(lobby(sb, uid_b)[1] == 990, "B score drops to 990 when its defense deck loses")
         send(sa, C_REPORT, text(uid_a) + text(uid_b) + b"\x00")
         pid, pl = recv_packet(sa)
         ok &= check(pid == S_RECORD and struct.unpack("<ii", pl[:8]) == (1, 1), f"A record after lose {struct.unpack('<ii', pl[:8])}")
+        ok &= check(struct.unpack("<iii", pl[8:]) == (1010, -10, 1010), f"A score after lose, with opponent score {struct.unpack('<iii', pl[8:])}")
+        ok &= check(lobby(sb, uid_b)[1] == 1010, "B score rises to 1010 when its defense deck wins")
+        send(sa, C_REPORT, text(uid_a) + text("bot0") + b"\x01")
+        pid, pl = recv_packet(sa)
+        ok &= check(struct.unpack("<iiiii", pl) == (2, 1, 1030, 20, -1), f"A beats a bot, bot score unchanged {struct.unpack('<iiiii', pl)}")
 
         # 5) B searches: A has only a record (empty deck) -> no real opponent unless other decks exist -> bot or another user
         send(sb, C_FIND, text(uid_b))
